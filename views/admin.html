@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración - Cambridge Flyers A2</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Admin Login Modal / View -->
+  <div id="adminLoginSection" class="container" style="max-width: 440px; margin-top: 4rem;">
+    <div class="card-login" style="margin-top: 0;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span style="font-size: 3.5rem;">🔒</span>
+        <h2 style="color: var(--primary-hover); margin-top: 0.5rem;">Panel de Administración</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Ingresa el PIN de profesor para acceder</p>
+      </div>
+
+      <div id="adminLoginAlert" style="display: none; padding: 0.85rem; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 600; font-size: 0.95rem; text-align: center; background: var(--danger-light); color: var(--danger);"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminPin">PIN de Acceso:</label>
+          <input type="password" id="adminPin" class="form-control" placeholder="Ingresa PIN de profesor" required autocomplete="off">
+        </div>
+        <button type="submit" class="btn-primary">
+          <span>Acceder al Panel</span>
+          <span>➔</span>
+        </button>
+      </form>
+
+      <div style="margin-top: 1.5rem; text-align: center;">
+        <a href="/" style="color: var(--text-muted); font-size: 0.9rem; text-decoration: none;">← Volver al Login de Alumnos</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Main Dashboard -->
+  <div id="adminDashboardSection" style="display: none;">
+    <nav class="exam-navbar">
+      <div class="student-info">
+        <div class="avatar-chip" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);">
+          👑
+        </div>
+        <div>
+          <h3 style="font-size: 1.1rem; color: var(--text-main);">Panel de Calificaciones y Gestión</h3>
+          <span style="font-size: 0.85rem; color: var(--primary); font-weight: 700;">Cambridge Flyers (5to Grado)</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <button class="btn-secondary" id="refreshBtn">🔄 Actualizar Datos</button>
+        <button class="btn-secondary" id="logoutAdminBtn" style="color: var(--danger); border-color: var(--danger-light);">Cerrar Sesión</button>
+      </div>
+    </nav>
+
+    <main class="container" style="max-width: 1200px; padding-top: 2rem;">
+
+      <!-- Summary Stats Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--primary);">
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Alumnos 5to</span>
+          <h2 style="font-size: 2.25rem; color: var(--text-main); margin-top: 0.25rem;" id="statTotalStudents">0</h2>
+        </div>
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--success);">
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Exámenes Entregados</span>
+          <h2 style="font-size: 2.25rem; color: var(--success); margin-top: 0.25rem;" id="statSubmissions">0</h2>
+        </div>
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--warning);">
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Promedio General</span>
+          <h2 style="font-size: 2.25rem; color: var(--warning); margin-top: 0.25rem;" id="statAverage">0 / 50</h2>
+        </div>
+      </div>
+
+      <!-- Filters & Controls -->
+      <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Filtrar por Grado:</label>
+            <select id="filterGrade" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
+              <option value="ALL">Todos los Grados</option>
+              <option value="5to">5to Grado</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Filtrar por Examen:</label>
+            <select id="filterExam" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
+              <option value="ALL">Todos los Exámenes</option>
+              <option value="1">Examen 1</option>
+              <option value="2">Examen 2</option>
+              <option value="3">Examen 3</option>
+            </select>
+          </div>
+        </div>
+
+        <input type="text" id="searchStudent" class="form-control" placeholder="🔍 Buscar por nombre..." style="max-width: 280px; padding: 0.5rem 1rem;">
+      </div>
+
+      <!-- Student Submissions Table -->
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Alumno</th>
+              <th>Grado</th>
+              <th>Examen Asignado</th>
+              <th>Estado</th>
+              <th>Puntaje (Reading & Writing)</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody">
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                Cargando datos del servidor...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail Breakdown Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div style="background: white; border-radius: 20px; padding: 2rem; max-width: 800px; width: 95%; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <h2 style="color: var(--primary-hover);" id="detailStudentName">Detalle de Respuestas</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;" id="detailExamInfo">Examen Flyers</p>
+        </div>
+        <span class="modal-close" id="detailCloseBtn" style="position: static;">&times;</span>
+      </div>
+
+      <div id="detailContent">
+        <!-- Breakdown populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

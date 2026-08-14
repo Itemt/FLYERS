@@ -1,0 +1,4 @@
+node_modules/
+.env
+.DS_Store
+data/flyers_local_dev.json

@@ -1,0 +1,175 @@
+{
+  "id": 1,
+  "title": "Cambridge Flyers Mock Exam 1",
+  "level": "A2 Flyers",
+  "grade": "5th Grade",
+  "parts": {
+    "part1": {
+      "instructions": "Look and read. Choose the correct words and write them on the lines. There is one example.",
+      "example": {
+        "question": "People like flying this in the sky on a windy day.",
+        "answer": "a kite"
+      },
+      "wordList": [
+        "a fridge", "an apartment", "cupboards", "knives", "volleyball",
+        "a kite", "meals", "scissors", "salt", "vegetables",
+        "limes", "sugar", "chicken", "an armchair", "hockey",
+        "a balcony", "a blanket", "butter", "a waiter", "a toothbrush"
+      ],
+      "questions": [
+        { "id": "p1_q1", "num": 1, "text": "You find this in the kitchen. It is cold inside.", "answer": "a fridge" },
+        { "id": "p1_q2", "num": 2, "text": "This is white and we put it on food. Children often like it on chips.", "answer": "salt" },
+        { "id": "p1_q3", "num": 3, "text": "These are made of metal. You cut food like bread and fruit with them.", "answer": "knives" },
+        { "id": "p1_q4", "num": 4, "text": "These usually have shelves inside and doors on the front. They are often made of wood.", "answer": "cupboards" },
+        { "id": "p1_q5", "num": 5, "text": "This is a game for two teams, which you can play on grass with a little white ball.", "answer": "hockey" },
+        { "id": "p1_q6", "num": 6, "text": "They look like lemons but they are smaller and they are green.", "answer": "limes" },
+        { "id": "p1_q7", "num": 7, "text": "Many people live in this kind of home. All the rooms are usually on the same floor.", "answer": "an apartment" },
+        { "id": "p1_q8", "num": 8, "text": "You play this game in a team. You throw a ball in the air and hit it with your hands and arms.", "answer": "volleyball" },
+        { "id": "p1_q9", "num": 9, "text": "You can grow these in the ground. Beans, peppers and carrots are some examples.", "answer": "vegetables" },
+        { "id": "p1_q10", "num": 10, "text": "People have these every day. Breakfast is one of them.", "answer": "meals" },
+        { "id": "p1_q11", "num": 11, "text": "This is a comfortable seat for one person with sides to rest your arms on.", "answer": "an armchair" },
+        { "id": "p1_q12", "num": 12, "text": "You use this sharp tool made of two metal blades to cut paper or cloth.", "answer": "scissors" },
+        { "id": "p1_q13", "num": 13, "text": "This sweet white or brown substance is added to tea, coffee and cakes.", "answer": "sugar" },
+        { "id": "p1_q14", "num": 14, "text": "You put this warm thick cover on your bed when you sleep at night.", "answer": "a blanket" },
+        { "id": "p1_q15", "num": 15, "text": "This person brings food and drinks to your table in a restaurant or café.", "answer": "a waiter" }
+      ]
+    },
+    "part2": {
+      "instructions": "Look and read. Write yes or no. There are two examples.",
+      "image": "/images/part2_test1.png",
+      "examples": [
+        { "statement": "There are two big black suitcases and one small red one.", "answer": "yes" },
+        { "statement": "The dog is next to the woman who is listening to music.", "answer": "no" }
+      ],
+      "questions": [
+        { "id": "p2_q1", "num": 1, "text": "The time on the round clock is quarter past nine.", "answer": "yes" },
+        { "id": "p2_q2", "num": 2, "text": "The woman who is talking on the telephone is also holding a newspaper.", "answer": "no" },
+        { "id": "p2_q3", "num": 3, "text": "The woman with a baby has got a fan in her hand.", "answer": "yes" },
+        { "id": "p2_q4", "num": 4, "text": "A boy is putting an empty bottle into the bin.", "answer": "no" },
+        { "id": "p2_q5", "num": 5, "text": "One of the men in the café is wearing black shorts.", "answer": "no" },
+        { "id": "p2_q6", "num": 6, "text": "The door which is nearer to the plant is closed.", "answer": "no" },
+        { "id": "p2_q7", "num": 7, "text": "The man in the uniform has got a green flag in his hand.", "answer": "yes" },
+        { "id": "p2_q8", "num": 8, "text": "The digital clock on the brick building shows the time 9:10.", "answer": "yes" },
+        { "id": "p2_q9", "num": 9, "text": "The dog is sitting between the man in uniform and the man in the blue suit.", "answer": "yes" },
+        { "id": "p2_q10", "num": 10, "text": "There are two birds flying in the blue sky.", "answer": "no" }
+      ]
+    },
+    "part3": {
+      "instructions": "Katy is talking to her friend, Helen. What does Helen say? Read the conversation and choose the best answer. Write a letter (A-J) for each answer.",
+      "example": {
+        "speaker": "Katy",
+        "text": "Miss Brown is going to leave our school next week, isn't she?",
+        "letter": "B",
+        "response": "Yes, that's right!"
+      },
+      "options": {
+        "A": "Yes, she did.",
+        "B": "Yes, that's right! (Example)",
+        "C": "Oh yes, the one near the hospital.",
+        "D": "OK. She'd like that!",
+        "E": "I don't know. It's difficult to choose.",
+        "F": "No, I need to go home and get some.",
+        "G": "Yes it is, so we'll have to go by bus.",
+        "H": "He had one last year.",
+        "I": "I think she loves reading books about art.",
+        "J": "Let's ask our teacher first after class."
+      },
+      "questions": [
+        { "id": "p3_q1", "num": 1, "speaker": "Katy", "text": "Let's buy her a present!", "answer": "D" },
+        { "id": "p3_q2", "num": 2, "speaker": "Katy", "text": "What shall we get for her?", "answer": "E" },
+        { "id": "p3_q3", "num": 3, "speaker": "Katy", "text": "Do you know what her favourite hobby is?", "answer": "I" },
+        { "id": "p3_q4", "num": 4, "speaker": "Katy", "text": "I know! Let's try that new shop in town.", "answer": "C" },
+        { "id": "p3_q5", "num": 5, "speaker": "Katy", "text": "Is it in River Street? That's a long way from here.", "answer": "G" },
+        { "id": "p3_q6", "num": 6, "speaker": "Katy", "text": "OK. We can go there now. Have you got any money?", "answer": "F" },
+        { "id": "p3_q7", "num": 7, "speaker": "Katy", "text": "Should we tell our other classmates to join us?", "answer": "J" },
+        { "id": "p3_q8", "num": 8, "speaker": "Katy", "text": "Did she say goodbye to everyone yesterday?", "answer": "A" }
+      ]
+    },
+    "part4": {
+      "instructions": "Read the story. Choose a word from the box. Write the correct word next to numbers 1-7. There is one example.",
+      "wordList": [
+        "month", "sleep", "outside", "torch", "ran",
+        "ready", "closed", "bowl", "sleeping", "opened",
+        "quietly", "hungry"
+      ],
+      "storyText": "My aunt went on holiday last month but she couldn't take her cat, Tiger, to a hotel with her, so he stayed with us. My aunt gave us some food for Tiger and Mum put it in the hall. Most of the time, Tiger enjoyed (1) _____ in our garden, but at dinner time he always came into the hall to eat. On Saturday afternoon, Mum said to me, 'Can you give Tiger his food today because I have to go out?' 'Of course, Mum,' I answered and at five o'clock I went (2) _____ to call him. 'Tiger! Tiger! Time to eat!' But he didn't come. I wanted to watch a TV programme in the living room so I (3) _____ a window for Tiger to come in. Ten minutes later, I heard something strange and I (4) _____ into the hall. When I got there, Tiger and three other cats from our street were all eating their dinner from his (5) _____! They were all extremely (6) _____ and ate every single piece of fish. After eating, all four cats walked (7) _____ back to the garden to play in the evening sunshine.",
+      "questions": [
+        { "id": "p4_q1", "num": 1, "answer": "sleeping" },
+        { "id": "p4_q2", "num": 2, "answer": "outside" },
+        { "id": "p4_q3", "num": 3, "answer": "opened" },
+        { "id": "p4_q4", "num": 4, "answer": "ran" },
+        { "id": "p4_q5", "num": 5, "answer": "bowl" },
+        { "id": "p4_q6", "num": 6, "answer": "hungry" },
+        { "id": "p4_q7", "num": 7, "answer": "quietly" }
+      ],
+      "titleQuestion": {
+        "id": "p4_q8",
+        "num": 8,
+        "text": "Now choose the best name for the story.",
+        "options": ["Tiger goes to a hotel", "Tiger's dinner party", "Tiger runs away"],
+        "answer": "Tiger's dinner party"
+      }
+    },
+    "part5": {
+      "instructions": "Look at the picture and read the story. Write some words to complete the sentences about the story. You can use 1, 2, 3 or 4 words.",
+      "storyTitle": "Emma's favourite doll",
+      "storyText": "My name is Betty and I have a little sister called Emma. She has lots of dolls, but her favourite one is called Daisy. Mum and Dad gave it to her when she was a baby and she takes it everywhere with her. She takes it to school and to her bedroom and when we sit down to eat, the doll always sits next to Emma.\n\nLast Sunday, our family went to the park to have a picnic. We took our dog, Treasure, with us and of course, Emma took Daisy too. There were a lot of people in the park because it was sunny. We found a place near the lake to have our picnic. After lunch, Emma and I went on the swings. After a few minutes, Emma said to me, 'Betty, I want Daisy on the swing with me. Can you go and get her for me?' 'OK!' I answered.\n\nBut when I went back to our picnic, Daisy wasn't there. 'Mum!' I shouted, 'we've lost Daisy!' Dad looked in all the bags and Mum and I looked under our sweaters and other things, but we couldn't find her. I went to tell Emma the bad news, but when I got there, I saw Treasure. He carried Daisy carefully in his mouth. 'Look!' said Emma, 'Treasure has brought Daisy to play with me. He's very kind.'",
+      "examples": [
+        "Betty has a little sister called Emma.",
+        "Daisy is Emma's favourite doll."
+      ],
+      "questions": [
+        { "id": "p5_q1", "num": 1, "text": "Emma got the doll when she _____.", "acceptableAnswers": ["was a baby", "a baby"] },
+        { "id": "p5_q2", "num": 2, "text": "Daisy always sits _____ Emma when she eats.", "acceptableAnswers": ["next to", "beside"] },
+        { "id": "p5_q3", "num": 3, "text": "The family had a _____ in the park on Sunday.", "acceptableAnswers": ["picnic", "a picnic"] },
+        { "id": "p5_q4", "num": 4, "text": "The park was full of people because _____.", "acceptableAnswers": ["it was sunny", "was sunny"] },
+        { "id": "p5_q5", "num": 5, "text": "Emma and Betty played on _____ after lunch.", "acceptableAnswers": ["the swings", "swings"] },
+        { "id": "p5_q6", "num": 6, "text": "Mum and Betty looked everywhere, but they _____ the doll.", "acceptableAnswers": ["couldn't find", "couldn't see", "could not find", "could not see"] },
+        { "id": "p5_q7", "num": 7, "text": "_____ brought the doll to Emma.", "acceptableAnswers": ["Treasure", "Betty's dog", "the dog", "Treasure the dog"] },
+        { "id": "p5_q8", "num": 8, "text": "Emma takes Daisy to school and to her _____.", "acceptableAnswers": ["bedroom", "her bedroom"] },
+        { "id": "p5_q9", "num": 9, "text": "The family placed their picnic blanket near the _____.", "acceptableAnswers": ["lake", "the lake"] },
+        { "id": "p5_q10", "num": 10, "text": "Treasure held the doll carefully in his _____.", "acceptableAnswers": ["mouth", "his mouth"] }
+      ]
+    },
+    "part6": {
+      "instructions": "Read the text. Choose the right words and write them on the lines.",
+      "title": "Hospitals",
+      "example": {
+        "text": "When we think of (a) hospital, perhaps we only think of...",
+        "options": ["a", "an", "the"],
+        "answer": "a"
+      },
+      "questions": [
+        { "id": "p6_q1", "num": 1, "text": "doctors and nurses there, but other people (1) _____ there too.", "options": ["work", "works", "working"], "answer": "work" },
+        { "id": "p6_q2", "num": 2, "text": "They all do important jobs. (2) _____ are secretaries, cooks and engineers.", "options": ["That", "There", "Someone"], "answer": "There" },
+        { "id": "p6_q3", "num": 3, "text": "In hospitals with a lot of children, they have teachers who give (3) _____ lessons when they can't go to school.", "options": ["this", "these", "them"], "answer": "them" },
+        { "id": "p6_q4", "num": 4, "text": "Some people go to hospital (4) _____ for one day, but other people...", "options": ["just", "still", "already"], "answer": "just" },
+        { "id": "p6_q5", "num": 5, "text": "need to (5) _____ there for a longer time.", "options": ["stay", "stays", "staying"], "answer": "stay" },
+        { "id": "p6_q6", "num": 6, "text": "If you go to hospital, sometimes you (6) _____ to wait a long time before you see the doctor...", "options": ["have", "must", "should"], "answer": "have" },
+        { "id": "p6_q7", "num": 7, "text": "(7) _____ doctors have a lot of work to do.", "options": ["but", "because", "if"], "answer": "because" },
+        { "id": "p6_q8", "num": 8, "text": "If you are in hospital for a long time, you need to take clothes and (8) _____ books or comics to read.", "options": ["much", "some", "every"], "answer": "some" },
+        { "id": "p6_q9", "num": 9, "text": "Often your friends and family send you cards and flowers (9) _____ they visit you.", "options": ["than", "when", "or"], "answer": "when" },
+        { "id": "p6_q10", "num": 10, "text": "Hospitals are full of people (10) _____ want to help you, but most of us still want to go home quickly.", "options": ["who", "which", "what"], "answer": "who" },
+        { "id": "p6_q11", "num": 11, "text": "Modern hospitals also have special machines that (11) _____ doctors see inside your body.", "options": ["help", "helps", "helping"], "answer": "help" },
+        { "id": "p6_q12", "num": 12, "text": "Patients feel much better (12) _____ they get good rest and healthy meals.", "options": ["after", "before", "during"], "answer": "after" }
+      ]
+    },
+    "part7": {
+      "instructions": "Read the letter and write the missing words. Write one word on each line.",
+      "example": {
+        "text": "Dear Camera Club, I have read (about) the competition in your magazine.",
+        "answer": "about"
+      },
+      "questions": [
+        { "id": "p7_q1", "num": 1, "text": "I am sending you a photo that I (1) _____ with my camera in London last year.", "acceptableAnswers": ["took", "made", "shot"] },
+        { "id": "p7_q2", "num": 2, "text": "The picture is (2) _____ 'Sea of Umbrellas'.", "acceptableAnswers": ["called", "named"] },
+        { "id": "p7_q3", "num": 3, "text": "That day (3) _____ very wet, so everyone had an umbrella.", "acceptableAnswers": ["was"] },
+        { "id": "p7_q4", "num": 4, "text": "Please can you send it back to me (4) _____ you have finished with it?", "acceptableAnswers": ["when", "after", "once"] },
+        { "id": "p7_q5", "num": 5, "text": "I have written my name and address (5) _____ the back.", "acceptableAnswers": ["on", "across", "at"] },
+        { "id": "p7_q6", "num": 6, "text": "I really hope you (6) _____ like my photograph.", "acceptableAnswers": ["will", "do"] },
+        { "id": "p7_q7", "num": 7, "text": "Photography is my favourite hobby and I practice (7) _____ weekend.", "acceptableAnswers": ["every", "each"] },
+        { "id": "p7_q8", "num": 8, "text": "Best wishes (8) _____ Harry Green.", "acceptableAnswers": ["from"] }
+      ]
+    }
+  }
+}

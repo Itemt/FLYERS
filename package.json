@@ -1,0 +1,27 @@
+{
+  "name": "flyers-a2-mock-exam",
+  "version": "1.0.0",
+  "description": "Simulacro de Examen Cambridge Flyers (A2) para 5to Grado - Reading & Writing con Turso DB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "cambridge",
+    "flyers",
+    "a2",
+    "5to-grado",
+    "reading-and-writing",
+    "express",
+    "turso"
+  ],
+  "author": "Antigravity AI",
+  "license": "MIT",
+  "dependencies": {
+    "@libsql/client": "^0.17.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

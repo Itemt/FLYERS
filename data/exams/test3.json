@@ -1,0 +1,175 @@
+{
+  "id": 3,
+  "title": "Cambridge Flyers Mock Exam 3",
+  "level": "A2 Flyers",
+  "grade": "5th Grade",
+  "parts": {
+    "part1": {
+      "instructions": "Look and read. Choose the correct words and write them on the lines. There is one example.",
+      "example": {
+        "question": "This is a place where you can go to see old objects, paintings and history.",
+        "answer": "a museum"
+      },
+      "wordList": [
+        "an astronaut", "a museum", "a post office", "a bridge", "a stadium",
+        "a pilot", "a firefighter", "a suitcase", "a calendar", "a dictionary",
+        "a flashlight", "a mirror", "a bicycle", "a waterfall", "a factory",
+        "a chemist's", "a telescope", "a submarine", "a helmet", "a journalist"
+      ],
+      "questions": [
+        { "id": "p1_q1", "num": 1, "text": "This person flies rockets into space and travels to the moon.", "answer": "an astronaut" },
+        { "id": "p1_q2", "num": 2, "text": "You go to this building if you need to post a letter or buy stamps.", "answer": "a post office" },
+        { "id": "p1_q3", "num": 3, "text": "This is built over a river or a road so people or cars can cross it.", "answer": "a bridge" },
+        { "id": "p1_q4", "num": 4, "text": "You look up words in this book when you don't know what they mean.", "answer": "a dictionary" },
+        { "id": "p1_q5", "num": 5, "text": "You pack your clothes and things in this when you go on a journey.", "answer": "a suitcase" },
+        { "id": "p1_q6", "num": 6, "text": "This person flies airplanes and carries passengers from one city to another.", "answer": "a pilot" },
+        { "id": "p1_q7", "num": 7, "text": "This shows the days, weeks and months of the year.", "answer": "a calendar" },
+        { "id": "p1_q8", "num": 8, "text": "This is a huge venue where thousands of people watch sports games or music concerts.", "answer": "a stadium" },
+        { "id": "p1_q9", "num": 9, "text": "This small light runs on batteries and helps you see in the dark.", "answer": "a flashlight" },
+        { "id": "p1_q10", "num": 10, "text": "This person wears a special helmet and puts out fires to keep people safe.", "answer": "a firefighter" },
+        { "id": "p1_q11", "num": 11, "text": "You look through this scientific tube to see distant stars and planets in the night sky.", "answer": "a telescope" },
+        { "id": "p1_q12", "num": 12, "text": "This underwater ship can travel deep under the ocean for exploration.", "answer": "a submarine" },
+        { "id": "p1_q13", "num": 13, "text": "You wear this hard protective hat on your head when riding a bicycle or motorbike.", "answer": "a helmet" },
+        { "id": "p1_q14", "num": 14, "text": "Water falls from a great height over rocks into a pool or river below here.", "answer": "a waterfall" },
+        { "id": "p1_q15", "num": 15, "text": "You look into this glass surface to see your own reflection.", "answer": "a mirror" }
+      ]
+    },
+    "part2": {
+      "instructions": "Look and read. Write yes or no. There are two examples.",
+      "image": "/images/part2_test3.png",
+      "examples": [
+        { "statement": "The digital clock on the building says 9:10.", "answer": "yes" },
+        { "statement": "The dog is sleeping under the bench.", "answer": "no" }
+      ],
+      "questions": [
+        { "id": "p2_q1", "num": 1, "text": "The clock on the red pole shows quarter past three.", "answer": "yes" },
+        { "id": "p2_q2", "num": 2, "text": "The woman who is talking on the telephone has got blonde hair.", "answer": "no" },
+        { "id": "p2_q3", "num": 3, "text": "The woman sitting next to the baby is holding a green fan.", "answer": "yes" },
+        { "id": "p2_q4", "num": 4, "text": "A boy in a yellow t-shirt is putting some paper in the bin.", "answer": "yes" },
+        { "id": "p2_q5", "num": 5, "text": "The man in the grey suit is reading a newspaper.", "answer": "no" },
+        { "id": "p2_q6", "num": 6, "text": "There are two big black suitcases on the platform.", "answer": "yes" },
+        { "id": "p2_q7", "num": 7, "text": "The man with the green flag is wearing blue trousers.", "answer": "yes" },
+        { "id": "p2_q8", "num": 8, "text": "There is a small red suitcase under the bench.", "answer": "yes" },
+        { "id": "p2_q9", "num": 9, "text": "Two men are sitting outside the café drinking coffee.", "answer": "yes" },
+        { "id": "p2_q10", "num": 10, "text": "The sun is shining brightly in the clear sky.", "answer": "yes" }
+      ]
+    },
+    "part3": {
+      "instructions": "Robert is talking to his grandmother about his summer holiday. What does grandmother say? Read the conversation and choose the best answer. Write a letter (A-J) for each answer.",
+      "example": {
+        "speaker": "Robert",
+        "text": "Did you enjoy your summer holiday, Grandma?",
+        "letter": "C",
+        "response": "Yes, I had a wonderful time!"
+      },
+      "options": {
+        "A": "We stayed in a small hotel by the sea.",
+        "B": "Because it was too cold to go swimming.",
+        "C": "Yes, I had a wonderful time! (Example)",
+        "D": "I took lots of photographs of the mountains.",
+        "E": "My friend Mary came with us.",
+        "F": "We went by train because it's very fast.",
+        "G": "Next month, if the weather is nice.",
+        "H": "Yes, we bought some fresh fruit and cheese.",
+        "I": "We visited an ancient castle on top of the hill.",
+        "J": "I bought you a lovely wooden souvenir."
+      },
+      "questions": [
+        { "id": "p3_q1", "num": 1, "speaker": "Robert", "text": "Where did you stay when you were in the countryside?", "answer": "A" },
+        { "id": "p3_q2", "num": 2, "speaker": "Robert", "text": "How did you travel there?", "answer": "F" },
+        { "id": "p3_q3", "num": 3, "speaker": "Robert", "text": "Who went with you on the trip?", "answer": "E" },
+        { "id": "p3_q4", "num": 4, "speaker": "Robert", "text": "Did you visit the local market in the village?", "answer": "H" },
+        { "id": "p3_q5", "num": 5, "speaker": "Robert", "text": "What was your favourite activity?", "answer": "D" },
+        { "id": "p3_q6", "num": 6, "speaker": "Robert", "text": "Did you see any historical monuments?", "answer": "I" },
+        { "id": "p3_q7", "num": 7, "speaker": "Robert", "text": "Did you bring anything back from your trip?", "answer": "J" },
+        { "id": "p3_q8", "num": 8, "speaker": "Robert", "text": "When are you planning to go on holiday again?", "answer": "G" }
+      ]
+    },
+    "part4": {
+      "instructions": "Read the story. Choose a word from the box. Write the correct word next to numbers 1-7. There is one example.",
+      "wordList": [
+        "forest", "pitched", "dark", "bright", "tent",
+        "scary", "stars", "cooked", "morning", "climbing",
+        "stream", "delicious"
+      ],
+      "storyText": "Last weekend, Oliver and his father went camping in the deep green (1) _____. Oliver helped his dad build a fire and they (2) _____ delicious sausages and beans for dinner. When night fell, the sky became very (3) _____ and full of brilliant shining (4) _____. Oliver sat near the entrance of the (5) _____ and listened to the gentle sound of owls hooting in the trees. It was a peaceful night and Oliver loved every minute of their outdoor adventure. Early the next morning, they walked down to a sparkling cold (6) _____ to wash their hands and catch fresh water. Oliver ate a (7) _____ breakfast of warm toasted bread and hot chocolate before starting their hike up the mountain trail.",
+      "questions": [
+        { "id": "p4_q1", "num": 1, "answer": "forest" },
+        { "id": "p4_q2", "num": 2, "answer": "cooked" },
+        { "id": "p4_q3", "num": 3, "answer": "dark" },
+        { "id": "p4_q4", "num": 4, "answer": "stars" },
+        { "id": "p4_q5", "num": 5, "answer": "tent" },
+        { "id": "p4_q6", "num": 6, "answer": "stream" },
+        { "id": "p4_q7", "num": 7, "answer": "delicious" }
+      ],
+      "titleQuestion": {
+        "id": "p4_q8",
+        "num": 8,
+        "text": "Now choose the best name for this story.",
+        "options": ["A night under the stars", "The lost backpack", "A rainy day in the city"],
+        "answer": "A night under the stars"
+      }
+    },
+    "part5": {
+      "instructions": "Look at the picture and read the story. Write some words to complete the sentences about the story. You can use 1, 2, 3 or 4 words.",
+      "storyTitle": "The Science Fair Project",
+      "storyText": "My name is Lucas and I am ten years old. Last Friday, our school held an exciting Science Fair in the main hall. Every student had to build a project. My best friend Sam and I decided to build a solar-powered model volcano that could glow in the dark.\n\nWe spent two weeks working on our volcano in Sam's garage. Sam's uncle, who is an electrical engineer, gave us small LED lights and solar cells to attach to the top of the mountain. On the day of the fair, we set up our table near the window so the solar panel could catch the morning sunlight.\n\nWhen the judges walked around the hall, they were amazed by how bright our volcano glowed. At three o'clock, the headteacher announced the winners over the loudspeaker. Sam and I won first prize and were given gold medals and two new science books! We were so proud and happy.",
+      "examples": [
+        "Lucas is ten years old.",
+        "The Science Fair took place in the main hall."
+      ],
+      "questions": [
+        { "id": "p5_q1", "num": 1, "text": "Lucas and Sam built a solar-powered model volcano that could _____.", "acceptableAnswers": ["glow in the dark"] },
+        { "id": "p5_q2", "num": 2, "text": "They worked on their project for _____ in Sam's garage.", "acceptableAnswers": ["two weeks", "2 weeks"] },
+        { "id": "p5_q3", "num": 3, "text": "Sam's uncle works as an _____.", "acceptableAnswers": ["electrical engineer", "engineer"] },
+        { "id": "p5_q4", "num": 4, "text": "Their table was placed near the window so it could catch _____.", "acceptableAnswers": ["the morning sunlight", "morning sunlight", "sunlight"] },
+        { "id": "p5_q5", "num": 5, "text": "The judges were amazed by how _____ the volcano glowed.", "acceptableAnswers": ["bright", "brightly"] },
+        { "id": "p5_q6", "num": 6, "text": "The headteacher announced the winners at _____.", "acceptableAnswers": ["three o'clock", "3 o'clock", "3:00", "3 pm"] },
+        { "id": "p5_q7", "num": 7, "text": "The boys were awarded gold medals and _____ for winning first prize.", "acceptableAnswers": ["two new science books", "science books", "new science books"] },
+        { "id": "p5_q8", "num": 8, "text": "Lucas and Sam built their science project inside Sam's _____.", "acceptableAnswers": ["garage", "family garage"] },
+        { "id": "p5_q9", "num": 9, "text": "Small LED lights were attached to the _____ of the model volcano.", "acceptableAnswers": ["top", "the top"] },
+        { "id": "p5_q10", "num": 10, "text": "The winners were announced over the _____ by the headteacher.", "acceptableAnswers": ["loudspeaker", "the loudspeaker"] }
+      ]
+    },
+    "part6": {
+      "instructions": "Read the text. Choose the right words and write them on the lines.",
+      "title": "Space Exploration",
+      "example": {
+        "text": "Space is (a) vast and mysterious realm...",
+        "options": ["a", "an", "the"],
+        "answer": "a"
+      },
+      "questions": [
+        { "id": "p6_q1", "num": 1, "text": "Scientists around the world (1) _____ studying space for hundreds of years.", "options": ["have been", "are being", "were"], "answer": "have been" },
+        { "id": "p6_q2", "num": 2, "text": "Telescopes allow us to see distant planets and stars (2) _____ are millions of miles away.", "options": ["which", "who", "where"], "answer": "which" },
+        { "id": "p6_q3", "num": 3, "text": "In 1969, Neil Armstrong became the first person (3) _____ walk on the Moon.", "options": ["to", "for", "with"], "answer": "to" },
+        { "id": "p6_q4", "num": 4, "text": "Today, astronauts live (4) _____ the International Space Station for months.", "options": ["on", "at", "in"], "answer": "on" },
+        { "id": "p6_q5", "num": 5, "text": "They perform experiments (5) _____ teach us about zero gravity.", "options": ["that", "what", "whom"], "answer": "that" },
+        { "id": "p6_q6", "num": 6, "text": "In the future, humans (6) _____ travel to Mars and build habitats there.", "options": ["will", "should", "must"], "answer": "will" },
+        { "id": "p6_q7", "num": 7, "text": "Rovers on Mars are (7) _____ sending photos of red rocks back to Earth.", "options": ["already", "yet", "still"], "answer": "already" },
+        { "id": "p6_q8", "num": 8, "text": "Many young students dream of (8) _____ astronauts when they grow up.", "options": ["becoming", "become", "became"], "answer": "becoming" },
+        { "id": "p6_q9", "num": 9, "text": "(9) _____ space exploration is difficult, it inspires people to learn science.", "options": ["Although", "Because", "Unless"], "answer": "Although" },
+        { "id": "p6_q10", "num": 10, "text": "There are still (10) _____ wonders waiting to be discovered in the galaxy.", "options": ["many", "much", "every"], "answer": "many" },
+        { "id": "p6_q11", "num": 11, "text": "Rockets must burn a huge amount of fuel (11) _____ escape Earth's gravity.", "options": ["to", "of", "in"], "answer": "to" },
+        { "id": "p6_q12", "num": 12, "text": "Space suits protect astronauts because outer space has (12) _____ air to breathe.", "options": ["no", "not", "none"], "answer": "no" }
+      ]
+    },
+    "part7": {
+      "instructions": "Read the letter and write the missing words. Write one word on each line.",
+      "example": {
+        "text": "Dear Oliver, How (are) you doing?",
+        "answer": "are"
+      },
+      "questions": [
+        { "id": "p7_q1", "num": 1, "text": "I am writing to tell you about my new puppy. We got (1) _____ last Saturday.", "acceptableAnswers": ["him", "her", "it"] },
+        { "id": "p7_q2", "num": 2, "text": "He is very playful and loves to run (2) _____ the garden with a tennis ball.", "acceptableAnswers": ["in", "around", "across", "through"] },
+        { "id": "p7_q3", "num": 3, "text": "We have decided to name (3) _____ Barnaby.", "acceptableAnswers": ["him"] },
+        { "id": "p7_q4", "num": 4, "text": "Would you like to come to my house (4) _____ weekend to play with him?", "acceptableAnswers": ["this", "next"] },
+        { "id": "p7_q5", "num": 5, "text": "Please let me know if you (5) _____ come.", "acceptableAnswers": ["can", "could", "would"] },
+        { "id": "p7_q6", "num": 6, "text": "He sleeps in a soft basket next (6) _____ my bed.", "acceptableAnswers": ["to"] },
+        { "id": "p7_q7", "num": 7, "text": "We can teach him tricks and go for (7) _____ walk in the park.", "acceptableAnswers": ["a"] },
+        { "id": "p7_q8", "num": 8, "text": "Write back soon! Your friend, (8) _____.", "acceptableAnswers": ["Leo"] }
+      ]
+    }
+  }
+}
