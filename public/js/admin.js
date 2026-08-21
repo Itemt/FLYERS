@@ -187,8 +187,17 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="score-badge ${scoreClass}">${subRW.autoScore} / ${maxScore} (${pct}%)</span>
             <button type="button" class="btn-secondary view-detail-btn" data-type="reading" data-user="${s.username}" data-exam="${eId}" style="padding: 0.2rem 0.55rem; font-size: 0.8rem;">🔍 Ver</button>
           </div>`;
-      } else if (progRW && progRW.status === 'in_progress') {
-        rwContent = `<span style="background: var(--warning-light); color: var(--warning); padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.8rem;">🟡 En Progreso</span>`;
+      } else if (progRW && progRW.answers && Object.keys(progRW.answers).length > 0) {
+        const rwAnsCount = Object.keys(progRW.answers).filter(k => (progRW.answers[k] || '').trim() !== '').length;
+        if (rwAnsCount > 0) {
+          rwContent = `
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span style="background: var(--warning-light); color: var(--warning); padding: 4px 8px; border-radius: 8px; font-weight: 700; font-size: 0.8rem;">🟡 En Progreso (${rwAnsCount} resp.)</span>
+              <button type="button" class="btn-secondary view-detail-btn" data-type="reading" data-user="${s.username}" data-exam="${eId}" style="padding: 0.2rem 0.55rem; font-size: 0.8rem; border-color: var(--warning); color: var(--warning);">🔍 Ver Avance</button>
+            </div>`;
+        } else {
+          rwContent = `<span style="color: var(--text-muted); font-size: 0.85rem;">⏳ Sin iniciar</span>`;
+        }
       } else {
         rwContent = `<span style="color: var(--text-muted); font-size: 0.85rem;">⏳ Sin iniciar</span>`;
       }
@@ -204,8 +213,17 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="score-badge ${scoreClass}" style="background:#ede9fe;color:#5b21b6">${subLS.autoScore} / ${maxScore} (${pct}%)</span>
             <button type="button" class="btn-secondary view-detail-btn" data-type="listening" data-user="${s.username}" data-exam="${eId}" style="padding: 0.2rem 0.55rem; font-size: 0.8rem; border-color:#c4b5fd; color:#5b21b6;">🔍 Ver</button>
           </div>`;
-      } else if (progLS && progLS.status === 'in_progress') {
-        lsContent = `<span style="background: #ede9fe; color: #7c3aed; padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.8rem;">🟣 En Progreso</span>`;
+      } else if (progLS && progLS.answers && Object.keys(progLS.answers).length > 0) {
+        const lsAnsCount = Object.keys(progLS.answers).filter(k => (progLS.answers[k] || '').trim() !== '').length;
+        if (lsAnsCount > 0) {
+          lsContent = `
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span style="background: #ede9fe; color: #7c3aed; padding: 4px 8px; border-radius: 8px; font-weight: 700; font-size: 0.8rem;">🟣 En Progreso (${lsAnsCount} resp.)</span>
+              <button type="button" class="btn-secondary view-detail-btn" data-type="listening" data-user="${s.username}" data-exam="${eId}" style="padding: 0.2rem 0.55rem; font-size: 0.8rem; border-color:#c4b5fd; color:#5b21b6;">🔍 Ver Avance</button>
+            </div>`;
+        } else {
+          lsContent = `<span style="color: var(--text-muted); font-size: 0.85rem;">⏳ Sin iniciar</span>`;
+        }
       } else {
         lsContent = `<span style="color: var(--text-muted); font-size: 0.85rem;">⏳ Sin iniciar</span>`;
       }
@@ -259,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Ver respuestas (Reading o Listening)
+    // Ver respuestas (Reading o Listening, ya sea entregado o en progreso)
     document.querySelectorAll('.view-detail-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const username = btn.getAttribute('data-user');
@@ -313,19 +331,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetExamId = sectionType === 'listening' ? (examId + 100) : examId;
     const sub = allSubmissions.find(s => s.username === username && s.examId === targetExamId);
 
-    if (!student || !sub) {
-      alert('No se encontraron respuestas para esta sección.');
+    const prog = (sectionType === 'listening')
+      ? (allProgress[`${username}_${targetExamId}`] || allProgress[`listening_${username}_${examId}`])
+      : allProgress[`${username}_${examId}`];
+
+    const userAnswers = (sub && sub.answers) || (prog && prog.answers) || {};
+
+    if (!student || (!sub && Object.keys(userAnswers).length === 0)) {
+      alert('El alumno no tiene respuestas guardadas en esta sección aún.');
       return;
     }
 
     const defaultMax = sectionType === 'listening' ? 65 : 71;
-    const maxScore = sub.maxAutoScore || defaultMax;
-    const pct = Math.round((sub.autoScore / maxScore) * 100);
-
+    const maxScore = sub ? (sub.maxAutoScore || defaultMax) : defaultMax;
     const sectionLabel = sectionType === 'listening' ? '🎧 Listening' : '📖 Reading & Writing';
 
     document.getElementById('detailStudentName').textContent = `${student.firstName} ${student.lastName} (${student.grade})`;
-    document.getElementById('detailExamInfo').textContent = `${sectionLabel} • Examen ${examId} • Puntaje: ${sub.autoScore} / ${maxScore} (${pct}%) • Entregado: ${new Date(sub.submittedAt).toLocaleString()}`;
+
+    if (sub) {
+      const pct = Math.round((sub.autoScore / maxScore) * 100);
+      document.getElementById('detailExamInfo').textContent = `${sectionLabel} • Examen ${examId} • ✅ Entregado: ${sub.autoScore} / ${maxScore} (${pct}%) • Fecha: ${new Date(sub.submittedAt).toLocaleString()}`;
+    } else {
+      const answeredCount = Object.keys(userAnswers).filter(k => (userAnswers[k] || '').trim() !== '').length;
+      document.getElementById('detailExamInfo').textContent = `${sectionLabel} • Examen ${examId} • 🟡 En Progreso / Borrador (${answeredCount} respuestas guardadas hasta ahora) • Actualizado: ${prog && prog.updatedAt ? new Date(prog.updatedAt).toLocaleString() : 'Reciente'}`;
+    }
 
     // Cargar estructura del examen base
     try {
@@ -334,9 +363,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (data.success && data.exam) {
         if (sectionType === 'listening') {
-          renderListeningDetailBreakdown(data.exam, sub.answers);
+          renderListeningDetailBreakdown(data.exam, userAnswers);
         } else {
-          renderReadingDetailBreakdown(data.exam, sub.answers);
+          renderReadingDetailBreakdown(data.exam, userAnswers);
         }
         detailModal.classList.add('active');
       }
@@ -363,14 +392,14 @@ document.addEventListener('DOMContentLoaded', () => {
           let cAns = q.answer || (q.acceptableAnswers ? q.acceptableAnswers.join(' / ') : '');
 
           const isOk = checkAnswerMatch(uAns, q);
-          const icon = isOk ? '✅' : '❌';
-          const bg = isOk ? 'background: #f0fdf4;' : 'background: #fef2f2;';
+          const icon = !uAns ? '⚪' : (isOk ? '✅' : '❌');
+          const bg = !uAns ? 'background: #f8fafc;' : (isOk ? 'background: #f0fdf4;' : 'background: #fef2f2;');
 
           html += `
             <div style="${bg} padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
               <div style="flex: 1;">
                 <strong>${q.num}.</strong> ${q.text || `Espacio (${q.num})`}<br>
-                <span style="color: var(--text-muted);">Resp. Alumno:</span> <strong style="color: ${isOk ? 'var(--success)' : 'var(--danger)'};">${uAns || '(en blanco)'}</strong>
+                <span style="color: var(--text-muted);">Resp. Alumno:</span> <strong style="color: ${!uAns ? 'var(--text-muted)' : (isOk ? 'var(--success)' : 'var(--danger)')};">${uAns || '(en blanco / aún no respondida)'}</strong>
               </div>
               <div style="text-align: right; margin-left: 1rem;">
                 ${icon} <span style="font-size: 0.82rem; color: var(--text-muted);">Correcta: <strong style="color:var(--primary-hover)">${cAns}</strong></span>
@@ -384,14 +413,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const tq = partData.titleQuestion;
         const uAns = (userAnswers[tq.id] || '').trim();
         const isOk = uAns.toLowerCase() === (tq.answer || '').toLowerCase();
-        const icon = isOk ? '✅' : '❌';
-        const bg = isOk ? 'background: #f0fdf4;' : 'background: #fef2f2;';
+        const icon = !uAns ? '⚪' : (isOk ? '✅' : '❌');
+        const bg = !uAns ? 'background: #f8fafc;' : (isOk ? 'background: #f0fdf4;' : 'background: #fef2f2;');
 
         html += `
           <div style="${bg} padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
             <div style="flex: 1;">
               <strong>Título:</strong> ${tq.text}<br>
-              <span style="color: var(--text-muted);">Resp. Alumno:</span> <strong style="color: ${isOk ? 'var(--success)' : 'var(--danger)'};">${uAns || '(en blanco)'}</strong>
+              <span style="color: var(--text-muted);">Resp. Alumno:</span> <strong style="color: ${!uAns ? 'var(--text-muted)' : (isOk ? 'var(--success)' : 'var(--danger)')};">${uAns || '(en blanco)'}</strong>
             </div>
             <div style="text-align: right; margin-left: 1rem;">
               ${icon} <span style="font-size: 0.82rem; color: var(--text-muted);">Correcta: <strong style="color:var(--primary-hover)">${tq.answer}</strong></span>
@@ -424,14 +453,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const cAns = targets.join(' / ');
 
           const isOk = targets.length > 0 && targets.some(t => t.toLowerCase() === uAns.toLowerCase());
-          const icon = isOk ? '✅' : '❌';
-          const bg = isOk ? 'background: #f0fdf4;' : 'background: #fef2f2;';
+          const icon = !uAns ? '⚪' : (isOk ? '✅' : '❌');
+          const bg = !uAns ? 'background: #f8fafc;' : (isOk ? 'background: #f0fdf4;' : 'background: #fef2f2;');
 
           html += `
             <div style="${bg} padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
               <div style="flex: 1;">
                 <strong>${idx + 1}.</strong> ${q.text || q.activity || `Pregunta ${idx + 1}`}<br>
-                <span style="color: var(--text-muted);">Resp. Alumno:</span> <strong style="color: ${isOk ? 'var(--success)' : 'var(--danger)'};">${uAns || '(en blanco)'}</strong>
+                <span style="color: var(--text-muted);">Resp. Alumno:</span> <strong style="color: ${!uAns ? 'var(--text-muted)' : (isOk ? 'var(--success)' : 'var(--danger)')};">${uAns || '(en blanco / aún no respondida)'}</strong>
               </div>
               <div style="text-align: right; margin-left: 1rem;">
                 ${icon} <span style="font-size: 0.82rem; color: var(--text-muted);">Correcta: <strong style="color:#5b21b6">${cAns}</strong></span>
