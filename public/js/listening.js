@@ -518,22 +518,26 @@ document.addEventListener('DOMContentLoaded', () => {
   function showSubmittedState(submission) {
     saveStatus.textContent = '🔒 Entregado';
     saveStatus.style.color = '#5b21b6';
-    document.getElementById('submitBtnTop').disabled = true;
-    document.getElementById('submitBtnBottom').disabled = true;
+    const topBtn = document.getElementById('submitBtnTop');
+    const btmBtn = document.getElementById('submitBtnBottom');
+    if (topBtn) { topBtn.disabled = true; topBtn.textContent = '🔒 Listening Finalizado'; }
+    if (btmBtn) { btmBtn.disabled = true; btmBtn.textContent = '🔒 Listening Finalizado'; }
     const saveH = document.getElementById('saveProgressBtnHeader');
     const saveS = document.getElementById('saveProgressBtnSticky');
     if (saveH) saveH.style.display = 'none';
     if (saveS) saveS.style.display = 'none';
-    document.getElementById('submitBtnTop').textContent = '🔒 Listening Finalizado';
-    document.getElementById('submitBtnBottom').textContent = '🔒 Listening Finalizado';
 
+    if (submission) {
+      const score = submission.autoScore !== undefined ? submission.autoScore : 0;
       const totalExamQuestions = currentExam && currentExam.listening ?
         Object.values(currentExam.listening).reduce((sum, p) => sum + (p.questions ? p.questions.length : 0), 0) : 45;
       const maxScore = submission.maxAutoScore || totalExamQuestions || 45;
       const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
-      document.getElementById('scoreDisplay').textContent = `${score} / ${maxScore}`;
-      document.getElementById('percentageDisplay').textContent = `${pct}% de aciertos`;
-      resultsModal.classList.add('active');
+      const scoreDisp = document.getElementById('scoreDisplay');
+      const pctDisp = document.getElementById('percentageDisplay');
+      if (scoreDisp) scoreDisp.textContent = `${score} / ${maxScore}`;
+      if (pctDisp) pctDisp.textContent = `${pct}% de aciertos`;
+      if (resultsModal) resultsModal.classList.add('active');
     }
   }
 

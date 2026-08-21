@@ -200,7 +200,7 @@
       "audioFile": "/audio/listening_part4.mp3",
       "audioTitle": "Listen and draw lines",
       "audioSubtitle": "There is one example",
-      "questionCount": 10,
+      "questionCount": 15,
       "title": "Listen and draw lines (Tennis & Park)",
       "instructions": "Listen and draw a line from the name to the correct person in the picture. There is one example.",
       "image": "/images/listening_part4.png",
@@ -215,7 +215,12 @@
         { "activity": "holding the string of the kite in the tree", "answer": "Tom", "acceptableAnswers": ["Tom"] },
         { "activity": "wearing yellow t-shirt and blue jeans in deckchair", "answer": "Kim", "acceptableAnswers": ["Kim"] },
         { "activity": "boy with brown hair and gray shorts next to bike", "answer": "Matt", "acceptableAnswers": ["Matt"] },
-        { "activity": "kneeling on the ground feeding birds", "answer": "Bill", "acceptableAnswers": ["Bill"] }
+        { "activity": "kneeling on the ground feeding birds", "answer": "Bill", "acceptableAnswers": ["Bill"] },
+        { "activity": "hitting the yellow tennis ball with a green racket", "answer": "Nick", "acceptableAnswers": ["Nick"] },
+        { "activity": "running happily across the green grass", "answer": "Alice", "acceptableAnswers": ["Alice"] },
+        { "activity": "wearing a red t-shirt looking up at his kite", "answer": "Tom", "acceptableAnswers": ["Tom"] },
+        { "activity": "hitting the ball over the net with a red racket", "answer": "Grace", "acceptableAnswers": ["Grace"] },
+        { "activity": "wearing a green hoodie and beige trousers", "answer": "Bill", "acceptableAnswers": ["Bill"] }
       ]
     },
     "lpart3": {
@@ -223,7 +228,7 @@
       "audioFile": "/audio/listening_part5.mp3",
       "audioTitle": "Listen and write",
       "audioSubtitle": "Read the question. Listen and write a name or a number. There are two examples.",
-      "questionCount": 10,
+      "questionCount": 15,
       "title": "Listen and write a name or a number (Beach Day)",
       "instructions": "Read the questions. Listen and write a name or a number. There are two examples.",
       "image": "/images/listening_part5.png",
@@ -241,7 +246,12 @@
         { "text": "What colour is Grace's T-shirt?", "placeholder": "Colour", "answer": "pink", "acceptableAnswers": ["pink", "Pink"] },
         { "text": "What is Grace wearing on her head?", "placeholder": "Object on head", "answer": "a headband", "acceptableAnswers": ["a headband", "headband", "red headband", "a red headband"] },
         { "text": "What colour is the beach ball?", "placeholder": "Colours", "answer": "red, blue and yellow", "acceptableAnswers": ["red, blue and yellow", "red blue yellow", "red, yellow and blue", "colourful", "striped"] },
-        { "text": "What is Grace lying on?", "placeholder": "Object on sand", "answer": "a towel", "acceptableAnswers": ["a towel", "towel", "on a towel", "beach towel", "a beach towel"] }
+        { "text": "What is Grace lying on?", "placeholder": "Object on sand", "answer": "a towel", "acceptableAnswers": ["a towel", "towel", "on a towel", "beach towel", "a beach towel"] },
+        { "text": "What animal is the book about?", "placeholder": "Animal name", "answer": "a dolphin", "acceptableAnswers": ["a dolphin", "dolphin", "dolphins", "Dolphin"] },
+        { "text": "What colour are Grace's shorts?", "placeholder": "Colour", "answer": "red", "acceptableAnswers": ["red", "Red"] },
+        { "text": "What colour is the sky?", "placeholder": "Colour", "answer": "blue", "acceptableAnswers": ["blue", "light blue", "Blue"] },
+        { "text": "How many clouds are in the sky?", "placeholder": "Number", "answer": "2", "acceptableAnswers": ["2", "two", "Two"] },
+        { "text": "What colour is the sand on the beach?", "placeholder": "Colour", "answer": "yellow", "acceptableAnswers": ["yellow", "gold", "golden", "Yellow"] }
       ]
     },
     "lpart4": {
@@ -249,7 +259,7 @@
       "audioFile": "/audio/listening_part1.mp3",
       "audioTitle": "Listen and draw lines",
       "audioSubtitle": "There is one example",
-      "questionCount": 10,
+      "questionCount": 15,
       "title": "Listen and draw lines",
       "instructions": "Listen and draw a line from the name to the correct person in the picture. There is one example.",
       "image": "/images/listening_part1.png",
@@ -264,7 +274,12 @@
         { "activity": "hiding behind the tree trunk", "answer": "Ann", "acceptableAnswers": ["Ann"] },
         { "activity": "wearing glasses and striped tights", "answer": "Sue", "acceptableAnswers": ["Sue"] },
         { "activity": "wearing a red shirt and blue shorts", "answer": "Dan", "acceptableAnswers": ["Dan"] },
-        { "activity": "waving while riding the bicycle", "answer": "Nick", "acceptableAnswers": ["Nick"] }
+        { "activity": "waving while riding the bicycle", "answer": "Nick", "acceptableAnswers": ["Nick"] },
+        { "activity": "sitting on a tree branch eating fruit", "answer": "Lucy", "acceptableAnswers": ["Lucy"] },
+        { "activity": "wearing a purple skirt by the pond", "answer": "Jill", "acceptableAnswers": ["Jill"] },
+        { "activity": "sitting on the grass with a pet cat", "answer": "Pat", "acceptableAnswers": ["Pat"] },
+        { "activity": "wearing a yellow dress behind the tree", "answer": "Ann", "acceptableAnswers": ["Ann"] },
+        { "activity": "reading a book under the tree shade", "answer": "Sue", "acceptableAnswers": ["Sue"] }
       ]
     },
     "lpart5": {
@@ -272,7 +287,7 @@
       "audioFile": "/audio/listening_part2.mp3",
       "audioTitle": "Listen and write",
       "audioSubtitle": "Read the question. Listen and write a name or a number. There are two examples.",
-      "questionCount": 10,
+      "questionCount": 15,
       "title": "Listen and write a name or a number",
       "instructions": "Read the questions. Listen and write a name or a number. There are two examples.",
       "image": "/images/listening_part2.png",
@@ -290,7 +305,12 @@
         { "text": "How many pencils are on the table?", "placeholder": "Number of pencils", "answer": "3", "acceptableAnswers": ["3", "three", "Three"] },
         { "text": "What is on the wall above the bookcase?", "placeholder": "Object on wall", "answer": "a map", "acceptableAnswers": ["a map", "map", "world map", "a world map", "Map"] },
         { "text": "How many books are on top of the bookcase?", "placeholder": "Number of books", "answer": "2", "acceptableAnswers": ["2", "two", "Two"] },
-        { "text": "What colour is the girl's backpack?", "placeholder": "Colour of backpack", "answer": "orange", "acceptableAnswers": ["orange", "Orange"] }
+        { "text": "What colour is the girl's backpack?", "placeholder": "Colour of backpack", "answer": "orange", "acceptableAnswers": ["orange", "Orange"] },
+        { "text": "How many windows are in the classroom?", "placeholder": "Number", "answer": "2", "acceptableAnswers": ["2", "two", "Two"] },
+        { "text": "What colour is the teacher's jacket?", "placeholder": "Colour", "answer": "brown", "acceptableAnswers": ["brown", "grey", "gray", "Brown"] },
+        { "text": "What colour is the board on the wall?", "placeholder": "Colour", "answer": "green", "acceptableAnswers": ["green", "dark green", "Green"] },
+        { "text": "How many chairs can you see in the classroom?", "placeholder": "Number", "answer": "4", "acceptableAnswers": ["4", "four", "3", "three"] },
+        { "text": "What colour is the girl's sweater?", "placeholder": "Colour", "answer": "pink", "acceptableAnswers": ["pink", "red", "Pink"] }
       ]
     }
   }
