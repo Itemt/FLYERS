@@ -59,18 +59,26 @@
     <main class="container" style="max-width: 1200px; padding-top: 2rem;">
 
       <!-- Summary Stats Cards -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
-        <div style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--primary);">
-          <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Alumnos 5to</span>
-          <h2 style="font-size: 2.25rem; color: var(--text-main); margin-top: 0.25rem;" id="statTotalStudents">0</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--primary);">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Alumnos</span>
+          <h2 style="font-size: 2rem; color: var(--text-main); margin-top: 0.25rem;" id="statTotalStudents">0</h2>
         </div>
-        <div style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--success);">
-          <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Exámenes Entregados</span>
-          <h2 style="font-size: 2.25rem; color: var(--success); margin-top: 0.25rem;" id="statSubmissions">0</h2>
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid #0d9488;">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">📖 Entregas Reading</span>
+          <h2 style="font-size: 2rem; color: #0d9488; margin-top: 0.25rem;" id="statReadingSubmissions">0</h2>
         </div>
-        <div style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--warning);">
-          <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Promedio General</span>
-          <h2 style="font-size: 2.25rem; color: var(--warning); margin-top: 0.25rem;" id="statAverage">0 / 50</h2>
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid #7c3aed;">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">🎧 Entregas Listening</span>
+          <h2 style="font-size: 2rem; color: #7c3aed; margin-top: 0.25rem;" id="statListeningSubmissions">0</h2>
+        </div>
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--warning);">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Promedio Reading</span>
+          <h2 style="font-size: 1.6rem; color: var(--warning); margin-top: 0.25rem;" id="statReadingAvg">0 / 71</h2>
+        </div>
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid #a78bfa;">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Promedio Listening</span>
+          <h2 style="font-size: 1.6rem; color: #7c3aed; margin-top: 0.25rem;" id="statListeningAvg">0 / 65</h2>
         </div>
       </div>
 
@@ -94,22 +102,32 @@
               <option value="3">Examen 3</option>
             </select>
           </div>
+
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Estado:</label>
+            <select id="filterStatus" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
+              <option value="ALL">Todos</option>
+              <option value="submitted_any">Al menos 1 entregado</option>
+              <option value="submitted_both">Ambos entregados</option>
+              <option value="pending">Pendientes</option>
+            </select>
+          </div>
         </div>
 
         <input type="text" id="searchStudent" class="form-control" placeholder="🔍 Buscar por nombre..." style="max-width: 280px; padding: 0.5rem 1rem;">
       </div>
 
       <!-- Student Submissions Table -->
-      <div class="admin-table-wrapper">
+      <div class="admin-table-wrapper" style="overflow-x: auto;">
         <table class="admin-table">
           <thead>
             <tr>
               <th>Alumno</th>
               <th>Grado</th>
-              <th>Examen Asignado</th>
-              <th>Estado</th>
-              <th>Puntaje (Reading & Writing)</th>
-              <th>Acciones</th>
+              <th>Examen</th>
+              <th style="min-width: 220px;">📖 Reading & Writing (71 pts)</th>
+              <th style="min-width: 220px;">🎧 Listening (65 pts)</th>
+              <th style="min-width: 180px;">Gestión</th>
             </tr>
           </thead>
           <tbody id="studentsTableBody">
@@ -132,7 +150,7 @@
           <h2 style="color: var(--primary-hover);" id="detailStudentName">Detalle de Respuestas</h2>
           <p style="color: var(--text-muted); font-size: 0.9rem;" id="detailExamInfo">Examen Flyers</p>
         </div>
-        <span class="modal-close" id="detailCloseBtn" style="position: static;">&times;</span>
+        <span class="modal-close" id="detailCloseBtn" style="position: static; font-size: 2rem; color: #64748b; cursor: pointer;">&times;</span>
       </div>
 
       <div id="detailContent">

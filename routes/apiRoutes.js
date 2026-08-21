@@ -480,30 +480,45 @@ router.post('/admin/student/reassign', async (req, res) => {
 // ────────────────────────────────────────────────────────
 router.post('/admin/reset', async (req, res) => {
   try {
-    const { username, examId } = req.body;
+    const { username, examId, section } = req.body;
     const cleanUser = username.trim().toLowerCase();
     const eId = parseInt(examId);
+    const targetExamIds = [];
+
+    if (section === 'listening') {
+      targetExamIds.push(eId + 100);
+    } else if (section === 'reading') {
+      targetExamIds.push(eId);
+    } else {
+      // Both
+      targetExamIds.push(eId, eId + 100);
+    }
 
     const turso = await db.getTursoClient().catch(() => null);
     if (turso) {
-      await turso.execute({
-        sql: 'DELETE FROM flyers_submissions WHERE username = ? AND exam_id = ?',
-        args: [cleanUser, eId]
-      });
-      await turso.execute({
-        sql: 'DELETE FROM flyers_progress WHERE username = ? AND exam_id = ?',
-        args: [cleanUser, eId]
-      });
+      for (const id of targetExamIds) {
+        await turso.execute({
+          sql: 'DELETE FROM flyers_submissions WHERE username = ? AND exam_id = ?',
+          args: [cleanUser, id]
+        });
+        await turso.execute({
+          sql: 'DELETE FROM flyers_progress WHERE username = ? AND exam_id = ?',
+          args: [cleanUser, id]
+        });
+      }
     } else {
       await db.withLock(async () => {
         const store = await db.fetchStore();
-        store.submissions = store.submissions.filter(s => !(s.username === cleanUser && s.examId === eId));
-        delete store.progress[`${cleanUser}_${eId}`];
+        store.submissions = store.submissions.filter(s => !(s.username === cleanUser && targetExamIds.includes(s.examId)));
+        targetExamIds.forEach(id => {
+          delete store.progress[`${cleanUser}_${id}`];
+          if (id > 100) delete store.progress[`listening_${cleanUser}_${eId}`];
+        });
         await db.saveStore(store);
       });
     }
 
-    res.json({ success: true, message: 'Intento de examen reiniciado correctamente.' });
+    res.json({ success: true, message: 'Intento reiniciado correctamente.' });
   } catch (err) {
     res.status(500).json({ success: false, message: 'Error reiniciando el examen.' });
   }
