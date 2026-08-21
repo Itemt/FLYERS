@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let userAnswers = {};
   let currentPart = 1;
   let autoSaveTimer = null;
-  let isSubmitted = false;
 
   // Elementos DOM
   const userName = document.getElementById('userName');
@@ -81,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Auto-Save Interval
   function startAutoSaveInterval() {
     autoSaveTimer = setInterval(() => {
       saveProgressSilent(false);
@@ -121,51 +121,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Renderizado de Partes
   function setupTabNavigation() {
-    partsNav.innerHTML = '';
+    const navEl = document.querySelector('.parts-nav');
+    if (!navEl) return;
+    navEl.innerHTML = '';
     const totalParts = 7;
+    const parts = (currentExam && currentExam.parts) ? currentExam.parts : {};
 
     for (let i = 1; i <= totalParts; i++) {
       const partKey = `part${i}`;
-      const partData = currentExam[partKey];
+      const partData = parts[partKey];
       let qCount = 0;
       if (partData && partData.questions) {
         qCount = partData.questions.length + (partData.titleQuestion ? 1 : 0);
       }
 
       const btn = document.createElement('button');
-      btn.className = `part-tab-btn ${i === currentPart ? 'active' : ''}`;
+      btn.className = `tab-btn ${i === currentPart ? 'active' : ''}`;
       btn.textContent = `Part ${i} (${qCount} Qs)`;
       btn.setAttribute('data-part', i);
       btn.addEventListener('click', () => switchPart(i));
-      partsNav.appendChild(btn);
+      navEl.appendChild(btn);
     }
   }
 
   function switchPart(partNum) {
     currentPart = partNum;
-    document.querySelectorAll('.part-tab-btn').forEach(btn => {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.classList.toggle('active', parseInt(btn.getAttribute('data-part')) === currentPart);
     });
 
-    partIndicator.textContent = `Parte ${currentPart} de 7`;
-    prevPartBtn.disabled = currentPart === 1;
-    nextPartBtn.disabled = currentPart === 7;
+    if (partIndicator) partIndicator.textContent = `Parte ${currentPart} de 7`;
+    if (prevPartBtn) prevPartBtn.disabled = currentPart === 1;
+    if (nextPartBtn) nextPartBtn.disabled = currentPart === 7;
 
     renderPart(currentPart);
     window.scrollTo({ top: 120, behavior: 'smooth' });
   }
 
-  prevPartBtn.addEventListener('click', () => {
-    if (currentPart > 1) switchPart(currentPart - 1);
-  });
+  if (prevPartBtn) {
+    prevPartBtn.addEventListener('click', () => {
+      if (currentPart > 1) switchPart(currentPart - 1);
+    });
+  }
 
-  nextPartBtn.addEventListener('click', () => {
-    if (currentPart < 7) switchPart(currentPart + 1);
-  });
+  if (nextPartBtn) {
+    nextPartBtn.addEventListener('click', () => {
+      if (currentPart < 7) switchPart(currentPart + 1);
+    });
+  }
 
   function renderPart(partNum) {
+    const parts = (currentExam && currentExam.parts) ? currentExam.parts : {};
     const partKey = `part${partNum}`;
-    const partData = currentExam[partKey];
+    const partData = parts[partKey];
 
     if (!partData) {
       partContentContainer.innerHTML = `<div class="exam-card"><p>Parte no disponible.</p></div>`;
@@ -187,12 +195,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // PART 1
   function renderPart1(part) {
-    let wordBankHtml = part.wordList.map(w => `<span class="word-chip">${w}</span>`).join('');
+    let wordBankHtml = (part.wordList || []).map(w => `<span class="word-chip">${w}</span>`).join('');
 
-    let questionsHtml = part.questions.map(q => {
+    let questionsHtml = (part.questions || []).map(q => {
       const currentVal = userAnswers[q.id] || '';
-      let optionsHtml = `<option value="">-- Selecciona una palabra (${part.wordList.length} opciones) --</option>`;
-      part.wordList.forEach(w => {
+      let optionsHtml = `<option value="">-- Selecciona una palabra (${(part.wordList || []).length} opciones) --</option>`;
+      (part.wordList || []).forEach(w => {
         const sel = currentVal === w ? 'selected' : '';
         optionsHtml += `<option value="${w}" ${sel}>${w}</option>`;
       });
@@ -214,19 +222,35 @@ document.addEventListener('DOMContentLoaded', () => {
     partContentContainer.innerHTML = `
       <div class="exam-card">
         <div class="part-header">
-          <h2 class="part-title">Part 1 (${part.questions.length} questions)</h2>
-          <p class="part-instructions">${part.instructions}</p>
+          <h2 class="part-title">Part 1 (${(part.questions || []).length} questions)</h2>
+          <p class="part-instructions">${part.instructions || ''}</p>
         </div>
-        <div class="word-bank">${wordBankHtml}</div>
-        <div>${questionsHtml}</div>
+
+        ${part.example ? `
+          <div style="margin-bottom: 1rem;">
+            <strong style="color: var(--primary-hover); font-size: 0.95rem;">Ejemplo:</strong>
+            <span style="color: var(--text-muted);">${part.example.question} ➔ <strong>${part.example.answer}</strong></span>
+          </div>` : ''}
+
+        <div class="word-bank">
+          <div style="width: 100%; margin-bottom: 0.5rem; font-weight: 700; color: var(--primary-hover); font-size: 0.9rem;">
+            📦 PALABRAS DISPONIBLES:
+          </div>
+          ${wordBankHtml}
+        </div>
+
+        <div>
+          ${questionsHtml}
+        </div>
       </div>
     `;
+
     bindInputs();
   }
 
   // PART 2
   function renderPart2(part) {
-    let questionsHtml = part.questions.map(q => {
+    let questionsHtml = (part.questions || []).map(q => {
       const currentVal = (userAnswers[q.id] || '').toLowerCase();
       const yesSel = currentVal === 'yes' ? 'selected' : '';
       const noSel = currentVal === 'no' ? 'selected' : '';
@@ -244,26 +268,47 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }).join('');
 
+    const examplesHtml = (part.examples || []).map(ex => {
+      if (typeof ex === 'string') return `<li>${ex}</li>`;
+      return `<li>${ex.statement} ➔ <strong>${ex.answer}</strong></li>`;
+    }).join('');
+
     partContentContainer.innerHTML = `
       <div class="exam-card">
         <div class="part-header">
-          <h2 class="part-title">Part 2 (${part.questions.length} questions)</h2>
-          <p class="part-instructions">${part.instructions}</p>
+          <h2 class="part-title">Part 2 (${(part.questions || []).length} questions)</h2>
+          <p class="part-instructions">${part.instructions || ''}</p>
         </div>
-        <div class="part2-image-container">
-          <button class="btn-zoom" id="openZoomBtn">🔍 Ampliar Imagen</button>
-          <img src="${part.image}" alt="Flyers Part 2 Image" class="part2-img" id="part2Image">
+
+        <div class="part2-image-container" style="text-align:center;margin-bottom:1.5rem">
+          <button type="button" class="btn-zoom" id="openZoomBtn">🔍 Ampliar Imagen</button>
+          <img src="${part.image}" alt="Flyers Part 2 Image" class="part2-img" id="part2Image" style="cursor:zoom-in">
         </div>
-        <div>${questionsHtml}</div>
+
+        ${examplesHtml ? `
+          <div style="margin-bottom: 1.5rem; background: var(--bg-light); padding: 1rem; border-radius: var(--border-radius-sm);">
+            <strong style="color: var(--primary-hover);">Ejemplos:</strong>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted);">
+              ${examplesHtml}
+            </ul>
+          </div>` : ''}
+
+        <div>
+          ${questionsHtml}
+        </div>
       </div>
     `;
 
     const openZoomBtn = document.getElementById('openZoomBtn');
     const part2Image = document.getElementById('part2Image');
+
     const openModal = () => {
-      modalImg.src = part.image;
-      imageModal.classList.add('active');
+      if (modalImg && imageModal) {
+        modalImg.src = part.image;
+        imageModal.classList.add('active');
+      }
     };
+
     if (openZoomBtn) openZoomBtn.addEventListener('click', openModal);
     if (part2Image) part2Image.addEventListener('click', openModal);
 
@@ -271,7 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const qid = btn.getAttribute('data-qid');
         const val = btn.getAttribute('data-val');
+        
         userAnswers[qid] = val;
+        
         const parent = btn.parentElement;
         parent.querySelectorAll('.btn-yesno').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
@@ -282,17 +329,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // PART 3
   function renderPart3(part) {
-    let questionsHtml = part.questions.map(q => {
+    const options = part.options || {};
+    let optionsListHtml = Object.keys(options).map(key => `
+      <div style="margin-bottom: 0.5rem; font-size: 0.95rem;">
+        <strong style="color: var(--primary-hover);">${key}:</strong> ${options[key]}
+      </div>
+    `).join('');
+
+    let questionsHtml = (part.questions || []).map(q => {
       const currentVal = userAnswers[q.id] || '';
-      let selectHtml = `<option value="">-- Elige la respuesta --</option>`;
-      Object.keys(part.options).forEach(optKey => {
+      let selectHtml = `<option value="">-- Elige la respuesta (A-J) --</option>`;
+      Object.keys(options).forEach(optKey => {
+        if (part.example && optKey === part.example.letter) return;
         const sel = currentVal === optKey ? 'selected' : '';
-        selectHtml += `<option value="${optKey}" ${sel}>${optKey}: ${part.options[optKey]}</option>`;
+        selectHtml += `<option value="${optKey}" ${sel}>${optKey}: ${options[optKey]}</option>`;
       });
+
       return `
         <div class="question-row">
           <div class="question-text">
-            <strong>${q.num}. ${q.speaker}:</strong> ${q.text}
+            <strong>${q.num}. ${q.speaker ? q.speaker + ': ' : ''}</strong>${q.text}
           </div>
           <div class="answer-input">
             <select class="form-select answer-field" data-qid="${q.id}">
@@ -306,24 +362,43 @@ document.addEventListener('DOMContentLoaded', () => {
     partContentContainer.innerHTML = `
       <div class="exam-card">
         <div class="part-header">
-          <h2 class="part-title">Part 3 (${part.questions.length} questions)</h2>
-          <p class="part-instructions">${part.instructions}</p>
+          <h2 class="part-title">Part 3 (${(part.questions || []).length} questions)</h2>
+          <p class="part-instructions">${part.instructions || ''}</p>
         </div>
-        <div>${questionsHtml}</div>
+
+        ${part.example ? `
+          <div style="margin-bottom: 1.5rem; background: var(--primary-light); padding: 1rem; border-radius: var(--border-radius-sm);">
+            <strong style="color: var(--primary-hover);">Ejemplo:</strong>
+            <p style="margin-top: 0.25rem;"><strong>${part.example.speaker}:</strong> ${part.example.text}</p>
+            <p style="color: #0f766e; font-weight: 700;">Helen: [ ${part.example.letter} ] - ${part.example.response}</p>
+          </div>` : ''}
+
+        <div style="background: white; border: 2px solid #e2e8f0; border-radius: var(--border-radius-sm); padding: 1.25rem; margin-bottom: 1.5rem;">
+          <h4 style="color: var(--primary-hover); margin-bottom: 0.75rem;">Respuestas (A-J):</h4>
+          ${optionsListHtml}
+        </div>
+
+        <div>
+          ${questionsHtml}
+        </div>
       </div>
     `;
+
     bindInputs();
   }
 
   // PART 4
   function renderPart4(part) {
-    let questionsHtml = part.questions.map(q => {
+    let wordBankHtml = (part.wordList || []).map(w => `<span class="word-chip">${w}</span>`).join('');
+
+    let questionsHtml = (part.questions || []).map(q => {
       const currentVal = userAnswers[q.id] || '';
       let selectOptions = `<option value="">-- Palabra (${q.num}) --</option>`;
-      part.wordList.forEach(w => {
+      (part.wordList || []).forEach(w => {
         const sel = currentVal === w ? 'selected' : '';
         selectOptions += `<option value="${w}" ${sel}>${w}</option>`;
       });
+
       return `
         <div class="question-row">
           <div class="question-text">
@@ -338,9 +413,9 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }).join('');
 
-    const tq = part.titleQuestion;
+    const tq = part.titleQuestion || { id: 'p4_title', num: 8, text: 'Now choose the best name for the story.', options: [] };
     const currentTitleVal = userAnswers[tq.id] || '';
-    let titleOptionsHtml = tq.options.map((opt) => {
+    let titleOptionsHtml = (tq.options || []).map((opt) => {
       const checked = currentTitleVal === opt ? 'checked' : '';
       return `
         <label style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--border-radius-sm); cursor: pointer; margin-bottom: 0.5rem;">
@@ -350,22 +425,42 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }).join('');
 
+    const totalQCount = (part.questions ? part.questions.length : 0) + (part.titleQuestion ? 1 : 0);
+
     partContentContainer.innerHTML = `
       <div class="exam-card">
         <div class="part-header">
-          <h2 class="part-title">Part 4</h2>
-          <p class="part-instructions">${part.instructions}</p>
+          <h2 class="part-title">Part 4 (${totalQCount} questions)</h2>
+          <p class="part-instructions">${part.instructions || ''}</p>
         </div>
-        <div>${questionsHtml}</div>
-        <div style="margin-top: 2rem;"><h4>${tq.text}</h4>${titleOptionsHtml}</div>
+
+        <div class="word-bank">
+          <div style="width: 100%; margin-bottom: 0.5rem; font-weight: 700; color: var(--primary-hover);">
+            📦 BANCO DE PALABRAS:
+          </div>
+          ${wordBankHtml}
+        </div>
+
+        <div style="background: #f8fafc; border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: var(--border-radius-sm); margin-bottom: 2rem; font-size: 1.05rem; line-height: 1.8;">
+          ${part.storyText || ''}
+        </div>
+
+        <h4 style="color: var(--primary-hover); margin-bottom: 1rem;">Selecciona las palabras para cada espacio:</h4>
+        ${questionsHtml}
+
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0;">
+          <h4 style="color: var(--primary-hover); margin-bottom: 1rem;">(${totalQCount}) ${tq.text}</h4>
+          ${titleOptionsHtml}
+        </div>
       </div>
     `;
+
     bindInputs();
   }
 
   // PART 5
   function renderPart5(part) {
-    let questionsHtml = part.questions.map(q => {
+    let questionsHtml = (part.questions || []).map(q => {
       const currentVal = userAnswers[q.id] || '';
       return `
         <div class="question-row">
@@ -379,36 +474,50 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }).join('');
 
-    let paragraphsHtml = (part.paragraphs || []).map((p, i) => `
-      <div style="background: #f8fafc; border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: var(--border-radius-sm); margin-bottom: 1.5rem; font-size: 1.05rem; line-height: 1.8;">
-        <h4 style="color: var(--primary-hover); margin-bottom: 0.5rem;">Párrafo ${i+1}:</h4>
-        ${p}
-      </div>
-    `).join('');
+    const examplesHtml = (part.examples || []).map(ex => {
+      if (typeof ex === 'string') return `<li>${ex}</li>`;
+      return `<li>${ex.text || ex.statement} ➔ <strong>${ex.answer}</strong></li>`;
+    }).join('');
 
     partContentContainer.innerHTML = `
       <div class="exam-card">
         <div class="part-header">
-          <h2 class="part-title">Part 5 (${part.questions.length} questions)</h2>
-          <p class="part-instructions">${part.instructions}</p>
+          <h2 class="part-title">Part 5 (${(part.questions || []).length} questions)</h2>
+          <p class="part-instructions">${part.instructions || ''}</p>
         </div>
-        <h3 style="color: var(--primary-hover); margin-bottom: 1rem;">${part.title}</h3>
-        ${paragraphsHtml}
-        <div>${questionsHtml}</div>
+
+        <h3 style="color: var(--primary-hover); margin-bottom: 1rem;">${part.storyTitle || 'Story'}</h3>
+        <div style="background: #f8fafc; border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: var(--border-radius-sm); margin-bottom: 1.5rem; font-size: 1.05rem; white-space: pre-line; line-height: 1.8;">
+          ${part.storyText || ''}
+        </div>
+
+        ${examplesHtml ? `
+          <div style="margin-bottom: 1.5rem; background: var(--bg-light); padding: 1rem; border-radius: var(--border-radius-sm);">
+            <strong style="color: var(--primary-hover);">Ejemplos:</strong>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted);">
+              ${examplesHtml}
+            </ul>
+          </div>` : ''}
+
+        <div>
+          ${questionsHtml}
+        </div>
       </div>
     `;
+
     bindInputs();
   }
 
   // PART 6
   function renderPart6(part) {
-    let questionsHtml = part.questions.map(q => {
+    let questionsHtml = (part.questions || []).map(q => {
       const currentVal = userAnswers[q.id] || '';
       let selectHtml = `<option value="">-- Opción --</option>`;
-      q.options.forEach(opt => {
+      (q.options || []).forEach(opt => {
         const sel = currentVal === opt ? 'selected' : '';
         selectHtml += `<option value="${opt}" ${sel}>${opt}</option>`;
       });
+
       return `
         <div class="question-row">
           <div class="question-text">
@@ -426,18 +535,28 @@ document.addEventListener('DOMContentLoaded', () => {
     partContentContainer.innerHTML = `
       <div class="exam-card">
         <div class="part-header">
-          <h2 class="part-title">Part 6 (${part.questions.length} questions)</h2>
-          <p class="part-instructions">${part.instructions}</p>
+          <h2 class="part-title">Part 6 (${(part.questions || []).length} questions)</h2>
+          <p class="part-instructions">${part.instructions || ''}</p>
         </div>
-        <div>${questionsHtml}</div>
+
+        <h3 style="color: var(--primary-hover); margin-bottom: 0.5rem;">${part.title || ''}</h3>
+        ${part.example ? `
+          <div style="margin-bottom: 1.5rem; color: var(--text-muted);">
+            <strong>Ejemplo:</strong> ${part.example.text} ➔ <strong>${part.example.answer}</strong>
+          </div>` : ''}
+
+        <div>
+          ${questionsHtml}
+        </div>
       </div>
     `;
+
     bindInputs();
   }
 
   // PART 7
   function renderPart7(part) {
-    let questionsHtml = part.questions.map(q => {
+    let questionsHtml = (part.questions || []).map(q => {
       const currentVal = userAnswers[q.id] || '';
       return `
         <div class="question-row">
@@ -454,12 +573,21 @@ document.addEventListener('DOMContentLoaded', () => {
     partContentContainer.innerHTML = `
       <div class="exam-card">
         <div class="part-header">
-          <h2 class="part-title">Part 7 (${part.questions.length} questions)</h2>
-          <p class="part-instructions">${part.instructions}</p>
+          <h2 class="part-title">Part 7 (${(part.questions || []).length} questions)</h2>
+          <p class="part-instructions">${part.instructions || ''}</p>
         </div>
-        <div>${questionsHtml}</div>
+
+        ${part.example ? `
+          <div style="margin-bottom: 1.5rem; background: var(--bg-light); padding: 1rem; border-radius: var(--border-radius-sm);">
+            <strong style="color: var(--primary-hover);">Ejemplo:</strong> ${part.example.text} ➔ <strong>${part.example.answer}</strong>
+          </div>` : ''}
+
+        <div>
+          ${questionsHtml}
+        </div>
       </div>
     `;
+
     bindInputs();
   }
 
@@ -546,10 +674,19 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('submitBtnTop').addEventListener('click', submitExam);
   document.getElementById('submitBtnBottom').addEventListener('click', submitExam);
 
-  modalCloseBtn.addEventListener('click', () => imageModal.classList.remove('active'));
+  if (modalCloseBtn && imageModal) {
+    modalCloseBtn.addEventListener('click', () => imageModal.classList.remove('active'));
+  }
+  if (imageModal) {
+    imageModal.addEventListener('click', (e) => {
+      if (e.target === imageModal || e.target === modalCloseBtn) {
+        imageModal.classList.remove('active');
+      }
+    });
+  }
 
   const closeResultsModalBtn = document.getElementById('closeResultsModalBtn');
-  if (closeResultsModalBtn) {
+  if (closeResultsModalBtn && resultsModal) {
     closeResultsModalBtn.addEventListener('click', () => {
       resultsModal.classList.remove('active');
     });
