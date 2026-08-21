@@ -134,18 +134,19 @@
   <div class="modal-overlay" id="resultsModal">
     <div style="background: white; border-radius: 24px; padding: 2.5rem; max-width: 600px; width: 90%; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
       <span style="font-size: 4rem;">🏆</span>
-      <h2 style="font-size: 2rem; color: var(--primary-hover); margin-top: 0.5rem;" id="resultsTitle">¡Examen Completado!</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Has terminado el examen Cambridge Flyers (Reading & Writing).</p>
+      <h2 style="font-size: 2rem; color: var(--primary-hover); margin-top: 0.5rem;" id="resultsTitle">¡Examen Entregado!</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Tus respuestas de Reading & Writing han sido guardadas y calificadas en el sistema.</p>
 
       <div style="background: var(--primary-light); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem;">
         <span style="font-size: 0.9rem; font-weight: 700; color: var(--primary-hover); text-transform: uppercase;">Puntaje Obtenido</span>
-        <div style="font-size: 3.5rem; font-weight: 800; color: var(--primary-hover); font-family: 'Outfit', sans-serif;" id="scoreDisplay">0 / 50</div>
+        <div style="font-size: 3.5rem; font-weight: 800; color: var(--primary-hover); font-family: 'Outfit', sans-serif;" id="scoreDisplay">0 / 71</div>
         <div style="font-size: 1.1rem; font-weight: 700; color: #0f766e;" id="percentageDisplay">0%</div>
       </div>
 
-      <button class="btn-primary" id="finishExamBtn" style="margin-top: 1rem;">
-        Volver a la Página Principal
-      </button>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <button type="button" class="btn-secondary" id="closeResultsModalBtn" style="padding: 0.75rem 1.5rem;">✏️ Seguir editando respuestas</button>
+        <button type="button" class="btn-primary" id="finishExamBtn" style="padding: 0.75rem 1.5rem;">🏠 Volver al Menú</button>
+      </div>
     </div>
   </div>
 

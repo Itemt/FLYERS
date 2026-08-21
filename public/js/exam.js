@@ -68,14 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const resProg = await fetch(`/api/progress/${currentStudent.username}/${currentStudent.assignedExamId}`);
       const dataProg = await resProg.json();
 
-      if (dataProg.status === 'submitted') {
-        isSubmitted = true;
-        userAnswers = dataProg.submission ? dataProg.submission.answers : (dataProg.progress ? dataProg.progress.answers : {});
-        showSubmittedState(dataProg.submission || dataProg.progress);
-      } else {
-        userAnswers = (dataProg.answers || (dataProg.progress ? dataProg.progress.answers : {})) || {};
-        startAutoSaveInterval();
-      }
+      userAnswers = (dataProg.submission && dataProg.submission.answers) ||
+                    (dataProg.progress && dataProg.progress.answers) ||
+                    dataProg.answers || {};
+      startAutoSaveInterval();
 
       setupTabNavigation();
       renderPart(currentPart);
@@ -85,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Auto-Save Interval (sin límite de tiempo)
   function startAutoSaveInterval() {
     autoSaveTimer = setInterval(() => {
       saveProgressSilent(false);
@@ -93,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function saveProgressSilent(isManual = false) {
-    if (isSubmitted || !currentStudent) return;
+    if (!currentStudent) return;
     try {
       saveStatus.textContent = '🔄 Guardando...';
       const res = await fetch('/api/progress/save', {
@@ -113,87 +108,90 @@ document.addEventListener('DOMContentLoaded', () => {
           autosaveTime.textContent = nowTime;
           autosaveBar.style.display = 'block';
         }
-        if (isManual) {
-          showToast('✅ Progreso guardado manualmente.');
-        }
+        if (isManual) showToast('✅ Progreso guardado correctamente.');
       } else {
         saveStatus.textContent = '⚠️ Error al guardar';
         if (isManual) showToast('⚠️ Error al guardar progreso', '#ef4444');
       }
-    } catch (e) {
+    } catch (err) {
       saveStatus.textContent = '⚠️ Sin conexión';
       if (isManual) showToast('⚠️ Sin conexión con el servidor', '#ef4444');
     }
   }
 
-  // Navegación de pestañas (Tabs 1 a 7)
+  // 3. Renderizado de Partes
   function setupTabNavigation() {
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const partNum = parseInt(btn.getAttribute('data-part'));
-        switchTab(partNum);
-      });
-    });
+    partsNav.innerHTML = '';
+    const totalParts = 7;
 
-    if (prevPartBtn) {
-      prevPartBtn.addEventListener('click', () => {
-        if (currentPart > 1) {
-          switchTab(currentPart - 1);
-        }
-      });
-    }
+    for (let i = 1; i <= totalParts; i++) {
+      const partKey = `part${i}`;
+      const partData = currentExam[partKey];
+      let qCount = 0;
+      if (partData && partData.questions) {
+        qCount = partData.questions.length + (partData.titleQuestion ? 1 : 0);
+      }
 
-    if (nextPartBtn) {
-      nextPartBtn.addEventListener('click', () => {
-        if (currentPart < 7) {
-          switchTab(currentPart + 1);
-        }
-      });
+      const btn = document.createElement('button');
+      btn.className = `part-tab-btn ${i === currentPart ? 'active' : ''}`;
+      btn.textContent = `Part ${i} (${qCount} Qs)`;
+      btn.setAttribute('data-part', i);
+      btn.addEventListener('click', () => switchPart(i));
+      partsNav.appendChild(btn);
     }
   }
 
-  function switchTab(partNum) {
+  function switchPart(partNum) {
     currentPart = partNum;
-    document.querySelectorAll('.tab-btn').forEach(b => {
-      const p = parseInt(b.getAttribute('data-part'));
-      b.classList.toggle('active', p === currentPart);
+    document.querySelectorAll('.part-tab-btn').forEach(btn => {
+      btn.classList.toggle('active', parseInt(btn.getAttribute('data-part')) === currentPart);
     });
 
-    if (partIndicator) {
-      partIndicator.textContent = `Parte ${currentPart} de 7`;
-    }
-
-    if (prevPartBtn) prevPartBtn.disabled = currentPart === 1;
-    if (nextPartBtn) nextPartBtn.disabled = currentPart === 7;
+    partIndicator.textContent = `Parte ${currentPart} de 7`;
+    prevPartBtn.disabled = currentPart === 1;
+    nextPartBtn.disabled = currentPart === 7;
 
     renderPart(currentPart);
     window.scrollTo({ top: 120, behavior: 'smooth' });
   }
 
-  // Renderizar la parte seleccionada
+  prevPartBtn.addEventListener('click', () => {
+    if (currentPart > 1) switchPart(currentPart - 1);
+  });
+
+  nextPartBtn.addEventListener('click', () => {
+    if (currentPart < 7) switchPart(currentPart + 1);
+  });
+
   function renderPart(partNum) {
-    if (!currentExam || !currentExam.parts) return;
-    const parts = currentExam.parts;
+    const partKey = `part${partNum}`;
+    const partData = currentExam[partKey];
+
+    if (!partData) {
+      partContentContainer.innerHTML = `<div class="exam-card"><p>Parte no disponible.</p></div>`;
+      return;
+    }
 
     switch (partNum) {
-      case 1: renderPart1(parts.part1); break;
-      case 2: renderPart2(parts.part2); break;
-      case 3: renderPart3(parts.part3); break;
-      case 4: renderPart4(parts.part4); break;
-      case 5: renderPart5(parts.part5); break;
-      case 6: renderPart6(parts.part6); break;
-      case 7: renderPart7(parts.part7); break;
-      default: partContentContainer.innerHTML = '<div>Parte no encontrada</div>';
+      case 1: renderPart1(partData); break;
+      case 2: renderPart2(partData); break;
+      case 3: renderPart3(partData); break;
+      case 4: renderPart4(partData); break;
+      case 5: renderPart5(partData); break;
+      case 6: renderPart6(partData); break;
+      case 7: renderPart7(partData); break;
+      default:
+        partContentContainer.innerHTML = `<div class="exam-card"><p>Parte no encontrada.</p></div>`;
     }
   }
 
   // PART 1
   function renderPart1(part) {
     let wordBankHtml = part.wordList.map(w => `<span class="word-chip">${w}</span>`).join('');
-    
+
     let questionsHtml = part.questions.map(q => {
       const currentVal = userAnswers[q.id] || '';
-      let optionsHtml = `<option value="">-- Elige la palabra correcta --</option>`;
+      let optionsHtml = `<option value="">-- Selecciona una palabra (${part.wordList.length} opciones) --</option>`;
       part.wordList.forEach(w => {
         const sel = currentVal === w ? 'selected' : '';
         optionsHtml += `<option value="${w}" ${sel}>${w}</option>`;
@@ -205,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <strong>${q.num}.</strong> ${q.text}
           </div>
           <div class="answer-input">
-            <select class="form-select answer-field" data-qid="${q.id}" ${isSubmitted ? 'disabled' : ''}>
+            <select class="form-select answer-field" data-qid="${q.id}">
               ${optionsHtml}
             </select>
           </div>
@@ -219,25 +217,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <h2 class="part-title">Part 1 (${part.questions.length} questions)</h2>
           <p class="part-instructions">${part.instructions}</p>
         </div>
-
-        <div style="margin-bottom: 1rem;">
-          <strong style="color: var(--primary-hover); font-size: 0.95rem;">Ejemplo:</strong>
-          <span style="color: var(--text-muted);">${part.example.question} ➔ <strong>${part.example.answer}</strong></span>
-        </div>
-
-        <div class="word-bank">
-          <div style="width: 100%; margin-bottom: 0.5rem; font-weight: 700; color: var(--primary-hover); font-size: 0.9rem;">
-            📦 PALABRAS DISPONIBLES:
-          </div>
-          ${wordBankHtml}
-        </div>
-
-        <div>
-          ${questionsHtml}
-        </div>
+        <div class="word-bank">${wordBankHtml}</div>
+        <div>${questionsHtml}</div>
       </div>
     `;
-
     bindInputs();
   }
 
@@ -254,8 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <strong>${q.num}.</strong> ${q.text}
           </div>
           <div class="yes-no-group">
-            <button type="button" class="btn-yesno yes ${yesSel}" data-qid="${q.id}" data-val="yes" ${isSubmitted ? 'disabled' : ''}>YES</button>
-            <button type="button" class="btn-yesno no ${noSel}" data-qid="${q.id}" data-val="no" ${isSubmitted ? 'disabled' : ''}>NO</button>
+            <button type="button" class="btn-yesno yes ${yesSel}" data-qid="${q.id}" data-val="yes">YES</button>
+            <button type="button" class="btn-yesno no ${noSel}" data-qid="${q.id}" data-val="no">NO</button>
           </div>
         </div>
       `;
@@ -267,44 +250,28 @@ document.addEventListener('DOMContentLoaded', () => {
           <h2 class="part-title">Part 2 (${part.questions.length} questions)</h2>
           <p class="part-instructions">${part.instructions}</p>
         </div>
-
         <div class="part2-image-container">
           <button class="btn-zoom" id="openZoomBtn">🔍 Ampliar Imagen</button>
           <img src="${part.image}" alt="Flyers Part 2 Image" class="part2-img" id="part2Image">
         </div>
-
-        <div style="margin-bottom: 1.5rem; background: var(--bg-light); padding: 1rem; border-radius: var(--border-radius-sm);">
-          <strong style="color: var(--primary-hover);">Ejemplos:</strong>
-          <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted);">
-            ${part.examples.map(ex => `<li>${ex.statement} ➔ <strong>${ex.answer}</strong></li>`).join('')}
-          </ul>
-        </div>
-
-        <div>
-          ${questionsHtml}
-        </div>
+        <div>${questionsHtml}</div>
       </div>
     `;
 
     const openZoomBtn = document.getElementById('openZoomBtn');
     const part2Image = document.getElementById('part2Image');
-
     const openModal = () => {
       modalImg.src = part.image;
       imageModal.classList.add('active');
     };
-
     if (openZoomBtn) openZoomBtn.addEventListener('click', openModal);
     if (part2Image) part2Image.addEventListener('click', openModal);
 
     document.querySelectorAll('.btn-yesno').forEach(btn => {
       btn.addEventListener('click', () => {
-        if (isSubmitted) return;
         const qid = btn.getAttribute('data-qid');
         const val = btn.getAttribute('data-val');
-        
         userAnswers[qid] = val;
-        
         const parent = btn.parentElement;
         parent.querySelectorAll('.btn-yesno').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
@@ -315,28 +282,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // PART 3
   function renderPart3(part) {
-    let optionsListHtml = Object.keys(part.options).map(key => `
-      <div style="margin-bottom: 0.5rem; font-size: 0.95rem;">
-        <strong style="color: var(--primary-hover);">${key}:</strong> ${part.options[key]}
-      </div>
-    `).join('');
-
     let questionsHtml = part.questions.map(q => {
       const currentVal = userAnswers[q.id] || '';
-      let selectHtml = `<option value="">-- Elige la respuesta (A-J) --</option>`;
+      let selectHtml = `<option value="">-- Elige la respuesta --</option>`;
       Object.keys(part.options).forEach(optKey => {
-        if (optKey === part.example.letter) return;
         const sel = currentVal === optKey ? 'selected' : '';
         selectHtml += `<option value="${optKey}" ${sel}>${optKey}: ${part.options[optKey]}</option>`;
       });
-
       return `
         <div class="question-row">
           <div class="question-text">
             <strong>${q.num}. ${q.speaker}:</strong> ${q.text}
           </div>
           <div class="answer-input">
-            <select class="form-select answer-field" data-qid="${q.id}" ${isSubmitted ? 'disabled' : ''}>
+            <select class="form-select answer-field" data-qid="${q.id}">
               ${selectHtml}
             </select>
           </div>
@@ -350,31 +309,14 @@ document.addEventListener('DOMContentLoaded', () => {
           <h2 class="part-title">Part 3 (${part.questions.length} questions)</h2>
           <p class="part-instructions">${part.instructions}</p>
         </div>
-
-        <div style="margin-bottom: 1.5rem; background: var(--primary-light); padding: 1rem; border-radius: var(--border-radius-sm);">
-          <strong style="color: var(--primary-hover);">Ejemplo:</strong>
-          <p style="margin-top: 0.25rem;"><strong>${part.example.speaker}:</strong> ${part.example.text}</p>
-          <p style="color: #0f766e; font-weight: 700;">Helen: [ ${part.example.letter} ] - ${part.example.response}</p>
-        </div>
-
-        <div style="background: white; border: 2px solid #e2e8f0; border-radius: var(--border-radius-sm); padding: 1.25rem; margin-bottom: 1.5rem;">
-          <h4 style="color: var(--primary-hover); margin-bottom: 0.75rem;">Respuestas (A-J):</h4>
-          ${optionsListHtml}
-        </div>
-
-        <div>
-          ${questionsHtml}
-        </div>
+        <div>${questionsHtml}</div>
       </div>
     `;
-
     bindInputs();
   }
 
   // PART 4
   function renderPart4(part) {
-    let wordBankHtml = part.wordList.map(w => `<span class="word-chip">${w}</span>`).join('');
-
     let questionsHtml = part.questions.map(q => {
       const currentVal = userAnswers[q.id] || '';
       let selectOptions = `<option value="">-- Palabra (${q.num}) --</option>`;
@@ -382,14 +324,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const sel = currentVal === w ? 'selected' : '';
         selectOptions += `<option value="${w}" ${sel}>${w}</option>`;
       });
-
       return `
         <div class="question-row">
           <div class="question-text">
             <strong>Espacio (${q.num}):</strong> Selección para número (${q.num})
           </div>
           <div class="answer-input">
-            <select class="form-select answer-field" data-qid="${q.id}" ${isSubmitted ? 'disabled' : ''}>
+            <select class="form-select answer-field" data-qid="${q.id}">
               ${selectOptions}
             </select>
           </div>
@@ -403,42 +344,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const checked = currentTitleVal === opt ? 'checked' : '';
       return `
         <label style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--border-radius-sm); cursor: pointer; margin-bottom: 0.5rem;">
-          <input type="radio" name="${tq.id}" class="answer-radio" data-qid="${tq.id}" value="${opt}" ${checked} ${isSubmitted ? 'disabled' : ''}>
+          <input type="radio" name="${tq.id}" class="answer-radio" data-qid="${tq.id}" value="${opt}" ${checked}>
           <span style="font-weight: 600; color: var(--text-main);">${opt}</span>
         </label>
       `;
     }).join('');
 
-    const totalQCount = (part.questions ? part.questions.length : 0) + (part.titleQuestion ? 1 : 0);
-
     partContentContainer.innerHTML = `
       <div class="exam-card">
         <div class="part-header">
-          <h2 class="part-title">Part 4 (${totalQCount} questions)</h2>
+          <h2 class="part-title">Part 4</h2>
           <p class="part-instructions">${part.instructions}</p>
         </div>
-
-        <div class="word-bank">
-          <div style="width: 100%; margin-bottom: 0.5rem; font-weight: 700; color: var(--primary-hover);">
-            📦 BANCO DE PALABRAS:
-          </div>
-          ${wordBankHtml}
-        </div>
-
-        <div style="background: #f8fafc; border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: var(--border-radius-sm); margin-bottom: 2rem; font-size: 1.05rem; line-height: 1.8;">
-          ${part.storyText}
-        </div>
-
-        <h4 style="color: var(--primary-hover); margin-bottom: 1rem;">Selecciona las palabras para cada espacio:</h4>
-        ${questionsHtml}
-
-        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0;">
-          <h4 style="color: var(--primary-hover); margin-bottom: 1rem;">(${totalQCount}) ${tq.text}</h4>
-          ${titleOptionsHtml}
-        </div>
+        <div>${questionsHtml}</div>
+        <div style="margin-top: 2rem;"><h4>${tq.text}</h4>${titleOptionsHtml}</div>
       </div>
     `;
-
     bindInputs();
   }
 
@@ -452,11 +373,18 @@ document.addEventListener('DOMContentLoaded', () => {
             <strong>${q.num}.</strong> ${q.text}
           </div>
           <div class="answer-input">
-            <input type="text" class="form-control answer-field" data-qid="${q.id}" value="${currentVal}" placeholder="1, 2, 3 o 4 palabras" ${isSubmitted ? 'disabled' : ''}>
+            <input type="text" class="form-control answer-field" data-qid="${q.id}" value="${currentVal}" placeholder="1, 2, 3 o 4 palabras">
           </div>
         </div>
       `;
     }).join('');
+
+    let paragraphsHtml = (part.paragraphs || []).map((p, i) => `
+      <div style="background: #f8fafc; border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: var(--border-radius-sm); margin-bottom: 1.5rem; font-size: 1.05rem; line-height: 1.8;">
+        <h4 style="color: var(--primary-hover); margin-bottom: 0.5rem;">Párrafo ${i+1}:</h4>
+        ${p}
+      </div>
+    `).join('');
 
     partContentContainer.innerHTML = `
       <div class="exam-card">
@@ -464,25 +392,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <h2 class="part-title">Part 5 (${part.questions.length} questions)</h2>
           <p class="part-instructions">${part.instructions}</p>
         </div>
-
-        <h3 style="color: var(--primary-hover); margin-bottom: 1rem;">${part.storyTitle || 'Story'}</h3>
-        <div style="background: #f8fafc; border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: var(--border-radius-sm); margin-bottom: 1.5rem; font-size: 1.05rem; white-space: pre-line;">
-          ${part.storyText}
-        </div>
-
-        <div style="margin-bottom: 1.5rem; background: var(--bg-light); padding: 1rem; border-radius: var(--border-radius-sm);">
-          <strong style="color: var(--primary-hover);">Ejemplos:</strong>
-          <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted);">
-            ${part.examples.map(ex => `<li>${ex}</li>`).join('')}
-          </ul>
-        </div>
-
-        <div>
-          ${questionsHtml}
-        </div>
+        <h3 style="color: var(--primary-hover); margin-bottom: 1rem;">${part.title}</h3>
+        ${paragraphsHtml}
+        <div>${questionsHtml}</div>
       </div>
     `;
-
     bindInputs();
   }
 
@@ -495,14 +409,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const sel = currentVal === opt ? 'selected' : '';
         selectHtml += `<option value="${opt}" ${sel}>${opt}</option>`;
       });
-
       return `
         <div class="question-row">
           <div class="question-text">
             <strong>${q.num}.</strong> ${q.text}
           </div>
           <div class="answer-input">
-            <select class="form-select answer-field" data-qid="${q.id}" ${isSubmitted ? 'disabled' : ''}>
+            <select class="form-select answer-field" data-qid="${q.id}">
               ${selectHtml}
             </select>
           </div>
@@ -516,18 +429,9 @@ document.addEventListener('DOMContentLoaded', () => {
           <h2 class="part-title">Part 6 (${part.questions.length} questions)</h2>
           <p class="part-instructions">${part.instructions}</p>
         </div>
-
-        <h3 style="color: var(--primary-hover); margin-bottom: 0.5rem;">${part.title}</h3>
-        <div style="margin-bottom: 1.5rem; color: var(--text-muted);">
-          <strong>Ejemplo:</strong> ${part.example.text} ➔ <strong>${part.example.answer}</strong>
-        </div>
-
-        <div>
-          ${questionsHtml}
-        </div>
+        <div>${questionsHtml}</div>
       </div>
     `;
-
     bindInputs();
   }
 
@@ -541,7 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <strong>${q.num}.</strong> ${q.text}
           </div>
           <div class="answer-input">
-            <input type="text" class="form-control answer-field" data-qid="${q.id}" value="${currentVal}" placeholder="Escribe 1 palabra" ${isSubmitted ? 'disabled' : ''}>
+            <input type="text" class="form-control answer-field" data-qid="${q.id}" value="${currentVal}" placeholder="Escribe 1 palabra">
           </div>
         </div>
       `;
@@ -553,30 +457,20 @@ document.addEventListener('DOMContentLoaded', () => {
           <h2 class="part-title">Part 7 (${part.questions.length} questions)</h2>
           <p class="part-instructions">${part.instructions}</p>
         </div>
-
-        <div style="margin-bottom: 1.5rem; background: var(--bg-light); padding: 1rem; border-radius: var(--border-radius-sm);">
-          <strong style="color: var(--primary-hover);">Ejemplo:</strong> ${part.example.text} ➔ <strong>${part.example.answer}</strong>
-        </div>
-
-        <div>
-          ${questionsHtml}
-        </div>
+        <div>${questionsHtml}</div>
       </div>
     `;
-
     bindInputs();
   }
 
   function bindInputs() {
     document.querySelectorAll('.answer-field').forEach(input => {
       input.addEventListener('change', () => {
-        if (isSubmitted) return;
         const qid = input.getAttribute('data-qid');
         userAnswers[qid] = input.value.trim();
         saveProgressSilent(false);
       });
       input.addEventListener('input', () => {
-        if (isSubmitted) return;
         const qid = input.getAttribute('data-qid');
         userAnswers[qid] = input.value.trim();
       });
@@ -584,7 +478,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.answer-radio').forEach(radio => {
       radio.addEventListener('change', () => {
-        if (isSubmitted) return;
         const qid = radio.getAttribute('data-qid');
         userAnswers[qid] = radio.value;
         saveProgressSilent(false);
@@ -594,14 +487,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Submit Exam Function
   async function submitExam() {
-    if (isSubmitted) return;
-
-    const confirmSubmit = confirm('¿Estás seguro de que deseas entregar tu examen Flyers? No podrás modificar tus respuestas después.');
+    const confirmSubmit = confirm('¿Deseas entregar tu examen de Reading & Writing y calcular tu puntaje? Podrás seguir revisando o modificando tus respuestas después si lo necesitas.');
     if (!confirmSubmit) return;
 
-    clearInterval(autoSaveTimer);
-
     try {
+      saveStatus.textContent = '🔄 Entregando...';
       const res = await fetch('/api/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -614,7 +504,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
 
       if (data.success && data.result) {
-        isSubmitted = true;
         showSubmittedState({
           autoScore: data.result.score,
           maxAutoScore: data.result.maxScore
@@ -629,19 +518,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showSubmittedState(submission) {
-    saveStatus.textContent = '🔒 Examen Entregado';
+    saveStatus.textContent = '🟢 Entregado y Guardado';
     saveStatus.style.color = 'var(--success)';
     
-    document.getElementById('submitBtnTop').disabled = true;
-    document.getElementById('submitBtnBottom').disabled = true;
-    const saveHeaderBtn = document.getElementById('saveProgressBtnHeader');
-    const saveStickyBtn = document.getElementById('saveProgressBtnSticky');
-
-    if (saveHeaderBtn) saveHeaderBtn.style.display = 'none';
-    if (saveStickyBtn) saveStickyBtn.style.display = 'none';
-
-    document.getElementById('submitBtnTop').textContent = '🔒 Examen Finalizado';
-    document.getElementById('submitBtnBottom').textContent = '🔒 Examen Finalizado';
+    const submitTop = document.getElementById('submitBtnTop');
+    const submitBtm = document.getElementById('submitBtnBottom');
+    if (submitTop) { submitTop.disabled = false; submitTop.textContent = '🚀 Actualizar Entrega'; }
+    if (submitBtm) { submitBtm.disabled = false; submitBtm.textContent = '🚀 Actualizar Entrega'; }
 
     if (submission) {
       const score = submission.autoScore !== undefined ? submission.autoScore : 0;
@@ -654,26 +537,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Guardar progreso manual listeners
+  // Event Listeners
   const saveHeaderBtn = document.getElementById('saveProgressBtnHeader');
   const saveStickyBtn = document.getElementById('saveProgressBtnSticky');
-
-  if (saveHeaderBtn) {
-    saveHeaderBtn.addEventListener('click', () => saveProgressSilent(true));
-  }
-  if (saveStickyBtn) {
-    saveStickyBtn.addEventListener('click', () => saveProgressSilent(true));
-  }
+  if (saveHeaderBtn) saveHeaderBtn.addEventListener('click', () => saveProgressSilent(true));
+  if (saveStickyBtn) saveStickyBtn.addEventListener('click', () => saveProgressSilent(true));
 
   document.getElementById('submitBtnTop').addEventListener('click', submitExam);
   document.getElementById('submitBtnBottom').addEventListener('click', submitExam);
 
-  modalCloseBtn.addEventListener('click', () => {
-    imageModal.classList.remove('active');
-  });
+  modalCloseBtn.addEventListener('click', () => imageModal.classList.remove('active'));
+
+  const closeResultsModalBtn = document.getElementById('closeResultsModalBtn');
+  if (closeResultsModalBtn) {
+    closeResultsModalBtn.addEventListener('click', () => {
+      resultsModal.classList.remove('active');
+    });
+  }
 
   document.getElementById('finishExamBtn').addEventListener('click', () => {
-    localStorage.removeItem('flyers_student');
     window.location.href = '/';
   });
 

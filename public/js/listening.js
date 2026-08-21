@@ -161,14 +161,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const resProg = await fetch(`/api/progress/listening/${currentStudent.username}/${currentStudent.assignedExamId}`);
       const dataProg = await resProg.json();
 
-      if (dataProg.status === 'submitted') {
-        isSubmitted = true;
-        userAnswers = dataProg.answers || {};
-        showSubmittedState(dataProg);
-      } else {
-        userAnswers = dataProg.answers || {};
-        startAutoSave();
-      }
+      userAnswers = (dataProg.answers || (dataProg.progress ? dataProg.progress.answers : {})) || {};
+      startAutoSave();
 
       totalListeningParts = Object.keys(currentExam.listening).length;
       buildPartsTabs();
@@ -254,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return `
         <div class="match-name-row" id="row_${qid}" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.85rem 1.25rem;background:#f8fafc;border-radius:12px;border:1.5px solid #e2e8f0;margin-bottom:0.6rem">
           <div style="font-weight:700;font-size:0.95rem;color:#1e293b;flex:1"><span style="color:#7c3aed;font-weight:800;margin-right:0.5rem">${idx+1}.</span>${q.activity}</div>
-          <select class="match-select listening-answer" data-qid="${qid}" ${isSubmitted ? 'disabled' : ''} style="width:200px;margin-top:0;padding:0.5rem 0.85rem;border-radius:8px;border:2px solid #e2e8f0;font-weight:700;color:#5b21b6">
+          <select class="match-select listening-answer" data-qid="${qid}" style="width:200px;margin-top:0;padding:0.5rem 0.85rem;border-radius:8px;border:2px solid #e2e8f0;font-weight:700;color:#5b21b6">
             <option value="">— Selecciona —</option>
             ${(partData.names || []).map(n => `<option value="${n}" ${currentVal === n ? 'selected' : ''}>${n}</option>`).join('')}
           </select>
@@ -297,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="listen-question-row">
           <div class="listen-q-num">${idx + 1}</div>
           <div class="listen-q-text">${q.text}</div>
-          <input type="text" class="listen-q-input listening-answer" data-qid="${qid}" value="${currentVal}" placeholder="${q.placeholder || 'Escribe aquí'}" ${isSubmitted ? 'disabled' : ''}>
+          <input type="text" class="listen-q-input listening-answer" data-qid="${qid}" value="${currentVal}" placeholder="${q.placeholder || 'Escribe aquí'}">
         </div>`;
     }).join('');
 
@@ -374,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const optionsHtml = (q.options || []).map(opt => `
         <label class="choice-label" style="display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-width:${isLetterOnly ? '80px' : 'auto'};padding:0.75rem 1.25rem;background:${currentVal === opt ? '#ede9fe' : '#f8fafc'};border:2px solid ${currentVal === opt ? '#7c3aed' : '#e2e8f0'};border-radius:10px;cursor:pointer;transition:all 0.15s;font-weight:700;color:${currentVal === opt ? '#5b21b6' : '#1e293b'}">
-          <input type="radio" name="${qid}" class="listening-answer" data-qid="${qid}" value="${opt}" ${currentVal === opt ? 'checked' : ''} ${isSubmitted ? 'disabled' : ''} style="accent-color:#7c3aed">
+          <input type="radio" name="${qid}" class="listening-answer" data-qid="${qid}" value="${opt}" ${currentVal === opt ? 'checked' : ''} style="accent-color:#7c3aed">
           <span>${opt}</span>
         </label>`).join('');
 
@@ -411,62 +405,69 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="listen-question-row">
           <div class="listen-q-num">${idx+1}</div>
           <div class="listen-q-text">${q.text}</div>
-          <input type="text" class="listen-q-input listening-answer" data-qid="${qid}" value="${currentVal}" placeholder="${q.placeholder || 'Color o acción'}" ${isSubmitted ? 'disabled' : ''}>
+          <input type="text" class="listen-q-input listening-answer" data-qid="${qid}" value="${currentVal}" placeholder="${q.placeholder || 'Color o acción'}">
         </div>`;
     }).join('');
 
     listeningContent.innerHTML = `
       <div class="listening-card">
         <div class="listening-part-badge">Listening Part ${currentPart}</div>
-        <div class="listening-part-title">${partData.title || 'Listen and colour / draw'}</div>
-        <div class="listening-instructions">🎧 ${partData.instructions || 'Listen and colour the picture.'}</div>
-        ${partData.image ? `<img src="${partData.image}" alt="Coloring image" style="width:100%;max-height:350px;object-fit:contain;border-radius:14px;margin-bottom:1.5rem;box-shadow:0 4px 16px rgba(0,0,0,0.12)">` : ''}
+        <div class="listening-part-title">${partData.title || 'Listen and color / write'}</div>
+        <div class="listening-instructions">🎧 ${partData.instructions || 'Listen and color or write.'}</div>
+        ${partData.image ? `
+          <div class="zoomable-image-wrapper">
+            <button type="button" class="zoom-hint-btn" onclick="window.openListeningZoom('${partData.image}')">🔍 Click para Ampliar Imagen Completa</button>
+            <img src="${partData.image}" alt="Reference" class="zoomable-img" onclick="window.openListeningZoom('${partData.image}')" title="Click para ver en pantalla completa">
+          </div>
+        ` : ''}
         <div>${questionsHtml}</div>
       </div>`;
 
     bindListeningInputs();
   }
 
-  // ── Bind listening inputs ──
+  // ── Bind Inputs ──
   function bindListeningInputs() {
-    document.querySelectorAll('.listening-answer').forEach(input => {
-      const type = input.tagName.toLowerCase();
-      const evt = (type === 'select' || input.type === 'radio') ? 'change' : 'input';
-      input.addEventListener(evt, () => {
-        if (isSubmitted) return;
-        const qid = input.getAttribute('data-qid');
-        userAnswers[qid] = input.value.trim();
+    document.querySelectorAll('.listening-answer').forEach(el => {
+      el.addEventListener('change', (e) => {
+        const qid = e.target.getAttribute('data-qid');
+        const val = e.target.value.trim();
+        userAnswers[qid] = val;
 
-        if (input.type === 'radio') {
-          const groupName = input.name;
-          document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
-            const label = r.closest('label');
-            if (label) {
-              if (r.checked) {
-                label.style.background = '#ede9fe';
-                label.style.borderColor = '#7c3aed';
-                label.style.color = '#5b21b6';
-              } else {
-                label.style.background = '#f8fafc';
-                label.style.borderColor = '#e2e8f0';
-                label.style.color = '#1e293b';
-              }
+        // Visual update for radio choices
+        if (e.target.type === 'radio') {
+          const name = e.target.name;
+          document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+            const lbl = r.closest('.choice-label');
+            if (lbl) {
+              lbl.style.background = r.checked ? '#ede9fe' : '#f8fafc';
+              lbl.style.borderColor = r.checked ? '#7c3aed' : '#e2e8f0';
+              lbl.style.color = r.checked ? '#5b21b6' : '#1e293b';
             }
           });
         }
 
         saveProgressSilent(false);
       });
+
+      if (el.tagName === 'INPUT' && el.type === 'text') {
+        el.addEventListener('input', (e) => {
+          const qid = e.target.getAttribute('data-qid');
+          userAnswers[qid] = e.target.value;
+        });
+      }
     });
   }
 
-  // ── Autosave ──
+  // ── Auto-Save ──
   function startAutoSave() {
-    autoSaveTimer = setInterval(() => saveProgressSilent(false), 12000);
+    autoSaveTimer = setInterval(() => {
+      saveProgressSilent(false);
+    }, 10000);
   }
 
   async function saveProgressSilent(isManual = false) {
-    if (isSubmitted || !currentStudent) return;
+    if (!currentStudent) return;
     try {
       saveStatus.textContent = '🔄 Guardando...';
       const res = await fetch('/api/progress/listening/save', {
@@ -486,7 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
           autosaveTime.textContent = nowTime;
           autosaveBar.style.display = 'block';
         }
-        if (isManual) showToast('✅ Progreso guardado manualmente.');
+        if (isManual) showToast('✅ Progreso guardado correctamente.');
       } else {
         saveStatus.textContent = '⚠️ Error al guardar';
         if (isManual) showToast('⚠️ Error al guardar progreso', '#ef4444');
@@ -499,12 +500,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Submit Listening ──
   async function submitListening() {
-    if (isSubmitted) return;
-    const confirm_ = confirm('¿Estás seguro de que deseas entregar la sección de Listening? No podrás modificar tus respuestas después.');
+    const confirm_ = confirm('¿Deseas entregar tus respuestas de Listening y calcular tu puntaje? Podrás seguir revisando o modificando tus respuestas después si lo necesitas.');
     if (!confirm_) return;
-    clearInterval(autoSaveTimer);
-    audioEl.pause();
     try {
+      saveStatus.textContent = '🔄 Entregando...';
       const res = await fetch('/api/submit/listening', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -516,7 +515,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const data = await res.json();
       if (data.success && data.result) {
-        isSubmitted = true;
         showSubmittedState({ autoScore: data.result.score, maxAutoScore: data.result.maxScore });
       } else {
         alert(data.message || 'Error entregando el listening.');
@@ -528,22 +526,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showSubmittedState(submission) {
-    saveStatus.textContent = '🔒 Entregado';
+    saveStatus.textContent = '🟢 Entregado y Guardado';
     saveStatus.style.color = '#5b21b6';
     const topBtn = document.getElementById('submitBtnTop');
     const btmBtn = document.getElementById('submitBtnBottom');
-    if (topBtn) { topBtn.disabled = true; topBtn.textContent = '🔒 Listening Finalizado'; }
-    if (btmBtn) { btmBtn.disabled = true; btmBtn.textContent = '🔒 Listening Finalizado'; }
-    const saveH = document.getElementById('saveProgressBtnHeader');
-    const saveS = document.getElementById('saveProgressBtnSticky');
-    if (saveH) saveH.style.display = 'none';
-    if (saveS) saveS.style.display = 'none';
+    if (topBtn) { topBtn.disabled = false; topBtn.textContent = '🚀 Actualizar Entrega Listening'; }
+    if (btmBtn) { btmBtn.disabled = false; btmBtn.textContent = '🚀 Actualizar Entrega Listening'; }
 
     if (submission) {
       const score = submission.autoScore !== undefined ? submission.autoScore : 0;
       const totalExamQuestions = currentExam && currentExam.listening ?
-        Object.values(currentExam.listening).reduce((sum, p) => sum + (p.questions ? p.questions.length : 0), 0) : 45;
-      const maxScore = submission.maxAutoScore || totalExamQuestions || 45;
+        Object.values(currentExam.listening).reduce((sum, p) => sum + (p.questions ? p.questions.length : 0), 0) : 65;
+      const maxScore = submission.maxAutoScore || totalExamQuestions || 65;
       const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
       const scoreDisp = document.getElementById('scoreDisplay');
       const pctDisp = document.getElementById('percentageDisplay');
@@ -584,6 +578,13 @@ document.addEventListener('DOMContentLoaded', () => {
       imageModal.classList.remove('active');
     }
   });
+
+  const closeListeningResultsBtn = document.getElementById('closeListeningResultsBtn');
+  if (closeListeningResultsBtn) {
+    closeListeningResultsBtn.addEventListener('click', () => {
+      if (resultsModal) resultsModal.classList.remove('active');
+    });
+  }
 
   // ── Button listeners ──
   const saveHeaderBtn = document.getElementById('saveProgressBtnHeader');
