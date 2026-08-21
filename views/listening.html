@@ -276,9 +276,60 @@
     }
     .match-name-row:focus-within { border-color: #a78bfa; }
     .match-name-label { font-weight: 800; font-size: 0.95rem; color: #5b21b6; min-width: 50px; }
+    .zoomable-image-wrapper {
+      position: relative;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.75rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .zoomable-image-wrapper:hover {
+      border-color: #a78bfa;
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.12);
+    }
+    .zoomable-img {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 12px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .zoomable-img:hover {
+      transform: scale(1.01);
+    }
+    .zoom-hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #7c3aed;
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 0.85rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .zoom-hint-btn:hover {
+      background: #5b21b6;
+      transform: scale(1.05);
+    }
     @media (max-width: 640px) {
       .name-match-grid { grid-template-columns: 1fr; }
       .audio-controls { gap: 0.6rem; }
+      .zoomable-img { max-height: 55vh; }
     }
   </style>
 </head>
@@ -298,7 +349,7 @@
     </div>
   </nav>
 
-  <main class="container" style="max-width:1000px;padding-top:1.5rem">
+  <main class="exam-container" style="max-width:1000px;padding-top:1.5rem">
 
     <div style="background:white;border-radius:var(--border-radius);padding:1.75rem 2rem;box-shadow:var(--box-shadow);margin-bottom:1.5rem;border:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
       <div>
@@ -307,45 +358,45 @@
       </div>
       <div style="display:flex;gap:0.75rem">
         <button class="btn-secondary" id="saveProgressBtnHeader" style="padding:0.75rem 1.25rem">💾 Guardar Progreso</button>
-        <button class="btn-primary" id="submitBtnTop" style="width:auto;padding:0.75rem 1.5rem;background:#7c3aed;border-color:#7c3aed">🚀 Enviar Listening</button>
+        <button class="btn-primary" id="submitBtnTop" style="padding:0.75rem 1.5rem;background:#7c3aed;border-color:#7c3aed">🚀 Entregar Listening</button>
       </div>
     </div>
 
-    <div id="autosave-bar" style="display:none;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:10px 18px;margin-bottom:1.5rem;font-size:0.9rem;color:#5b21b6;text-align:center;font-weight:600">
-      💾 Progreso guardado automáticamente — <span id="autosave-time"></span>
+    <!-- Autosave status bar -->
+    <div id="autosave-bar" style="display:none;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:0.6rem 1rem;margin-bottom:1.25rem;font-size:0.85rem;color:#5b21b6;font-weight:600">
+      💾 Progreso guardado automáticamente a las <span id="autosave-time">--:--:--</span>
     </div>
 
-    <!-- Parts tabs -->
+    <!-- Tabs for Parts -->
     <div class="listening-parts-nav" id="listeningPartsNav"></div>
 
-    <!-- Audio Player -->
+    <!-- Audio Player Card -->
     <div class="audio-player-card">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;position:relative;z-index:1">
-        <div>
-          <div class="audio-part-label" id="audioPartLabel">Part 1</div>
-          <div class="audio-part-title" id="audioPartTitle">Listen and draw lines</div>
-          <div class="audio-part-subtitle" id="audioPartSubtitle">Escucha el audio y responde las preguntas</div>
-        </div>
-        <div class="waveform paused" id="waveform">
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
-      </div>
+      <div class="audio-part-label" id="audioPartLabel">Listening Track</div>
+      <div class="audio-part-title" id="audioPartTitle">Parte 1: Listen and draw lines</div>
+      <div class="audio-part-subtitle" id="audioPartSubtitle">There is one example</div>
+
       <div class="audio-controls">
-        <div style="text-align:center">
-          <button class="audio-btn audio-btn-skip" id="btnRewind">⏮ 10</button>
-          <div class="audio-skip-label">Retroceder</div>
-        </div>
-        <button class="audio-btn audio-btn-play" id="btnPlayPause">▶</button>
-        <div style="text-align:center">
-          <button class="audio-btn audio-btn-skip" id="btnForward">10 ⏭</button>
-          <div class="audio-skip-label">Adelantar</div>
-        </div>
+        <button type="button" class="audio-btn audio-btn-skip" id="btnRewind" title="Retroceder 10s">
+          <span>⏮️</span>
+        </button>
+        <button type="button" class="audio-btn audio-btn-play" id="btnPlayPause" title="Reproducir / Pausar">
+          <span id="playIcon">▶</span>
+        </button>
+        <button type="button" class="audio-btn audio-btn-skip" id="btnForward" title="Adelantar 10s">
+          <span>⏭️</span>
+        </button>
+
         <div class="audio-progress-wrap">
-          <input type="range" class="audio-range" id="audioSeekBar" value="0" min="0" max="100" step="0.1">
-          <div style="display:flex;justify-content:space-between;margin-top:4px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem">
             <span class="audio-time" id="audioCurrentTime">0:00</span>
             <span class="audio-time" id="audioDuration">0:00</span>
           </div>
+          <input type="range" class="audio-range" id="audioSeekBar" value="0" min="0" max="100" step="0.5">
+        </div>
+
+        <div class="waveform paused" id="waveform">
+          <span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
       <audio id="audioElement" preload="metadata"></audio>
@@ -375,6 +426,12 @@
 
   <div id="toast-msg" class="toast-msg">✅ Progreso guardado correctamente.</div>
 
+  <!-- Image Modal for Fullscreen Zoom -->
+  <div class="modal-overlay" id="imageModal">
+    <span class="modal-close" id="modalCloseBtn">&times;</span>
+    <img src="" alt="Listening Zoom Image" class="modal-img" id="modalImg">
+  </div>
+
   <!-- Results Modal -->
   <div class="modal-overlay" id="resultsModal">
     <div style="background:white;border-radius:24px;padding:2.5rem;max-width:600px;width:90%;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)">
@@ -383,7 +440,7 @@
       <p style="color:var(--text-muted);margin-bottom:1.5rem">Has terminado la sección de Listening del Cambridge Flyers.</p>
       <div style="background:#ede9fe;border-radius:16px;padding:1.5rem;margin-bottom:1.5rem">
         <span style="font-size:0.9rem;font-weight:700;color:#5b21b6;text-transform:uppercase">Puntaje Obtenido</span>
-        <div style="font-size:3.5rem;font-weight:800;color:#5b21b6;font-family:'Outfit',sans-serif" id="scoreDisplay">0 / 25</div>
+        <div style="font-size:3.5rem;font-weight:800;color:#5b21b6;font-family:'Outfit',sans-serif" id="scoreDisplay">0 / 65</div>
         <div style="font-size:1.1rem;font-weight:700;color:#7c3aed" id="percentageDisplay">0%</div>
       </div>
       <button class="btn-primary" id="finishExamBtn" style="margin-top:1rem;background:#7c3aed;border-color:#7c3aed">Volver a la Página Principal</button>

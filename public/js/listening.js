@@ -243,18 +243,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── TYPE: match_lines (Part 1 style) ──
-  // Students select which person matches each activity via dropdown
   function renderMatchLines(key, partData) {
-    const namesOptions = (partData.names || []).map(n => `<option value="${n}">${n}</option>`).join('');
+    const namesPills = (partData.names || []).map(n => `
+      <span style="display:inline-block;padding:0.4rem 0.85rem;background:#ede9fe;color:#5b21b6;border-radius:20px;font-weight:800;font-size:0.9rem;border:1.5px solid #c4b5fd">${n}</span>
+    `).join('');
 
     let questionsHtml = (partData.questions || []).map((q, idx) => {
       const qid = `${key}_q${idx+1}`;
       const currentVal = userAnswers[qid] || '';
       return `
-        <div class="match-name-row" id="row_${qid}">
-          <div style="font-weight:800;font-size:0.85rem;color:#5b21b6;min-width:90px">${q.activity}</div>
-          <select class="match-select listening-answer" data-qid="${qid}" ${isSubmitted ? 'disabled' : ''}>
-            <option value="">— Selecciona persona —</option>
+        <div class="match-name-row" id="row_${qid}" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.85rem 1.25rem;background:#f8fafc;border-radius:12px;border:1.5px solid #e2e8f0;margin-bottom:0.6rem">
+          <div style="font-weight:700;font-size:0.95rem;color:#1e293b;flex:1"><span style="color:#7c3aed;font-weight:800;margin-right:0.5rem">${idx+1}.</span>${q.activity}</div>
+          <select class="match-select listening-answer" data-qid="${qid}" ${isSubmitted ? 'disabled' : ''} style="width:200px;margin-top:0;padding:0.5rem 0.85rem;border-radius:8px;border:2px solid #e2e8f0;font-weight:700;color:#5b21b6">
+            <option value="">— Selecciona —</option>
             ${(partData.names || []).map(n => `<option value="${n}" ${currentVal === n ? 'selected' : ''}>${n}</option>`).join('')}
           </select>
         </div>`;
@@ -266,19 +267,21 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="listening-part-title">${partData.title || 'Listen and draw lines'}</div>
         <div class="listening-instructions">🎧 ${partData.instructions || 'Listen and match each person with an activity.'}</div>
 
-        <div class="name-match-grid">
-          <div>
-            <p style="font-weight:700;color:#5b21b6;margin-bottom:0.75rem;font-size:0.9rem">👥 PERSONAS:</p>
-            ${(partData.names || []).map(n => `<div style="padding:0.5rem 1rem;background:#f5f3ff;border-radius:8px;margin-bottom:0.4rem;font-weight:700;color:#5b21b6">${n}</div>`).join('')}
+        ${partData.image ? `
+          <div class="zoomable-image-wrapper">
+            <button type="button" class="zoom-hint-btn" onclick="window.openListeningZoom('${partData.image}')">🔍 Click para Ampliar Imagen Completa</button>
+            <img src="${partData.image}" alt="Reference Image" class="zoomable-img" onclick="window.openListeningZoom('${partData.image}')" title="Click para ver en pantalla completa">
           </div>
-          <div>
-            ${partData.image ? `<img src="${partData.image}" alt="Listening Part 1 Image" class="name-match-img" style="width:100%;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,0.15);margin-bottom:1rem">` : ''}
-          </div>
+        ` : ''}
+
+        <div style="background:#f5f3ff;border-radius:14px;padding:1rem 1.25rem;margin-bottom:1.5rem">
+          <div style="font-weight:800;color:#5b21b6;margin-bottom:0.6rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em">👥 Personas disponibles:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem">${namesPills}</div>
         </div>
 
         <div style="margin-top:1.5rem">
-          <p style="font-weight:800;color:#5b21b6;margin-bottom:0.75rem">🔗 Conecta cada actividad con la persona correcta:</p>
-          ${questionsHtml}
+          <p style="font-weight:800;color:#5b21b6;margin-bottom:0.75rem;font-size:1rem">🔗 Selecciona la persona correspondiente a cada descripción:</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:0.75rem">${questionsHtml}</div>
         </div>
       </div>`;
 
@@ -299,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
 
     const examplesHtml = (partData.examples || []).map(ex => `
-      <div style="padding:0.6rem 1rem;background:white;border-radius:8px;border-left:3px solid #7c3aed;margin-bottom:0.4rem;font-size:0.9rem">
+      <div style="padding:0.6rem 1rem;background:white;border-radius:8px;border-left:3px solid #7c3aed;margin-bottom:0.4rem;font-size:0.95rem">
         <span style="color:var(--text-muted)">${ex.text}</span> ➔ <strong style="color:#5b21b6">${ex.answer}</strong>
       </div>`).join('');
 
@@ -309,10 +312,15 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="listening-part-title">${partData.title || 'Listen and write'}</div>
         <div class="listening-instructions">🎧 ${partData.instructions || 'Read the questions. Listen and write a name or a number.'}</div>
 
-        ${partData.image ? `<img src="${partData.image}" alt="Listening context image" style="width:100%;max-height:280px;object-fit:cover;border-radius:14px;margin-bottom:1.5rem;box-shadow:0 4px 16px rgba(0,0,0,0.12)">` : ''}
+        ${partData.image ? `
+          <div class="zoomable-image-wrapper">
+            <button type="button" class="zoom-hint-btn" onclick="window.openListeningZoom('${partData.image}')">🔍 Click para Ampliar Imagen Completa</button>
+            <img src="${partData.image}" alt="Reference Context Image" class="zoomable-img" onclick="window.openListeningZoom('${partData.image}')" title="Click para ver en pantalla completa">
+          </div>
+        ` : ''}
 
         ${examplesHtml ? `
-          <div style="background:#f5f3ff;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.5rem">
+          <div style="background:#f5f3ff;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem">
             <strong style="color:#5b21b6;font-size:0.85rem">EJEMPLOS:</strong>
             <div style="margin-top:0.5rem">${examplesHtml}</div>
           </div>` : ''}
@@ -328,18 +336,22 @@ document.addEventListener('DOMContentLoaded', () => {
     let imagesHtml = '';
     if (partData.images && Array.isArray(partData.images)) {
       imagesHtml = `
-        <div style="display:flex;flex-direction:column;gap:1.25rem;margin-bottom:1.75rem">
+        <div style="display:flex;flex-direction:column;gap:1.5rem;margin-bottom:1.75rem">
           ${partData.images.map((img, i) => `
-            <div style="background:#f8fafc;padding:0.75rem;border-radius:14px;border:1px solid #e2e8f0;text-align:center">
-              <span style="display:inline-block;font-size:0.75rem;font-weight:800;color:#7c3aed;text-transform:uppercase;margin-bottom:0.5rem;background:#ede9fe;padding:0.2rem 0.6rem;border-radius:6px">Página ${i+1}</span>
-              <img src="${img}" alt="Reference Page ${i+1}" style="width:100%;max-width:700px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.08);display:block;margin:0 auto">
+            <div class="zoomable-image-wrapper">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem">
+                <span style="display:inline-block;font-size:0.8rem;font-weight:800;color:#7c3aed;text-transform:uppercase;background:#ede9fe;padding:0.25rem 0.75rem;border-radius:8px">Página ${i+1}</span>
+                <button type="button" class="zoom-hint-btn" style="margin-bottom:0" onclick="window.openListeningZoom('${img}')">🔍 Ampliar Página ${i+1}</button>
+              </div>
+              <img src="${img}" alt="Reference Page ${i+1}" class="zoomable-img" onclick="window.openListeningZoom('${img}')" title="Click para ver en pantalla completa">
             </div>
           `).join('')}
         </div>`;
     } else if (partData.image) {
       imagesHtml = `
-        <div style="margin-bottom:1.75rem;text-align:center;background:#f8fafc;padding:0.75rem;border-radius:14px;border:1px solid #e2e8f0">
-          <img src="${partData.image}" alt="Reference" style="width:100%;max-width:700px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.08);display:block;margin:0 auto">
+        <div class="zoomable-image-wrapper">
+          <button type="button" class="zoom-hint-btn" onclick="window.openListeningZoom('${partData.image}')">🔍 Click para Ampliar Imagen Completa</button>
+          <img src="${partData.image}" alt="Reference" class="zoomable-img" onclick="window.openListeningZoom('${partData.image}')" title="Click para ver en pantalla completa">
         </div>`;
     }
 
@@ -347,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (partData.example) {
       exampleHtml = `
         <div style="background:#f5f3ff;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;border-left:4px solid #7c3aed">
-          <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
             <span style="font-weight:800;color:#5b21b6;font-size:0.85rem">EJEMPLO:</span>
             <span style="background:#7c3aed;color:white;padding:0.25rem 0.75rem;border-radius:6px;font-weight:800;font-size:0.85rem">Respuesta: ${partData.example.answer} ${partData.example.description ? `(${partData.example.description})` : ''}</span>
           </div>
@@ -540,6 +552,38 @@ document.addEventListener('DOMContentLoaded', () => {
       if (resultsModal) resultsModal.classList.add('active');
     }
   }
+
+  // ── Image Zoom Modal ──
+  const imageModal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+  window.openListeningZoom = function(src) {
+    if (imageModal && modalImg) {
+      modalImg.src = src;
+      imageModal.classList.add('active');
+    }
+  };
+
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', () => {
+      if (imageModal) imageModal.classList.remove('active');
+    });
+  }
+
+  if (imageModal) {
+    imageModal.addEventListener('click', (e) => {
+      if (e.target === imageModal || e.target === modalCloseBtn) {
+        imageModal.classList.remove('active');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && imageModal) {
+      imageModal.classList.remove('active');
+    }
+  });
 
   // ── Button listeners ──
   const saveHeaderBtn = document.getElementById('saveProgressBtnHeader');
