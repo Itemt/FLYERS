@@ -509,4 +509,190 @@ router.post('/admin/reset', async (req, res) => {
   }
 });
 
+// ────────────────────────────────────────────────────────
+// GET /api/progress/listening/:username/:examId
+// ────────────────────────────────────────────────────────
+router.get('/progress/listening/:username/:examId', async (req, res) => {
+  try {
+    const username = req.params.username.trim().toLowerCase();
+    const examId = parseInt(req.params.examId);
+    const listeningExamId = examId + 100; // offset para separar de R&W en DB
+
+    const turso = await db.getTursoClient().catch(() => null);
+    if (turso) {
+      // Check submitted
+      const resSub = await turso.execute({
+        sql: 'SELECT * FROM flyers_submissions WHERE username = ? AND exam_id = ? LIMIT 1',
+        args: [username, listeningExamId]
+      });
+      if (resSub.rows.length > 0) {
+        const row = resSub.rows[0];
+        let answers = {};
+        try { answers = JSON.parse(row.raw_answers_json || '{}'); } catch (e) {}
+        return res.json({
+          success: true,
+          status: 'submitted',
+          autoScore: Number(row.auto_score),
+          maxAutoScore: Number(row.max_auto_score) || 25,
+          answers
+        });
+      }
+      // Check progress
+      const resProg = await turso.execute({
+        sql: 'SELECT * FROM flyers_progress WHERE username = ? AND exam_id = ? LIMIT 1',
+        args: [username, listeningExamId]
+      });
+      if (resProg.rows.length > 0) {
+        const row = resProg.rows[0];
+        let answers = {};
+        try { answers = JSON.parse(row.raw_answers_json || '{}'); } catch (e) {}
+        return res.json({ success: true, status: row.status || 'in_progress', answers });
+      }
+      return res.json({ success: true, status: 'new', answers: {} });
+    }
+
+    // Fallback local
+    const store = await db.fetchStore();
+    const progKey = `listening_${username}_${examId}`;
+    const prog = store.progress[progKey] || { answers: {}, status: 'in_progress' };
+    const subKey = store.submissions.find(s => s.username === username && s.examId === listeningExamId);
+    if (subKey) {
+      return res.json({ success: true, status: 'submitted', answers: subKey.answers || {}, autoScore: subKey.autoScore, maxAutoScore: subKey.maxAutoScore });
+    }
+    res.json({ success: true, status: prog.status || 'in_progress', answers: prog.answers || {} });
+  } catch (err) {
+    console.error('Error obteniendo progreso listening:', err.message);
+    res.status(500).json({ success: false, message: 'Error al consultar progreso de listening.' });
+  }
+});
+
+// ────────────────────────────────────────────────────────
+// POST /api/progress/listening/save
+// ────────────────────────────────────────────────────────
+router.post('/progress/listening/save', async (req, res) => {
+  try {
+    const { username, examId, answers } = req.body;
+    if (!username || !examId) {
+      return res.status(400).json({ success: false, message: 'Datos incompletos.' });
+    }
+    const cleanUser = username.trim().toLowerCase();
+    const eId = parseInt(examId);
+    const listeningExamId = eId + 100;
+    const answersJson = JSON.stringify(answers || {});
+    const nowIso = new Date().toISOString();
+
+    const turso = await db.getTursoClient().catch(() => null);
+    if (turso) {
+      await turso.execute({
+        sql: `INSERT INTO flyers_progress (username, exam_id, raw_answers_json, status, updated_at)
+              VALUES (?, ?, ?, 'in_progress', ?)
+              ON CONFLICT(username, exam_id) DO UPDATE SET
+              raw_answers_json = excluded.raw_answers_json,
+              updated_at = excluded.updated_at`,
+        args: [cleanUser, listeningExamId, answersJson, nowIso]
+      });
+    } else {
+      await db.withLock(async () => {
+        const store = await db.fetchStore();
+        const key = `listening_${cleanUser}_${eId}`;
+        store.progress[key] = { answers: answers || {}, updatedAt: nowIso, status: 'in_progress' };
+        await db.saveStore(store);
+      });
+    }
+    res.json({ success: true, message: 'Progreso de listening guardado.' });
+  } catch (err) {
+    console.error('Error guardando progreso listening:', err.message);
+    res.status(500).json({ success: false, message: 'Error al guardar progreso de listening.' });
+  }
+});
+
+// ────────────────────────────────────────────────────────
+// Helper: Grade Listening exam
+// ────────────────────────────────────────────────────────
+function gradeListening(exam, userAnswers) {
+  let score = 0;
+  let maxScore = 0;
+  const breakdown = {};
+
+  if (!exam.listening) return { score, maxScore, breakdown };
+
+  Object.keys(exam.listening).forEach(partKey => {
+    const partData = exam.listening[partKey];
+    if (!partData || !partData.questions) return;
+    partData.questions.forEach((q, idx) => {
+      const qid = `${partKey}_q${idx+1}`;
+      maxScore += 1;
+      const uAns = normalizeAnswer(userAnswers[qid]);
+      const targets = (q.acceptableAnswers || (q.answer ? [q.answer] : [])).map(a => normalizeAnswer(a));
+      const isCorrect = targets.length > 0 && targets.includes(uAns);
+      if (isCorrect) score += 1;
+      breakdown[qid] = { userAns: userAnswers[qid] || '', correctAns: q.acceptableAnswers ? q.acceptableAnswers.join(' / ') : (q.answer || ''), isCorrect, points: isCorrect ? 1 : 0 };
+    });
+  });
+
+  return { score, maxScore, breakdown };
+}
+
+// ────────────────────────────────────────────────────────
+// POST /api/submit/listening
+// ────────────────────────────────────────────────────────
+router.post('/submit/listening', async (req, res) => {
+  try {
+    const { username, examId, answers } = req.body;
+    if (!username || !examId) {
+      return res.status(400).json({ success: false, message: 'Faltan parámetros.' });
+    }
+    const cleanUser = username.trim().toLowerCase();
+    const eId = parseInt(examId);
+    const listeningExamId = eId + 100;
+
+    const exam = loadExamData(eId);
+    if (!exam) {
+      return res.status(404).json({ success: false, message: 'Examen no encontrado.' });
+    }
+
+    const { score, maxScore, breakdown } = gradeListening(exam, answers || {});
+    const answersJson = JSON.stringify(answers || {});
+    const nowIso = new Date().toISOString();
+
+    const turso = await db.getTursoClient().catch(() => null);
+    if (turso) {
+      await turso.execute({
+        sql: `INSERT INTO flyers_submissions (username, exam_id, auto_score, max_auto_score, raw_answers_json, status, submitted_at)
+              VALUES (?, ?, ?, ?, ?, 'submitted', ?)
+              ON CONFLICT(username, exam_id) DO UPDATE SET
+              auto_score = excluded.auto_score,
+              max_auto_score = excluded.max_auto_score,
+              raw_answers_json = excluded.raw_answers_json,
+              status = 'submitted',
+              submitted_at = excluded.submitted_at`,
+        args: [cleanUser, listeningExamId, score, maxScore, answersJson, nowIso]
+      });
+      await turso.execute({
+        sql: `UPDATE flyers_progress SET status = 'submitted', updated_at = ? WHERE username = ? AND exam_id = ?`,
+        args: [nowIso, cleanUser, listeningExamId]
+      }).catch(() => {});
+    } else {
+      await db.withLock(async () => {
+        const store = await db.fetchStore();
+        const existingIdx = store.submissions.findIndex(s => s.username === cleanUser && s.examId === listeningExamId);
+        const subData = { id: Date.now(), username: cleanUser, examId: listeningExamId, autoScore: score, maxAutoScore: maxScore, answers: answers || {}, status: 'submitted', submittedAt: nowIso };
+        if (existingIdx >= 0) { store.submissions[existingIdx] = subData; } else { store.submissions.push(subData); }
+        const progKey = `listening_${cleanUser}_${eId}`;
+        if (store.progress[progKey]) store.progress[progKey].status = 'submitted';
+        await db.saveStore(store);
+      });
+    }
+
+    res.json({
+      success: true,
+      message: '¡Listening enviado y calificado!',
+      result: { score, maxScore, percentage: Math.round((score / (maxScore || 1)) * 100), breakdown }
+    });
+  } catch (err) {
+    console.error('Error al calificar listening:', err.message);
+    res.status(500).json({ success: false, message: 'Error interno al procesar el listening.' });
+  }
+});
+
 module.exports = router;

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examen Flyers Listening</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎧</text></svg>">
+  <style>
+    :root {
+      --listening-primary: #7c3aed;
+      --listening-hover: #5b21b6;
+      --listening-light: #ede9fe;
+      --listening-accent: #a78bfa;
+    }
+    .audio-player-card {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4c1d95 100%);
+      border-radius: 20px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      color: white;
+      box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .audio-player-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      background: rgba(167, 139, 250, 0.12);
+      border-radius: 50%;
+    }
+    .audio-part-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      margin-bottom: 0.25rem;
+    }
+    .audio-part-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+    .audio-part-subtitle {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.25rem;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .audio-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .audio-btn-skip {
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+    .audio-btn-skip:hover {
+      background: rgba(255,255,255,0.28);
+      transform: scale(1.08);
+    }
+    .audio-btn-play {
+      width: 54px; height: 54px;
+      background: white;
+      color: #7c3aed;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .audio-btn-play:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"].audio-range {
+      width: 100%;
+      -webkit-appearance: none;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      height: 5px;
+      border-radius: 10px;
+      outline: none;
+      accent-color: #a78bfa;
+    }
+    input[type="range"].audio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      background: white;
+      margin-top: -5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .audio-time {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      white-space: nowrap;
+    }
+    .audio-skip-label {
+      font-size: 0.62rem;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      margin-top: 2px;
+    }
+    .audio-progress-wrap { flex: 1; min-width: 160px; }
+    .listening-parts-nav {
+      display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+    }
+    .listening-tab-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      background: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #64748b;
+      transition: all 0.2s;
+    }
+    .listening-tab-btn.active {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: white;
+      box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+    }
+    .listening-card {
+      background: white;
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      border: 1px solid #f1f5f9;
+      margin-bottom: 1.5rem;
+    }
+    .listening-part-badge {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 0.5rem;
+    }
+    .listening-part-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #5b21b6;
+      margin-bottom: 0.5rem;
+    }
+    .listening-instructions {
+      background: #ede9fe;
+      border-left: 4px solid #7c3aed;
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.95rem;
+      color: #5b21b6;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .listen-question-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      border: 1px solid #e2e8f0;
+      transition: border-color 0.2s;
+      flex-wrap: wrap;
+    }
+    .listen-question-row:focus-within { border-color: #a78bfa; }
+    .listen-q-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: #7c3aed;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .listen-q-text { flex: 1; font-weight: 600; color: #1e293b; font-size: 0.95rem; }
+    .listen-q-input {
+      min-width: 160px;
+      padding: 0.5rem 0.85rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1e293b;
+      background: white;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .listen-q-input:focus { border-color: #7c3aed; }
+    .listen-q-input:disabled { background: #f1f5f9; color: #94a3b8; }
+    .match-select {
+      width: 100%;
+      padding: 0.5rem 0.85rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+      background: white;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-top: 0.4rem;
+    }
+    .match-select:focus { border-color: #7c3aed; outline: none; }
+    .action-bar-sticky {
+      position: sticky;
+      bottom: 20px;
+      z-index: 90;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(203,213,225,0.8);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15);
+      border-radius: 16px;
+      padding: 14px 24px;
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      background: #5b21b6;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      z-index: 999;
+      display: none;
+    }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    .waveform { display: flex; align-items: center; gap: 3px; height: 24px; }
+    .waveform span {
+      width: 3px; background: #a78bfa; border-radius: 2px;
+      animation: wave 1.2s ease-in-out infinite; display: block;
+    }
+    .waveform span:nth-child(1) { height: 40%; }
+    .waveform span:nth-child(2) { animation-delay: 0.15s; height: 70%; }
+    .waveform span:nth-child(3) { animation-delay: 0.3s; height: 100%; }
+    .waveform span:nth-child(4) { animation-delay: 0.45s; height: 80%; }
+    .waveform span:nth-child(5) { animation-delay: 0.6s; height: 50%; }
+    .waveform.paused span { animation-play-state: paused; opacity: 0.35; }
+    .name-match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .name-match-img { width: 100%; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .match-name-row {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.75rem 1rem; background: #f8fafc; border-radius: 10px;
+      border: 1.5px solid #e2e8f0; margin-bottom: 0.6rem; transition: border-color 0.2s;
+    }
+    .match-name-row:focus-within { border-color: #a78bfa; }
+    .match-name-label { font-weight: 800; font-size: 0.95rem; color: #5b21b6; min-width: 50px; }
+    @media (max-width: 640px) {
+      .name-match-grid { grid-template-columns: 1fr; }
+      .audio-controls { gap: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="exam-navbar">
+    <div class="student-info">
+      <div class="avatar-chip" id="userAvatar">A</div>
+      <div>
+        <h3 id="userName" style="font-size:1.1rem;color:var(--text-main)">Alumno</h3>
+        <span id="userGrade" style="font-size:0.85rem;color:var(--text-muted);font-weight:600">5to Grado</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1.25rem">
+      <div style="display:inline-flex;align-items:center;gap:0.4rem;background:#ede9fe;color:#5b21b6;font-size:0.8rem;font-weight:800;padding:0.35rem 0.85rem;border-radius:20px;">🎧 Listening</div>
+      <div id="saveStatus" style="font-size:0.9rem;font-weight:700;color:#7c3aed">🟢 Conectado</div>
+    </div>
+  </nav>
+
+  <main class="container" style="max-width:1000px;padding-top:1.5rem">
+
+    <div style="background:white;border-radius:var(--border-radius);padding:1.75rem 2rem;box-shadow:var(--box-shadow);margin-bottom:1.5rem;border:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <div>
+        <div style="display:inline-block;background:#ede9fe;color:#5b21b6;font-size:0.78rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.85rem;border-radius:20px;margin-bottom:0.4rem">Cambridge Flyers Listening</div>
+        <h2 id="examTitle" style="color:#5b21b6;font-size:1.75rem">Examen de Listening</h2>
+      </div>
+      <div style="display:flex;gap:0.75rem">
+        <button class="btn-secondary" id="saveProgressBtnHeader" style="padding:0.75rem 1.25rem">💾 Guardar Progreso</button>
+        <button class="btn-primary" id="submitBtnTop" style="width:auto;padding:0.75rem 1.5rem;background:#7c3aed;border-color:#7c3aed">🚀 Enviar Listening</button>
+      </div>
+    </div>
+
+    <div id="autosave-bar" style="display:none;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:10px 18px;margin-bottom:1.5rem;font-size:0.9rem;color:#5b21b6;text-align:center;font-weight:600">
+      💾 Progreso guardado automáticamente — <span id="autosave-time"></span>
+    </div>
+
+    <!-- Parts tabs -->
+    <div class="listening-parts-nav" id="listeningPartsNav"></div>
+
+    <!-- Audio Player -->
+    <div class="audio-player-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;position:relative;z-index:1">
+        <div>
+          <div class="audio-part-label" id="audioPartLabel">Part 1</div>
+          <div class="audio-part-title" id="audioPartTitle">Listen and draw lines</div>
+          <div class="audio-part-subtitle" id="audioPartSubtitle">Escucha el audio y responde las preguntas</div>
+        </div>
+        <div class="waveform paused" id="waveform">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="audio-controls">
+        <div style="text-align:center">
+          <button class="audio-btn audio-btn-skip" id="btnRewind">⏮ 10</button>
+          <div class="audio-skip-label">Retroceder</div>
+        </div>
+        <button class="audio-btn audio-btn-play" id="btnPlayPause">▶</button>
+        <div style="text-align:center">
+          <button class="audio-btn audio-btn-skip" id="btnForward">10 ⏭</button>
+          <div class="audio-skip-label">Adelantar</div>
+        </div>
+        <div class="audio-progress-wrap">
+          <input type="range" class="audio-range" id="audioSeekBar" value="0" min="0" max="100" step="0.1">
+          <div style="display:flex;justify-content:space-between;margin-top:4px">
+            <span class="audio-time" id="audioCurrentTime">0:00</span>
+            <span class="audio-time" id="audioDuration">0:00</span>
+          </div>
+        </div>
+      </div>
+      <audio id="audioElement" preload="metadata"></audio>
+    </div>
+
+    <!-- Part Content -->
+    <div id="listeningContent">
+      <div style="text-align:center;padding:4rem">
+        <span style="font-size:3rem">⌛</span>
+        <p style="margin-top:1rem;color:var(--text-muted);font-weight:600;font-size:1.1rem">Cargando sección de Listening...</p>
+      </div>
+    </div>
+
+    <!-- Prev/Next -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;margin-bottom:1.5rem">
+      <button type="button" class="btn-secondary" id="prevPartBtn" style="padding:0.75rem 1.5rem;font-weight:700">⬅️ Parte Anterior</button>
+      <span id="partIndicator" style="font-weight:700;color:var(--text-muted)">Parte 1 de 5</span>
+      <button type="button" class="btn-secondary" id="nextPartBtn" style="padding:0.75rem 1.5rem;font-weight:700">Siguiente Parte ➡️</button>
+    </div>
+
+    <!-- Sticky bar -->
+    <div class="action-bar-sticky">
+      <button type="button" class="btn-secondary" id="saveProgressBtnSticky" style="flex:1;padding:1rem;font-size:1.05rem;font-weight:700">💾 Guardar Progreso</button>
+      <button type="button" class="btn-primary" id="submitBtnBottom" style="flex:1;padding:1rem;font-size:1.05rem;font-weight:700;background:#7c3aed;border-color:#7c3aed">🚀 Entregar Listening</button>
+    </div>
+  </main>
+
+  <div id="toast-msg" class="toast-msg">✅ Progreso guardado correctamente.</div>
+
+  <!-- Results Modal -->
+  <div class="modal-overlay" id="resultsModal">
+    <div style="background:white;border-radius:24px;padding:2.5rem;max-width:600px;width:90%;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)">
+      <span style="font-size:4rem">🎧</span>
+      <h2 style="font-size:2rem;color:#5b21b6;margin-top:0.5rem">¡Listening Completado!</h2>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem">Has terminado la sección de Listening del Cambridge Flyers.</p>
+      <div style="background:#ede9fe;border-radius:16px;padding:1.5rem;margin-bottom:1.5rem">
+        <span style="font-size:0.9rem;font-weight:700;color:#5b21b6;text-transform:uppercase">Puntaje Obtenido</span>
+        <div style="font-size:3.5rem;font-weight:800;color:#5b21b6;font-family:'Outfit',sans-serif" id="scoreDisplay">0 / 25</div>
+        <div style="font-size:1.1rem;font-weight:700;color:#7c3aed" id="percentageDisplay">0%</div>
+      </div>
+      <button class="btn-primary" id="finishExamBtn" style="margin-top:1rem;background:#7c3aed;border-color:#7c3aed">Volver a la Página Principal</button>
+    </div>
+  </div>
+
+  <script src="/js/listening.js"></script>
+</body>
+</html>

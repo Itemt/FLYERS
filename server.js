@@ -61,3 +61,6 @@ server.on('error', (err) => {
     console.error('❌ Error de servidor:', err);
   }
 });
+
+module.exports = app;
+

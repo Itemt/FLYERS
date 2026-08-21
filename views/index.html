@@ -6,46 +6,163 @@
   <title>Cambridge Flyers (A2) - Simulacro 5to Grado</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>">
+  <style>
+    .exam-selector {
+      display: none;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .exam-selector.visible { display: flex; flex-direction: column; }
+    .exam-section-card {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+      background: white;
+      transition: all 0.2s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .exam-section-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .exam-section-card.rw {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .exam-section-card.rw:hover { border-color: var(--primary-hover); }
+    .exam-section-card.ls {
+      border-color: #7c3aed;
+      background: #ede9fe;
+    }
+    .exam-section-card.ls:hover { border-color: #5b21b6; }
+    .section-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+    .section-info h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+    .section-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .section-arrow {
+      margin-left: auto;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+    }
+    .student-welcome {
+      background: linear-gradient(135deg, var(--primary-light), #f0fdf4);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .welcome-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
 </head>
 <body>
 
   <header class="header-hero">
     <div class="badge-level">Cambridge English Qualifications</div>
-    <h1 class="hero-title">Flyers A2 - Reading & Writing</h1>
+    <h1 class="hero-title">Flyers A2 – Mock Exam</h1>
     <p class="hero-subtitle">Plataforma Oficial de Evaluación para Alumnos de 5to Grado</p>
   </header>
 
   <main class="container">
     <div class="card-login">
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <span style="font-size: 3rem;">🎓</span>
-        <h2 style="margin-top: 0.5rem; color: var(--primary-hover);">Ingreso de Estudiantes</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">Selecciona tu nombre de la lista para comenzar tu examen</p>
+
+      <!-- Login form -->
+      <div id="loginSection">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <span style="font-size: 3rem;">🎓</span>
+          <h2 style="margin-top: 0.5rem; color: var(--primary-hover);">Ingreso de Estudiantes</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Selecciona tu nombre de la lista para comenzar</p>
+        </div>
+
+        <div id="loginAlert" style="display: none; padding: 0.85rem; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 600; font-size: 0.95rem; text-align: center;"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="studentSelect">Selecciona tu Nombre (5to Grado):</label>
+            <select id="studentSelect" class="form-select" required>
+              <option value="">-- Cargando lista de alumnos... --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="passwordInput">Contraseña de Alumno:</label>
+            <input type="password" id="passwordInput" class="form-control" placeholder="Se autorrellena al seleccionar tu nombre" required>
+            <small style="color: var(--text-muted); font-size: 0.8rem; display: block; margin-top: 0.35rem;">
+              💡 Tu contraseña se autorrellena automáticamente al seleccionar tu nombre.
+            </small>
+          </div>
+
+          <button type="submit" class="btn-primary" id="loginBtn">
+            <span>Ingresar al Examen</span>
+            <span style="font-size: 1.2rem;">➔</span>
+          </button>
+        </form>
       </div>
 
-      <div id="loginAlert" style="display: none; padding: 0.85rem; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 600; font-size: 0.95rem; text-align: center;"></div>
-
-      <form id="loginForm">
-        <div class="form-group">
-          <label class="form-label" for="studentSelect">Selecciona tu Nombre (5to Grado):</label>
-          <select id="studentSelect" class="form-select" required>
-            <option value="">-- Cargando lista de alumnos... --</option>
-          </select>
+      <!-- Exam section selector (shown after login) -->
+      <div id="sectionSelector" style="display:none">
+        <div class="student-welcome">
+          <div class="welcome-avatar" id="welcomeAvatar">A</div>
+          <div>
+            <div style="font-weight: 800; font-size: 1rem; color: var(--primary-hover);" id="welcomeName">¡Hola!</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="welcomeGrade">5to Grado</div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="passwordInput">Contraseña de Alumno:</label>
-          <input type="password" id="passwordInput" class="form-control" placeholder="Se autorrellena al seleccionar tu nombre" required>
-          <small style="color: var(--text-muted); font-size: 0.8rem; display: block; margin-top: 0.35rem;">
-            💡 Tu contraseña se autorrellena automáticamente al seleccionar tu nombre.
-          </small>
+        <p style="font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; text-align: center;">¿Qué sección deseas realizar?</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 0.25rem;">⚠️ No puedes cambiar de sección una vez que empieces.</p>
+
+        <div class="exam-selector visible">
+          <button class="exam-section-card rw" id="goToReadingWriting">
+            <div class="section-icon">📝</div>
+            <div class="section-info">
+              <h3 style="color: var(--primary-hover);">Reading &amp; Writing</h3>
+              <p>7 partes · 71 puntos · ~45 minutos</p>
+            </div>
+            <div class="section-arrow">➔</div>
+          </button>
+
+          <button class="exam-section-card ls" id="goToListening">
+            <div class="section-icon">🎧</div>
+            <div class="section-info">
+              <h3 style="color: #5b21b6;">Listening</h3>
+              <p>5 partes · 25 puntos · ~25 minutos</p>
+            </div>
+            <div class="section-arrow" style="color: #7c3aed;">➔</div>
+          </button>
         </div>
 
-        <button type="submit" class="btn-primary" id="loginBtn">
-          <span>Iniciar Examen Flyers</span>
-          <span style="font-size: 1.2rem;">➔</span>
-        </button>
-      </form>
+        <div style="margin-top: 1.5rem; text-align: center;">
+          <button id="logoutBtn" style="background: none; border: none; color: var(--text-muted); font-size: 0.9rem; cursor: pointer; font-weight: 600;">
+            ← Cambiar de usuario
+          </button>
+        </div>
+      </div>
 
       <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; text-align: center;">
         <a href="/admin" style="color: var(--text-muted); font-size: 0.9rem; text-decoration: none; font-weight: 600;">
