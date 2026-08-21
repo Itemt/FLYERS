@@ -122,9 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (listeningSubs.length > 0) {
         const totalPts = listeningSubs.reduce((acc, c) => acc + (c.autoScore || 0), 0);
         const avg = (totalPts / listeningSubs.length).toFixed(1);
-        statLSAvg.textContent = `${avg} / 65`;
+        statLSAvg.textContent = `${avg} / 25`;
       } else {
-        statLSAvg.textContent = '0 / 65';
+        statLSAvg.textContent = '0 / 25';
       }
     }
   }
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // ── Listening column ──
       let lsContent = '';
       if (subLS) {
-        const maxScore = subLS.maxAutoScore || 65;
+        const maxScore = subLS.maxAutoScore || 25;
         const pct = Math.round((subLS.autoScore / maxScore) * 100);
         const scoreClass = pct >= 80 ? 'score-high' : pct >= 50 ? 'score-mid' : 'score-low';
         lsContent = `
@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const defaultMax = sectionType === 'listening' ? 65 : 71;
+    const defaultMax = sectionType === 'listening' ? 25 : 71;
     const maxScore = sub ? (sub.maxAutoScore || defaultMax) : defaultMax;
     const sectionLabel = sectionType === 'listening' ? '🎧 Listening' : '📖 Reading & Writing';
 

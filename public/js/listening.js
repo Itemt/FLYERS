@@ -596,7 +596,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('submitBtnBottom').addEventListener('click', submitListening);
 
   document.getElementById('finishExamBtn').addEventListener('click', () => {
-    localStorage.removeItem('flyers_student');
     window.location.href = '/';
   });
 

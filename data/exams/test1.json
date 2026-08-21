@@ -11,47 +11,194 @@
         "answer": "a kite"
       },
       "wordList": [
-        "a fridge", "an apartment", "cupboards", "knives", "volleyball",
-        "a kite", "meals", "scissors", "salt", "vegetables",
-        "limes", "sugar", "chicken", "an armchair", "hockey",
-        "a balcony", "a blanket", "butter", "a waiter", "a toothbrush"
+        "a fridge",
+        "an apartment",
+        "cupboards",
+        "knives",
+        "volleyball",
+        "a kite",
+        "meals",
+        "scissors",
+        "salt",
+        "vegetables",
+        "limes",
+        "sugar",
+        "chicken",
+        "an armchair",
+        "hockey",
+        "a balcony",
+        "a blanket",
+        "butter",
+        "a waiter",
+        "a toothbrush"
       ],
       "questions": [
-        { "id": "p1_q1", "num": 1, "text": "You find this in the kitchen. It is cold inside.", "answer": "a fridge" },
-        { "id": "p1_q2", "num": 2, "text": "This is white and we put it on food. Children often like it on chips.", "answer": "salt" },
-        { "id": "p1_q3", "num": 3, "text": "These are made of metal. You cut food like bread and fruit with them.", "answer": "knives" },
-        { "id": "p1_q4", "num": 4, "text": "These usually have shelves inside and doors on the front. They are often made of wood.", "answer": "cupboards" },
-        { "id": "p1_q5", "num": 5, "text": "This is a game for two teams, which you can play on grass with a little white ball.", "answer": "hockey" },
-        { "id": "p1_q6", "num": 6, "text": "They look like lemons but they are smaller and they are green.", "answer": "limes" },
-        { "id": "p1_q7", "num": 7, "text": "Many people live in this kind of home. All the rooms are usually on the same floor.", "answer": "an apartment" },
-        { "id": "p1_q8", "num": 8, "text": "You play this game in a team. You throw a ball in the air and hit it with your hands and arms.", "answer": "volleyball" },
-        { "id": "p1_q9", "num": 9, "text": "You can grow these in the ground. Beans, peppers and carrots are some examples.", "answer": "vegetables" },
-        { "id": "p1_q10", "num": 10, "text": "People have these every day. Breakfast is one of them.", "answer": "meals" },
-        { "id": "p1_q11", "num": 11, "text": "This is a comfortable seat for one person with sides to rest your arms on.", "answer": "an armchair" },
-        { "id": "p1_q12", "num": 12, "text": "You use this sharp tool made of two metal blades to cut paper or cloth.", "answer": "scissors" },
-        { "id": "p1_q13", "num": 13, "text": "This sweet white or brown substance is added to tea, coffee and cakes.", "answer": "sugar" },
-        { "id": "p1_q14", "num": 14, "text": "You put this warm thick cover on your bed when you sleep at night.", "answer": "a blanket" },
-        { "id": "p1_q15", "num": 15, "text": "This person brings food and drinks to your table in a restaurant or café.", "answer": "a waiter" }
+        {
+          "id": "p1_q1",
+          "num": 1,
+          "text": "You find this in the kitchen. It is cold inside.",
+          "answer": "a fridge"
+        },
+        {
+          "id": "p1_q2",
+          "num": 2,
+          "text": "This is white and we put it on food. Children often like it on chips.",
+          "answer": "salt"
+        },
+        {
+          "id": "p1_q3",
+          "num": 3,
+          "text": "These are made of metal. You cut food like bread and fruit with them.",
+          "answer": "knives"
+        },
+        {
+          "id": "p1_q4",
+          "num": 4,
+          "text": "These usually have shelves inside and doors on the front. They are often made of wood.",
+          "answer": "cupboards"
+        },
+        {
+          "id": "p1_q5",
+          "num": 5,
+          "text": "This is a game for two teams, which you can play on grass with a little white ball.",
+          "answer": "hockey"
+        },
+        {
+          "id": "p1_q6",
+          "num": 6,
+          "text": "They look like lemons but they are smaller and they are green.",
+          "answer": "limes"
+        },
+        {
+          "id": "p1_q7",
+          "num": 7,
+          "text": "Many people live in this kind of home. All the rooms are usually on the same floor.",
+          "answer": "an apartment"
+        },
+        {
+          "id": "p1_q8",
+          "num": 8,
+          "text": "You play this game in a team. You throw a ball in the air and hit it with your hands and arms.",
+          "answer": "volleyball"
+        },
+        {
+          "id": "p1_q9",
+          "num": 9,
+          "text": "You can grow these in the ground. Beans, peppers and carrots are some examples.",
+          "answer": "vegetables"
+        },
+        {
+          "id": "p1_q10",
+          "num": 10,
+          "text": "People have these every day. Breakfast is one of them.",
+          "answer": "meals"
+        },
+        {
+          "id": "p1_q11",
+          "num": 11,
+          "text": "This is a comfortable seat for one person with sides to rest your arms on.",
+          "answer": "an armchair"
+        },
+        {
+          "id": "p1_q12",
+          "num": 12,
+          "text": "You use this sharp tool made of two metal blades to cut paper or cloth.",
+          "answer": "scissors"
+        },
+        {
+          "id": "p1_q13",
+          "num": 13,
+          "text": "This sweet white or brown substance is added to tea, coffee and cakes.",
+          "answer": "sugar"
+        },
+        {
+          "id": "p1_q14",
+          "num": 14,
+          "text": "You put this warm thick cover on your bed when you sleep at night.",
+          "answer": "a blanket"
+        },
+        {
+          "id": "p1_q15",
+          "num": 15,
+          "text": "This person brings food and drinks to your table in a restaurant or café.",
+          "answer": "a waiter"
+        }
       ]
     },
     "part2": {
       "instructions": "Look and read. Write yes or no. There are two examples.",
       "image": "/images/part2_test1.png",
       "examples": [
-        { "statement": "There are two big black suitcases and one small red one.", "answer": "yes" },
-        { "statement": "The dog is next to the woman who is listening to music.", "answer": "no" }
+        {
+          "statement": "There are two big black suitcases and one small red one.",
+          "answer": "yes"
+        },
+        {
+          "statement": "The dog is next to the woman who is listening to music.",
+          "answer": "no"
+        }
       ],
       "questions": [
-        { "id": "p2_q1", "num": 1, "text": "The time on the round clock is quarter past nine.", "answer": "yes" },
-        { "id": "p2_q2", "num": 2, "text": "The woman who is talking on the telephone is also holding a newspaper.", "answer": "no" },
-        { "id": "p2_q3", "num": 3, "text": "The woman with a baby has got a fan in her hand.", "answer": "yes" },
-        { "id": "p2_q4", "num": 4, "text": "A boy is putting an empty bottle into the bin.", "answer": "no" },
-        { "id": "p2_q5", "num": 5, "text": "One of the men in the café is wearing black shorts.", "answer": "no" },
-        { "id": "p2_q6", "num": 6, "text": "The door which is nearer to the plant is closed.", "answer": "no" },
-        { "id": "p2_q7", "num": 7, "text": "The man in the uniform has got a green flag in his hand.", "answer": "yes" },
-        { "id": "p2_q8", "num": 8, "text": "The digital clock on the brick building shows the time 9:10.", "answer": "yes" },
-        { "id": "p2_q9", "num": 9, "text": "The dog is sitting between the man in uniform and the man in the blue suit.", "answer": "yes" },
-        { "id": "p2_q10", "num": 10, "text": "There are two birds flying in the blue sky.", "answer": "no" }
+        {
+          "id": "p2_q1",
+          "num": 1,
+          "text": "The time on the round clock is quarter past nine.",
+          "answer": "yes"
+        },
+        {
+          "id": "p2_q2",
+          "num": 2,
+          "text": "The woman who is talking on the telephone is also holding a newspaper.",
+          "answer": "no"
+        },
+        {
+          "id": "p2_q3",
+          "num": 3,
+          "text": "The woman with a baby has got a fan in her hand.",
+          "answer": "yes"
+        },
+        {
+          "id": "p2_q4",
+          "num": 4,
+          "text": "A boy is putting an empty bottle into the bin.",
+          "answer": "no"
+        },
+        {
+          "id": "p2_q5",
+          "num": 5,
+          "text": "One of the men in the café is wearing black shorts.",
+          "answer": "no"
+        },
+        {
+          "id": "p2_q6",
+          "num": 6,
+          "text": "The door which is nearer to the plant is closed.",
+          "answer": "no"
+        },
+        {
+          "id": "p2_q7",
+          "num": 7,
+          "text": "The man in the uniform has got a green flag in his hand.",
+          "answer": "yes"
+        },
+        {
+          "id": "p2_q8",
+          "num": 8,
+          "text": "The digital clock on the brick building shows the time 9:10.",
+          "answer": "yes"
+        },
+        {
+          "id": "p2_q9",
+          "num": 9,
+          "text": "The dog is sitting between the man in uniform and the man in the blue suit.",
+          "answer": "yes"
+        },
+        {
+          "id": "p2_q10",
+          "num": 10,
+          "text": "There are two birds flying in the blue sky.",
+          "answer": "no"
+        }
       ]
     },
     "part3": {
@@ -75,38 +222,127 @@
         "J": "Let's ask our teacher first after class."
       },
       "questions": [
-        { "id": "p3_q1", "num": 1, "speaker": "Katy", "text": "Let's buy her a present!", "answer": "D" },
-        { "id": "p3_q2", "num": 2, "speaker": "Katy", "text": "What shall we get for her?", "answer": "E" },
-        { "id": "p3_q3", "num": 3, "speaker": "Katy", "text": "Do you know what her favourite hobby is?", "answer": "I" },
-        { "id": "p3_q4", "num": 4, "speaker": "Katy", "text": "I know! Let's try that new shop in town.", "answer": "C" },
-        { "id": "p3_q5", "num": 5, "speaker": "Katy", "text": "Is it in River Street? That's a long way from here.", "answer": "G" },
-        { "id": "p3_q6", "num": 6, "speaker": "Katy", "text": "OK. We can go there now. Have you got any money?", "answer": "F" },
-        { "id": "p3_q7", "num": 7, "speaker": "Katy", "text": "Should we tell our other classmates to join us?", "answer": "J" },
-        { "id": "p3_q8", "num": 8, "speaker": "Katy", "text": "Did she say goodbye to everyone yesterday?", "answer": "A" }
+        {
+          "id": "p3_q1",
+          "num": 1,
+          "speaker": "Katy",
+          "text": "Let's buy her a present!",
+          "answer": "D"
+        },
+        {
+          "id": "p3_q2",
+          "num": 2,
+          "speaker": "Katy",
+          "text": "What shall we get for her?",
+          "answer": "E"
+        },
+        {
+          "id": "p3_q3",
+          "num": 3,
+          "speaker": "Katy",
+          "text": "Do you know what her favourite hobby is?",
+          "answer": "I"
+        },
+        {
+          "id": "p3_q4",
+          "num": 4,
+          "speaker": "Katy",
+          "text": "I know! Let's try that new shop in town.",
+          "answer": "C"
+        },
+        {
+          "id": "p3_q5",
+          "num": 5,
+          "speaker": "Katy",
+          "text": "Is it in River Street? That's a long way from here.",
+          "answer": "G"
+        },
+        {
+          "id": "p3_q6",
+          "num": 6,
+          "speaker": "Katy",
+          "text": "OK. We can go there now. Have you got any money?",
+          "answer": "F"
+        },
+        {
+          "id": "p3_q7",
+          "num": 7,
+          "speaker": "Katy",
+          "text": "Should we tell our other classmates to join us?",
+          "answer": "J"
+        },
+        {
+          "id": "p3_q8",
+          "num": 8,
+          "speaker": "Katy",
+          "text": "Did she say goodbye to everyone yesterday?",
+          "answer": "A"
+        }
       ]
     },
     "part4": {
       "instructions": "Read the story. Choose a word from the box. Write the correct word next to numbers 1-7. There is one example.",
       "wordList": [
-        "month", "sleep", "outside", "torch", "ran",
-        "ready", "closed", "bowl", "sleeping", "opened",
-        "quietly", "hungry"
+        "month",
+        "sleep",
+        "outside",
+        "torch",
+        "ran",
+        "ready",
+        "closed",
+        "bowl",
+        "sleeping",
+        "opened",
+        "quietly",
+        "hungry"
       ],
       "storyText": "My aunt went on holiday last month but she couldn't take her cat, Tiger, to a hotel with her, so he stayed with us. My aunt gave us some food for Tiger and Mum put it in the hall. Most of the time, Tiger enjoyed (1) _____ in our garden, but at dinner time he always came into the hall to eat. On Saturday afternoon, Mum said to me, 'Can you give Tiger his food today because I have to go out?' 'Of course, Mum,' I answered and at five o'clock I went (2) _____ to call him. 'Tiger! Tiger! Time to eat!' But he didn't come. I wanted to watch a TV programme in the living room so I (3) _____ a window for Tiger to come in. Ten minutes later, I heard something strange and I (4) _____ into the hall. When I got there, Tiger and three other cats from our street were all eating their dinner from his (5) _____! They were all extremely (6) _____ and ate every single piece of fish. After eating, all four cats walked (7) _____ back to the garden to play in the evening sunshine.",
       "questions": [
-        { "id": "p4_q1", "num": 1, "answer": "sleeping" },
-        { "id": "p4_q2", "num": 2, "answer": "outside" },
-        { "id": "p4_q3", "num": 3, "answer": "opened" },
-        { "id": "p4_q4", "num": 4, "answer": "ran" },
-        { "id": "p4_q5", "num": 5, "answer": "bowl" },
-        { "id": "p4_q6", "num": 6, "answer": "hungry" },
-        { "id": "p4_q7", "num": 7, "answer": "quietly" }
+        {
+          "id": "p4_q1",
+          "num": 1,
+          "answer": "sleeping"
+        },
+        {
+          "id": "p4_q2",
+          "num": 2,
+          "answer": "outside"
+        },
+        {
+          "id": "p4_q3",
+          "num": 3,
+          "answer": "opened"
+        },
+        {
+          "id": "p4_q4",
+          "num": 4,
+          "answer": "ran"
+        },
+        {
+          "id": "p4_q5",
+          "num": 5,
+          "answer": "bowl"
+        },
+        {
+          "id": "p4_q6",
+          "num": 6,
+          "answer": "hungry"
+        },
+        {
+          "id": "p4_q7",
+          "num": 7,
+          "answer": "quietly"
+        }
       ],
       "titleQuestion": {
         "id": "p4_q8",
         "num": 8,
         "text": "Now choose the best name for the story.",
-        "options": ["Tiger goes to a hotel", "Tiger's dinner party", "Tiger runs away"],
+        "options": [
+          "Tiger goes to a hotel",
+          "Tiger's dinner party",
+          "Tiger runs away"
+        ],
         "answer": "Tiger's dinner party"
       }
     },
@@ -119,16 +355,100 @@
         "Daisy is Emma's favourite doll."
       ],
       "questions": [
-        { "id": "p5_q1", "num": 1, "text": "Emma got the doll when she _____.", "acceptableAnswers": ["was a baby", "a baby"] },
-        { "id": "p5_q2", "num": 2, "text": "Daisy always sits _____ Emma when she eats.", "acceptableAnswers": ["next to", "beside"] },
-        { "id": "p5_q3", "num": 3, "text": "The family had a _____ in the park on Sunday.", "acceptableAnswers": ["picnic", "a picnic"] },
-        { "id": "p5_q4", "num": 4, "text": "The park was full of people because _____.", "acceptableAnswers": ["it was sunny", "was sunny"] },
-        { "id": "p5_q5", "num": 5, "text": "Emma and Betty played on _____ after lunch.", "acceptableAnswers": ["the swings", "swings"] },
-        { "id": "p5_q6", "num": 6, "text": "Mum and Betty looked everywhere, but they _____ the doll.", "acceptableAnswers": ["couldn't find", "couldn't see", "could not find", "could not see"] },
-        { "id": "p5_q7", "num": 7, "text": "_____ brought the doll to Emma.", "acceptableAnswers": ["Treasure", "Betty's dog", "the dog", "Treasure the dog"] },
-        { "id": "p5_q8", "num": 8, "text": "Emma takes Daisy to school and to her _____.", "acceptableAnswers": ["bedroom", "her bedroom"] },
-        { "id": "p5_q9", "num": 9, "text": "The family placed their picnic blanket near the _____.", "acceptableAnswers": ["lake", "the lake"] },
-        { "id": "p5_q10", "num": 10, "text": "Treasure held the doll carefully in his _____.", "acceptableAnswers": ["mouth", "his mouth"] }
+        {
+          "id": "p5_q1",
+          "num": 1,
+          "text": "Emma got the doll when she _____.",
+          "acceptableAnswers": [
+            "was a baby",
+            "a baby"
+          ]
+        },
+        {
+          "id": "p5_q2",
+          "num": 2,
+          "text": "Daisy always sits _____ Emma when she eats.",
+          "acceptableAnswers": [
+            "next to",
+            "beside"
+          ]
+        },
+        {
+          "id": "p5_q3",
+          "num": 3,
+          "text": "The family had a _____ in the park on Sunday.",
+          "acceptableAnswers": [
+            "picnic",
+            "a picnic"
+          ]
+        },
+        {
+          "id": "p5_q4",
+          "num": 4,
+          "text": "The park was full of people because _____.",
+          "acceptableAnswers": [
+            "it was sunny",
+            "was sunny"
+          ]
+        },
+        {
+          "id": "p5_q5",
+          "num": 5,
+          "text": "Emma and Betty played on _____ after lunch.",
+          "acceptableAnswers": [
+            "the swings",
+            "swings"
+          ]
+        },
+        {
+          "id": "p5_q6",
+          "num": 6,
+          "text": "Mum and Betty looked everywhere, but they _____ the doll.",
+          "acceptableAnswers": [
+            "couldn't find",
+            "couldn't see",
+            "could not find",
+            "could not see"
+          ]
+        },
+        {
+          "id": "p5_q7",
+          "num": 7,
+          "text": "_____ brought the doll to Emma.",
+          "acceptableAnswers": [
+            "Treasure",
+            "Betty's dog",
+            "the dog",
+            "Treasure the dog"
+          ]
+        },
+        {
+          "id": "p5_q8",
+          "num": 8,
+          "text": "Emma takes Daisy to school and to her _____.",
+          "acceptableAnswers": [
+            "bedroom",
+            "her bedroom"
+          ]
+        },
+        {
+          "id": "p5_q9",
+          "num": 9,
+          "text": "The family placed their picnic blanket near the _____.",
+          "acceptableAnswers": [
+            "lake",
+            "the lake"
+          ]
+        },
+        {
+          "id": "p5_q10",
+          "num": 10,
+          "text": "Treasure held the doll carefully in his _____.",
+          "acceptableAnswers": [
+            "mouth",
+            "his mouth"
+          ]
+        }
       ]
     },
     "part6": {
@@ -136,22 +456,146 @@
       "title": "Hospitals",
       "example": {
         "text": "When we think of (a) hospital, perhaps we only think of...",
-        "options": ["a", "an", "the"],
+        "options": [
+          "a",
+          "an",
+          "the"
+        ],
         "answer": "a"
       },
       "questions": [
-        { "id": "p6_q1", "num": 1, "text": "doctors and nurses there, but other people (1) _____ there too.", "options": ["work", "works", "working"], "answer": "work" },
-        { "id": "p6_q2", "num": 2, "text": "They all do important jobs. (2) _____ are secretaries, cooks and engineers.", "options": ["That", "There", "Someone"], "answer": "There" },
-        { "id": "p6_q3", "num": 3, "text": "In hospitals with a lot of children, they have teachers who give (3) _____ lessons when they can't go to school.", "options": ["this", "these", "them"], "answer": "them" },
-        { "id": "p6_q4", "num": 4, "text": "Some people go to hospital (4) _____ for one day, but other people...", "options": ["just", "still", "already"], "answer": "just" },
-        { "id": "p6_q5", "num": 5, "text": "need to (5) _____ there for a longer time.", "options": ["stay", "stays", "staying"], "answer": "stay" },
-        { "id": "p6_q6", "num": 6, "text": "If you go to hospital, sometimes you (6) _____ to wait a long time before you see the doctor...", "options": ["have", "must", "should"], "answer": "have" },
-        { "id": "p6_q7", "num": 7, "text": "(7) _____ doctors have a lot of work to do.", "options": ["but", "because", "if"], "answer": "because" },
-        { "id": "p6_q8", "num": 8, "text": "If you are in hospital for a long time, you need to take clothes and (8) _____ books or comics to read.", "options": ["much", "some", "every"], "answer": "some" },
-        { "id": "p6_q9", "num": 9, "text": "Often your friends and family send you cards and flowers (9) _____ they visit you.", "options": ["than", "when", "or"], "answer": "when" },
-        { "id": "p6_q10", "num": 10, "text": "Hospitals are full of people (10) _____ want to help you, but most of us still want to go home quickly.", "options": ["who", "which", "what"], "answer": "who" },
-        { "id": "p6_q11", "num": 11, "text": "Modern hospitals also have special machines that (11) _____ doctors see inside your body.", "options": ["help", "helps", "helping"], "answer": "help" },
-        { "id": "p6_q12", "num": 12, "text": "Patients feel much better (12) _____ they get good rest and healthy meals.", "options": ["after", "before", "during"], "answer": "after" }
+        {
+          "id": "p6_q1",
+          "num": 1,
+          "text": "doctors and nurses there, but other people (1) _____ there too.",
+          "options": [
+            "work",
+            "works",
+            "working"
+          ],
+          "answer": "work"
+        },
+        {
+          "id": "p6_q2",
+          "num": 2,
+          "text": "They all do important jobs. (2) _____ are secretaries, cooks and engineers.",
+          "options": [
+            "That",
+            "There",
+            "Someone"
+          ],
+          "answer": "There"
+        },
+        {
+          "id": "p6_q3",
+          "num": 3,
+          "text": "In hospitals with a lot of children, they have teachers who give (3) _____ lessons when they can't go to school.",
+          "options": [
+            "this",
+            "these",
+            "them"
+          ],
+          "answer": "them"
+        },
+        {
+          "id": "p6_q4",
+          "num": 4,
+          "text": "Some people go to hospital (4) _____ for one day, but other people...",
+          "options": [
+            "just",
+            "still",
+            "already"
+          ],
+          "answer": "just"
+        },
+        {
+          "id": "p6_q5",
+          "num": 5,
+          "text": "need to (5) _____ there for a longer time.",
+          "options": [
+            "stay",
+            "stays",
+            "staying"
+          ],
+          "answer": "stay"
+        },
+        {
+          "id": "p6_q6",
+          "num": 6,
+          "text": "If you go to hospital, sometimes you (6) _____ to wait a long time before you see the doctor...",
+          "options": [
+            "have",
+            "must",
+            "should"
+          ],
+          "answer": "have"
+        },
+        {
+          "id": "p6_q7",
+          "num": 7,
+          "text": "(7) _____ doctors have a lot of work to do.",
+          "options": [
+            "but",
+            "because",
+            "if"
+          ],
+          "answer": "because"
+        },
+        {
+          "id": "p6_q8",
+          "num": 8,
+          "text": "If you are in hospital for a long time, you need to take clothes and (8) _____ books or comics to read.",
+          "options": [
+            "much",
+            "some",
+            "every"
+          ],
+          "answer": "some"
+        },
+        {
+          "id": "p6_q9",
+          "num": 9,
+          "text": "Often your friends and family send you cards and flowers (9) _____ they visit you.",
+          "options": [
+            "than",
+            "when",
+            "or"
+          ],
+          "answer": "when"
+        },
+        {
+          "id": "p6_q10",
+          "num": 10,
+          "text": "Hospitals are full of people (10) _____ want to help you, but most of us still want to go home quickly.",
+          "options": [
+            "who",
+            "which",
+            "what"
+          ],
+          "answer": "who"
+        },
+        {
+          "id": "p6_q11",
+          "num": 11,
+          "text": "Modern hospitals also have special machines that (11) _____ doctors see inside your body.",
+          "options": [
+            "help",
+            "helps",
+            "helping"
+          ],
+          "answer": "help"
+        },
+        {
+          "id": "p6_q12",
+          "num": 12,
+          "text": "Patients feel much better (12) _____ they get good rest and healthy meals.",
+          "options": [
+            "after",
+            "before",
+            "during"
+          ],
+          "answer": "after"
+        }
       ]
     },
     "part7": {
@@ -161,14 +605,79 @@
         "answer": "about"
       },
       "questions": [
-        { "id": "p7_q1", "num": 1, "text": "I am sending you a photo that I (1) _____ with my camera in London last year.", "acceptableAnswers": ["took", "made", "shot"] },
-        { "id": "p7_q2", "num": 2, "text": "The picture is (2) _____ 'Sea of Umbrellas'.", "acceptableAnswers": ["called", "named"] },
-        { "id": "p7_q3", "num": 3, "text": "That day (3) _____ very wet, so everyone had an umbrella.", "acceptableAnswers": ["was"] },
-        { "id": "p7_q4", "num": 4, "text": "Please can you send it back to me (4) _____ you have finished with it?", "acceptableAnswers": ["when", "after", "once"] },
-        { "id": "p7_q5", "num": 5, "text": "I have written my name and address (5) _____ the back.", "acceptableAnswers": ["on", "across", "at"] },
-        { "id": "p7_q6", "num": 6, "text": "I really hope you (6) _____ like my photograph.", "acceptableAnswers": ["will", "do"] },
-        { "id": "p7_q7", "num": 7, "text": "Photography is my favourite hobby and I practice (7) _____ weekend.", "acceptableAnswers": ["every", "each"] },
-        { "id": "p7_q8", "num": 8, "text": "Best wishes (8) _____ Harry Green.", "acceptableAnswers": ["from"] }
+        {
+          "id": "p7_q1",
+          "num": 1,
+          "text": "I am sending you a photo that I (1) _____ with my camera in London last year.",
+          "acceptableAnswers": [
+            "took",
+            "made",
+            "shot"
+          ]
+        },
+        {
+          "id": "p7_q2",
+          "num": 2,
+          "text": "The picture is (2) _____ 'Sea of Umbrellas'.",
+          "acceptableAnswers": [
+            "called",
+            "named"
+          ]
+        },
+        {
+          "id": "p7_q3",
+          "num": 3,
+          "text": "That day (3) _____ very wet, so everyone had an umbrella.",
+          "acceptableAnswers": [
+            "was"
+          ]
+        },
+        {
+          "id": "p7_q4",
+          "num": 4,
+          "text": "Please can you send it back to me (4) _____ you have finished with it?",
+          "acceptableAnswers": [
+            "when",
+            "after",
+            "once"
+          ]
+        },
+        {
+          "id": "p7_q5",
+          "num": 5,
+          "text": "I have written my name and address (5) _____ the back.",
+          "acceptableAnswers": [
+            "on",
+            "across",
+            "at"
+          ]
+        },
+        {
+          "id": "p7_q6",
+          "num": 6,
+          "text": "I really hope you (6) _____ like my photograph.",
+          "acceptableAnswers": [
+            "will",
+            "do"
+          ]
+        },
+        {
+          "id": "p7_q7",
+          "num": 7,
+          "text": "Photography is my favourite hobby and I practice (7) _____ weekend.",
+          "acceptableAnswers": [
+            "every",
+            "each"
+          ]
+        },
+        {
+          "id": "p7_q8",
+          "num": 8,
+          "text": "Best wishes (8) _____ Harry Green.",
+          "acceptableAnswers": [
+            "from"
+          ]
+        }
       ]
     }
   },
@@ -176,141 +685,373 @@
     "lpart1": {
       "type": "match_lines",
       "audioFile": "/audio/listening_part1.mp3",
-      "audioTitle": "Listen and draw lines",
-      "audioSubtitle": "There is one example",
-      "questionCount": 15,
-      "title": "Listen and draw lines",
-      "instructions": "Listen and draw a line from the name to the correct person in the picture. There is one example.",
+      "audioTitle": "Part 1 - Listen and draw lines",
+      "audioSubtitle": "There is one example.",
+      "questionCount": 5,
+      "title": "Part 1: Listen and draw lines",
+      "instructions": "Listen and draw a line from each name to the correct person in the picture. There is one example.",
       "image": "/images/listening_part1.png",
-      "names": ["Sue", "Ann", "Lucy", "Nick", "Pat", "Jill", "Dan"],
+      "names": [
+        "Nick",
+        "Jill",
+        "Dan",
+        "Sue",
+        "Lucy",
+        "Pat",
+        "Ann"
+      ],
+      "example": {
+        "name": "Pat",
+        "activity": "on his knees, playing with the white cat"
+      },
       "questions": [
-        { "activity": "reading on a bench", "answer": "Sue", "acceptableAnswers": ["Sue"] },
-        { "activity": "riding a bicycle", "answer": "Nick", "acceptableAnswers": ["Nick"] },
-        { "activity": "sitting in a tree (top)", "answer": "Lucy", "acceptableAnswers": ["Lucy"] },
-        { "activity": "holding a cat / sitting on ground", "answer": "Pat", "acceptableAnswers": ["Pat"] },
-        { "activity": "feeding ducks by the pond", "answer": "Jill", "acceptableAnswers": ["Jill"] },
-        { "activity": "flying a kite and running", "answer": "Dan", "acceptableAnswers": ["Dan"] },
-        { "activity": "hiding behind the tree trunk", "answer": "Ann", "acceptableAnswers": ["Ann"] },
-        { "activity": "wearing glasses and striped tights", "answer": "Sue", "acceptableAnswers": ["Sue"] },
-        { "activity": "wearing a red shirt and blue shorts", "answer": "Dan", "acceptableAnswers": ["Dan"] },
-        { "activity": "waving while riding the bicycle", "answer": "Nick", "acceptableAnswers": ["Nick"] },
-        { "activity": "sitting on a tree branch eating fruit", "answer": "Lucy", "acceptableAnswers": ["Lucy"] },
-        { "activity": "wearing a purple skirt by the pond", "answer": "Jill", "acceptableAnswers": ["Jill"] },
-        { "activity": "sitting on the grass with a pet cat", "answer": "Pat", "acceptableAnswers": ["Pat"] },
-        { "activity": "wearing a yellow dress behind the tree", "answer": "Ann", "acceptableAnswers": ["Ann"] },
-        { "activity": "reading a book under the tree shade", "answer": "Sue", "acceptableAnswers": ["Sue"] }
+        {
+          "activity": "Boy up in the tree picking pears, wearing a bright yellow T-shirt and blue shorts",
+          "answer": "Nick",
+          "acceptableAnswers": [
+            "Nick",
+            "nick"
+          ]
+        },
+        {
+          "activity": "Girl standing near the pond feeding the ducks, wearing a purple sweater and pink bag",
+          "answer": "Jill",
+          "acceptableAnswers": [
+            "Jill",
+            "jill"
+          ]
+        },
+        {
+          "activity": "Boy running fast down the path flying a kite high in the sky, wearing a red T-shirt",
+          "answer": "Dan",
+          "acceptableAnswers": [
+            "Dan",
+            "dan"
+          ]
+        },
+        {
+          "activity": "Girl sitting quietly on the green bench reading a book, wearing glasses and striped socks",
+          "answer": "Sue",
+          "acceptableAnswers": [
+            "Sue",
+            "sue"
+          ]
+        },
+        {
+          "activity": "Girl hiding behind the tree trunk looking at the rabbit, with blonde hair in a ponytail",
+          "answer": "Lucy",
+          "acceptableAnswers": [
+            "Lucy",
+            "lucy"
+          ]
+        }
       ]
     },
     "lpart2": {
       "type": "write_info",
       "audioFile": "/audio/listening_part2.mp3",
-      "audioTitle": "Listen and write",
-      "audioSubtitle": "Read the question. Listen and write a name or a number. There are two examples.",
-      "questionCount": 15,
-      "title": "Listen and write a name or a number",
+      "audioTitle": "Part 2 - Listen and write",
+      "audioSubtitle": "Read the questions. Listen and write a name or a number. There are two examples.",
+      "questionCount": 5,
+      "title": "Part 2: Listen and write a name or a number",
       "instructions": "Read the questions. Listen and write a name or a number. There are two examples.",
       "image": "/images/listening_part2.png",
       "examples": [
-        { "text": "What is the teacher's name?", "answer": "Mr. Davies" },
-        { "text": "How many books are on the desk?", "answer": "12" }
+        {
+          "text": "What is the new student's name?",
+          "answer": "Emma"
+        },
+        {
+          "text": "How old is Emma?",
+          "answer": "11"
+        }
       ],
       "questions": [
-        { "text": "What is the name of the school?", "placeholder": "Name of school", "answer": "Greenpark", "acceptableAnswers": ["Greenpark", "Green Park"] },
-        { "text": "How many students are in the class?", "placeholder": "Number", "answer": "28", "acceptableAnswers": ["28", "twenty eight", "twenty-eight"] },
-        { "text": "What is the girl's favourite subject?", "placeholder": "Subject name", "answer": "Science", "acceptableAnswers": ["science", "Science"] },
-        { "text": "What time does the library open?", "placeholder": "Time (e.g. 8:30)", "answer": "8:30", "acceptableAnswers": ["8:30", "eight thirty"] },
-        { "text": "What is the number of the classroom?", "placeholder": "Room number", "answer": "14", "acceptableAnswers": ["14", "fourteen"] },
-        { "text": "What colour is the teacher's tie?", "placeholder": "Colour of tie", "answer": "blue", "acceptableAnswers": ["blue", "dark blue", "light blue", "Blue"] },
-        { "text": "How many pencils are on the table?", "placeholder": "Number of pencils", "answer": "3", "acceptableAnswers": ["3", "three", "Three"] },
-        { "text": "What is on the wall above the bookcase?", "placeholder": "Object on wall", "answer": "a map", "acceptableAnswers": ["a map", "map", "world map", "a world map", "Map"] },
-        { "text": "How many books are on top of the bookcase?", "placeholder": "Number of books", "answer": "2", "acceptableAnswers": ["2", "two", "Two"] },
-        { "text": "What colour is the girl's backpack?", "placeholder": "Colour of backpack", "answer": "orange", "acceptableAnswers": ["orange", "Orange"] },
-        { "text": "How many windows are in the classroom?", "placeholder": "Number", "answer": "2", "acceptableAnswers": ["2", "two", "Two"] },
-        { "text": "What colour is the teacher's jacket?", "placeholder": "Colour", "answer": "brown", "acceptableAnswers": ["brown", "grey", "gray", "Brown"] },
-        { "text": "What colour is the board on the wall?", "placeholder": "Colour", "answer": "green", "acceptableAnswers": ["green", "dark green", "Green"] },
-        { "text": "How many chairs can you see in the classroom?", "placeholder": "Number", "answer": "4", "acceptableAnswers": ["4", "four", "3", "three"] },
-        { "text": "What colour is the girl's sweater?", "placeholder": "Colour", "answer": "pink", "acceptableAnswers": ["pink", "red", "Pink"] }
+        {
+          "text": "What is the teacher's last name? Mr. _____",
+          "placeholder": "Teacher's last name",
+          "answer": "Frost",
+          "acceptableAnswers": [
+            "Frost",
+            "frost",
+            "FROST",
+            "Mr Frost",
+            "Mr. Frost"
+          ]
+        },
+        {
+          "text": "Which classroom number is Emma going to?",
+          "placeholder": "Room number",
+          "answer": "14",
+          "acceptableAnswers": [
+            "14",
+            "fourteen",
+            "Fourteen"
+          ]
+        },
+        {
+          "text": "How many purple books are there for the lesson?",
+          "placeholder": "Number of books",
+          "answer": "8",
+          "acceptableAnswers": [
+            "8",
+            "eight",
+            "Eight"
+          ]
+        },
+        {
+          "text": "What street does Emma live on? _____ Street",
+          "placeholder": "Street name",
+          "answer": "Green",
+          "acceptableAnswers": [
+            "Green",
+            "green",
+            "GREEN",
+            "Green Street",
+            "Green street"
+          ]
+        },
+        {
+          "text": "How many red apples are in Emma's lunch bag?",
+          "placeholder": "Number of apples",
+          "answer": "3",
+          "acceptableAnswers": [
+            "3",
+            "three",
+            "Three"
+          ]
+        }
       ]
     },
     "lpart3": {
       "type": "multiple_choice",
       "audioFile": "/audio/listening_part3.mp3",
-      "audioTitle": "Listen and tick the box",
-      "audioSubtitle": "There is one example",
+      "audioTitle": "Part 3 - Listen and tick (✓) the box",
+      "audioSubtitle": "There is one example.",
       "questionCount": 5,
-      "title": "Listen and tick (✓) the box",
-      "instructions": "Listen and tick (✓) the correct box. There is one example.",
-      "images": ["/images/listening_part3_1.png", "/images/listening_part3_2.png"],
+      "title": "Part 3: Listen and tick (✓) the box",
+      "instructions": "Listen and choose the correct letter (A, B, or C). There is one example.",
+      "images": [
+        "/images/listening_part3_1.png",
+        "/images/listening_part3_2.png"
+      ],
       "example": {
         "text": "What animal has Alex got in his bedroom?",
         "answer": "B",
-        "description": "B – Chameleon"
+        "description": "B – A chameleon (green, sits on branch next to bed)"
       },
       "questions": [
-        { "text": "Which picture are May and Sam looking at?", "options": ["A", "B", "C"], "answer": "C", "acceptableAnswers": ["C", "c", "C - Grandma, Mum and Peter", "Grandmother, mum and brother Peter"] },
-        { "text": "What are Mrs Good's class doing this afternoon?", "options": ["A", "B", "C"], "answer": "A", "acceptableAnswers": ["A", "a", "A - Taking photos", "Taking photos"] },
-        { "text": "What is Mum's favourite fruit?", "options": ["A", "B", "C"], "answer": "B", "acceptableAnswers": ["B", "b", "B - Coconut", "Coconut", "Coconuts"] },
-        { "text": "Which dog is Anna's?", "options": ["A", "B", "C"], "answer": "A", "acceptableAnswers": ["A", "a", "A - Clean dog jumping", "White with brown ears, clean and jumping"] },
-        { "text": "What is Lucy wearing?", "options": ["A", "B", "C"], "answer": "C", "acceptableAnswers": ["C", "c", "C - Blue t-shirt and blue trousers", "Blue trousers and blue short-sleeved t-shirt"] }
+        {
+          "text": "Which picture are May and Sam looking at?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": "C",
+          "acceptableAnswers": [
+            "C",
+            "c",
+            "Grandmother, mum and brother Peter"
+          ]
+        },
+        {
+          "text": "What are Mrs Good's class doing this afternoon?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": "A",
+          "acceptableAnswers": [
+            "A",
+            "a",
+            "Taking photos with tablets",
+            "Taking photos"
+          ]
+        },
+        {
+          "text": "What is Mum's favourite fruit?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": "B",
+          "acceptableAnswers": [
+            "B",
+            "b",
+            "Coconut",
+            "Coconuts"
+          ]
+        },
+        {
+          "text": "Which dog is Anna's?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": "A",
+          "acceptableAnswers": [
+            "A",
+            "a",
+            "Clean dog jumping"
+          ]
+        },
+        {
+          "text": "What is Lucy wearing?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": "C",
+          "acceptableAnswers": [
+            "C",
+            "c",
+            "Blue trousers and blue t-shirt"
+          ]
+        }
       ]
     },
     "lpart4": {
       "type": "match_lines",
       "audioFile": "/audio/listening_part4.mp3",
-      "audioTitle": "Listen and draw lines",
-      "audioSubtitle": "There is one example",
-      "questionCount": 15,
-      "title": "Listen and draw lines (Tennis & Park)",
-      "instructions": "Listen and draw a line from the name to the correct person in the picture. There is one example.",
+      "audioTitle": "Part 4 - Listen and draw lines",
+      "audioSubtitle": "There is one example.",
+      "questionCount": 5,
+      "title": "Part 4: Listen and draw lines (Tennis & Park)",
+      "instructions": "Listen and draw a line from each name to the correct person in the picture. There is one example.",
       "image": "/images/listening_part4.png",
-      "names": ["Alice", "Tom", "Kim", "Matt", "Nick", "Grace", "Bill"],
+      "names": [
+        "Grace",
+        "Nick",
+        "Kim",
+        "Bill",
+        "Matt",
+        "Tom",
+        "Alice"
+      ],
+      "example": {
+        "name": "Tom",
+        "activity": "boy with the red T-shirt, kite stuck in the tree"
+      },
       "questions": [
-        { "activity": "playing tennis with red skirt and blonde hair", "answer": "Grace", "acceptableAnswers": ["Grace"] },
-        { "activity": "playing tennis with white shirt and blue shorts", "answer": "Nick", "acceptableAnswers": ["Nick"] },
-        { "activity": "sitting in chair under tree using tablet", "answer": "Kim", "acceptableAnswers": ["Kim"] },
-        { "activity": "feeding bread to black birds with green hoodie", "answer": "Bill", "acceptableAnswers": ["Bill"] },
-        { "activity": "standing by blue bicycle pointing at the kite", "answer": "Matt", "acceptableAnswers": ["Matt"] },
-        { "activity": "little girl running in pink shirt and yellow skirt", "answer": "Alice", "acceptableAnswers": ["Alice"] },
-        { "activity": "holding the string of the kite in the tree", "answer": "Tom", "acceptableAnswers": ["Tom"] },
-        { "activity": "wearing yellow t-shirt and blue jeans in deckchair", "answer": "Kim", "acceptableAnswers": ["Kim"] },
-        { "activity": "boy with brown hair and gray shorts next to bike", "answer": "Matt", "acceptableAnswers": ["Matt"] },
-        { "activity": "kneeling on the ground feeding birds", "answer": "Bill", "acceptableAnswers": ["Bill"] },
-        { "activity": "hitting the yellow tennis ball with a green racket", "answer": "Nick", "acceptableAnswers": ["Nick"] },
-        { "activity": "running happily across the green grass", "answer": "Alice", "acceptableAnswers": ["Alice"] },
-        { "activity": "wearing a red t-shirt looking up at his kite", "answer": "Tom", "acceptableAnswers": ["Tom"] },
-        { "activity": "hitting the ball over the net with a red racket", "answer": "Grace", "acceptableAnswers": ["Grace"] },
-        { "activity": "wearing a green hoodie and beige trousers", "answer": "Bill", "acceptableAnswers": ["Bill"] }
+        {
+          "activity": "Girl playing tennis near the front with a red skirt, blonde hair and red racket",
+          "answer": "Grace",
+          "acceptableAnswers": [
+            "Grace",
+            "grace"
+          ]
+        },
+        {
+          "activity": "Boy playing tennis fast with a white shirt and blue shorts",
+          "answer": "Nick",
+          "acceptableAnswers": [
+            "Nick",
+            "nick"
+          ]
+        },
+        {
+          "activity": "Girl sitting on a chair under the big tree looking at her tablet, wearing yellow T-shirt and jeans",
+          "answer": "Kim",
+          "acceptableAnswers": [
+            "Kim",
+            "kim"
+          ]
+        },
+        {
+          "activity": "Boy feeding bread to the birds near the court, wearing a green hoodie",
+          "answer": "Bill",
+          "acceptableAnswers": [
+            "Bill",
+            "bill"
+          ]
+        },
+        {
+          "activity": "Boy standing by his blue bicycle pointing at the kite in the tree, with brown hair and grey shorts",
+          "answer": "Matt",
+          "acceptableAnswers": [
+            "Matt",
+            "matt"
+          ]
+        }
       ]
     },
     "lpart5": {
       "type": "write_info",
       "audioFile": "/audio/listening_part5.mp3",
-      "audioTitle": "Listen and write",
-      "audioSubtitle": "Read the question. Listen and write a name or a number. There are two examples.",
-      "questionCount": 15,
-      "title": "Listen and write a name or a number (Beach Day)",
+      "audioTitle": "Part 5 - Listen and write",
+      "audioSubtitle": "Read the questions. Listen and write a name or a number. There are two examples.",
+      "questionCount": 5,
+      "title": "Part 5: Listen and write a name or a number (Beach Day)",
       "instructions": "Read the questions. Listen and write a name or a number. There are two examples.",
       "image": "/images/listening_part5.png",
       "examples": [
-        { "text": "What is the girl's name?", "answer": "Grace" },
-        { "text": "How old is Grace?", "answer": "8" }
+        {
+          "text": "What is the girl's name?",
+          "answer": "Grace"
+        },
+        {
+          "text": "How old is Grace?",
+          "answer": "8"
+        }
       ],
       "questions": [
-        { "text": "Which beach are they visiting today?", "placeholder": "Beach name", "answer": "Shell", "acceptableAnswers": ["Shell", "Shell Beach", "Shell beach", "SHELL"] },
-        { "text": "How many white birds are flying over the sea?", "placeholder": "Number", "answer": "2", "acceptableAnswers": ["2", "two", "Two"] },
-        { "text": "What is the dog's name?", "placeholder": "Dog's name", "answer": "Barney", "acceptableAnswers": ["Barney", "BARNEY", "barney"] },
-        { "text": "How many pages does the dolphin book have?", "placeholder": "Number", "answer": "20", "acceptableAnswers": ["20", "twenty", "Twenty"] },
-        { "text": "What is the hotel room number?", "placeholder": "Room number", "answer": "15", "acceptableAnswers": ["15", "fifteen", "Fifteen"] },
-        { "text": "What colour is the beach umbrella?", "placeholder": "Colours", "answer": "red and white", "acceptableAnswers": ["red and white", "white and red", "red", "white"] },
-        { "text": "What colour is Grace's T-shirt?", "placeholder": "Colour", "answer": "pink", "acceptableAnswers": ["pink", "Pink"] },
-        { "text": "What is Grace wearing on her head?", "placeholder": "Object on head", "answer": "a headband", "acceptableAnswers": ["a headband", "headband", "red headband", "a red headband"] },
-        { "text": "What colour is the beach ball?", "placeholder": "Colours", "answer": "red, blue and yellow", "acceptableAnswers": ["red, blue and yellow", "red blue yellow", "red, yellow and blue", "colourful", "striped"] },
-        { "text": "What is Grace lying on?", "placeholder": "Object on sand", "answer": "a towel", "acceptableAnswers": ["a towel", "towel", "on a towel", "beach towel", "a beach towel"] },
-        { "text": "What animal is the book about?", "placeholder": "Animal name", "answer": "a dolphin", "acceptableAnswers": ["a dolphin", "dolphin", "dolphins", "Dolphin"] },
-        { "text": "What colour are Grace's shorts?", "placeholder": "Colour", "answer": "red", "acceptableAnswers": ["red", "Red"] },
-        { "text": "What colour is the sky?", "placeholder": "Colour", "answer": "blue", "acceptableAnswers": ["blue", "light blue", "Blue"] },
-        { "text": "How many clouds are in the sky?", "placeholder": "Number", "answer": "2", "acceptableAnswers": ["2", "two", "Two"] },
-        { "text": "What colour is the sand on the beach?", "placeholder": "Colour", "answer": "yellow", "acceptableAnswers": ["yellow", "gold", "golden", "Yellow"] }
+        {
+          "text": "Which beach are they visiting today? _____ Beach",
+          "placeholder": "Beach name",
+          "answer": "Shell",
+          "acceptableAnswers": [
+            "Shell",
+            "shell",
+            "SHELL",
+            "Shell Beach",
+            "Shell beach"
+          ]
+        },
+        {
+          "text": "How many white birds are flying over the sea?",
+          "placeholder": "Number of birds",
+          "answer": "2",
+          "acceptableAnswers": [
+            "2",
+            "two",
+            "Two"
+          ]
+        },
+        {
+          "text": "What is the dog's name?",
+          "placeholder": "Dog's name",
+          "answer": "Barney",
+          "acceptableAnswers": [
+            "Barney",
+            "barney",
+            "BARNEY"
+          ]
+        },
+        {
+          "text": "How many pages does the dolphin book have?",
+          "placeholder": "Number of pages",
+          "answer": "20",
+          "acceptableAnswers": [
+            "20",
+            "twenty",
+            "Twenty"
+          ]
+        },
+        {
+          "text": "What is the hotel room number?",
+          "placeholder": "Room number",
+          "answer": "15",
+          "acceptableAnswers": [
+            "15",
+            "fifteen",
+            "Fifteen"
+          ]
+        }
       ]
     }
   }
