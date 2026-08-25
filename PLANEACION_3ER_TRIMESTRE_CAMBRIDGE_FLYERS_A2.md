@@ -27,8 +27,8 @@ El aplicativo debe contener:
 | **Total de Estudiantes Matriculados** | **24** | Cohorte completa de 5to Grado evaluada. |
 | **Entregas de Reading & Writing (71 pts)** | **22 / 24** | 91.7% de cobertura en la prueba escrita. |
 | **Promedio Grupal Reading & Writing** | **37.0 / 71 (52%)** | Nivel medio en desarrollo. Se observan brechas críticas en partes productivas. |
-| **Entregas de Listening (25 pts)** | **18 / 24** | 75.0% de cobertura en la prueba auditiva. |
-| **Promedio Grupal Listening** | **19.8 / 25 (67%)** | Desempeño auditivo sólido con necesidad de refuerzo en deletreo y distractores. |
+| **Entregas de Listening (25 pts)** | **16 / 24** | 66.7% de cobertura en la prueba auditiva. |
+| **Promedio Grupal Listening** | **17.3 / 25 (63%)** | Desempeño auditivo sólido con necesidad de refuerzo en deletreo y distractores. |
 | **Alumnos en Riesgo Crítico (< 50%)** | **7** | Requieren ruta de remediación y soporte personalizado inmediato. |
 | **Alumnos en Nivel Intermedio (50% - 79%)** | **15** | Núcleo principal del grupo; requieren consolidación gramatical y scanning. |
 | **Alumnos en Nivel Superior (≥ 80%)** | **1** | Alumnos con alto desempeño listos para desafíos de extensión hacia KET A2/B1. |
@@ -85,31 +85,31 @@ El aplicativo debe contener:
 
 #### Listening Part 1: Identificación de Personas
 - **Habilidad Evaluada:** Discriminación Auditiva de Acciones y Ropa
-- **Tasa de Acierto:** `███████░░░` **73%** (Intentos correctos: 66 / 90)
-- **Tasa de Error / Falencia:** **27%**
+- **Tasa de Acierto:** `████████░░` **83%** (Intentos correctos: 66 / 80)
+- **Tasa de Error / Falencia:** **17%**
 - **Descripción:** Trazar líneas hacia la persona correcta según descripciones de vestimenta, acciones y nombres.
 
 #### Listening Part 2: Form Filling y Deletreo
 - **Habilidad Evaluada:** Escritura de Nombres, Números y Fechas
-- **Tasa de Acierto:** `██████░░░░` **58%** (Intentos correctos: 52 / 90)
-- **Tasa de Error / Falencia:** **42%**
+- **Tasa de Acierto:** `███████░░░` **65%** (Intentos correctos: 52 / 80)
+- **Tasa de Error / Falencia:** **35%**
 - **Descripción:** Tomar notas y escribir nombres deletreados, números telefónicos, edades y lugares.
 
 #### Listening Part 3: Emparejamiento de Días y Lugares
 - **Habilidad Evaluada:** Comprensión de Rutinas y Conectores de Tiempo
-- **Tasa de Acierto:** `███████░░░` **74%** (Intentos correctos: 67 / 90)
-- **Tasa de Error / Falencia:** **26%**
+- **Tasa de Acierto:** `███████░░░` **71%** (Intentos correctos: 57 / 80)
+- **Tasa de Error / Falencia:** **29%**
 - **Descripción:** Asociar actividades con días de la semana, objetos y lugares específicos.
 
 #### Listening Part 4: Opción Múltiple (3 Imágenes)
 - **Habilidad Evaluada:** Escucha para Información Específica
-- **Tasa de Acierto:** `████████░░` **81%** (Intentos correctos: 73 / 90)
-- **Tasa de Error / Falencia:** **19%**
+- **Tasa de Acierto:** `█████████░` **85%** (Intentos correctos: 68 / 80)
+- **Tasa de Error / Falencia:** **15%**
 - **Descripción:** Identificar la imagen correcta descartando distractores en conversaciones cortas.
 
 #### Listening Part 5: Instrucciones de Color y Dibujo
 - **Habilidad Evaluada:** Seguimiento de Instrucciones Espaciales Complejas
-- **Tasa de Acierto:** `████░░░░░░` **43%** (Intentos correctos: 39 / 90)
+- **Tasa de Acierto:** `████░░░░░░` **43%** (Intentos correctos: 34 / 80)
 - **Tasa de Error / Falencia:** **57%**
 - **Descripción:** Colorear objetos específicos y escribir palabras según indicaciones precisas.
 
@@ -132,7 +132,7 @@ Las siguientes preguntas y conceptos registraron los mayores índices de error p
 | **9** | **Examen 2 - PART5 (Preg. 3)** | There were _____ in the water with the children.... | `some silver fish / silver fish / fish` | **100%** | "swim brief" (3 veces), "(en blanco)" (2 veces), "swiming" (1 vez) |
 | **10** | **Examen 2 - PART7 (Preg. 8)** | Please reply as soon (8) _____ possible. Your friend, Alex... | `as` | **100%** | "a" (3 veces), "in" (1 vez), "but" (1 vez) |
 | **11** | **Examen 3 - LPART5 (Preg. 3)** | What is the dog's name?... | `Barney / barney / BARNEY` | **100%** | "baoney" (1 vez), "boney" (1 vez), "beainey" (1 vez) |
-| **12** | **Examen 3 - PART2 (Preg. 1)** | The clock on the red pole shows quarter past three.... | `yes` | **88%** | "no" (7 veces) |
+| **12** | **Examen 1 - LPART5 (Preg. 3)** | What is the dog's name?... | `Barney / barney / BARNEY` | **100%** | "bunny" (2 veces), "bunnie" (1 vez), "barnye" (1 vez) |
 
 ---
 

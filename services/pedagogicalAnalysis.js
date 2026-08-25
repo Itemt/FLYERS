@@ -1,3 +1,4 @@
+require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 const db = require('../config/db');
@@ -107,11 +108,15 @@ const PART_METADATA = {
 };
 
 async function getFullPedagogicalAnalysis() {
+  // Asegurar lectura directa de Turso Cloud
   const store = await db.fetchStore();
   const exams = loadExams();
 
   const students = store.students || [];
-  const submissions = store.submissions || [];
+  const officialUsernames = new Set(students.map(s => s.username.toLowerCase()));
+
+  // Filtrar exclusivamente entregas de estudiantes oficiales de Turso
+  const submissions = (store.submissions || []).filter(s => officialUsernames.has((s.username || '').toLowerCase()));
 
   const readingSubs = submissions.filter(s => s.examId <= 3);
   const listeningSubs = submissions.filter(s => s.examId > 100);
