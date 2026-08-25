@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de Administración - Cambridge Flyers A2</title>
+  <title>Panel de Diagnóstico Pedagógico y Gestión - Cambridge Flyers A2</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
 </head>
@@ -45,100 +45,287 @@
           👑
         </div>
         <div>
-          <h3 style="font-size: 1.1rem; color: var(--text-main);">Panel de Calificaciones y Gestión</h3>
-          <span style="font-size: 0.85rem; color: var(--primary); font-weight: 700;">Cambridge Flyers (5to Grado)</span>
+          <h3 style="font-size: 1.1rem; color: var(--text-main);">Centro de Diagnóstico Pedagógico y Control</h3>
+          <span style="font-size: 0.85rem; color: var(--primary); font-weight: 700;">Cambridge Flyers A2 (5to Grado) • 3er Trimestre</span>
         </div>
       </div>
 
-      <div style="display: flex; gap: 1rem;">
-        <button class="btn-secondary" id="refreshBtn">🔄 Actualizar Datos</button>
+      <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+        <button class="btn-glow" id="headerQuickDownloadBtn" title="Descargar archivo Markdown para IA">
+          <span>📥</span> Descargar Planeación 3T (.md)
+        </button>
+        <button class="btn-secondary" id="refreshBtn">🔄 Actualizar</button>
         <button class="btn-secondary" id="logoutAdminBtn" style="color: var(--danger); border-color: var(--danger-light);">Cerrar Sesión</button>
       </div>
     </nav>
 
-    <main class="container" style="max-width: 1200px; padding-top: 2rem;">
+    <main class="container" style="max-width: 1280px; padding-top: 1.5rem; padding-bottom: 4rem;">
 
-      <!-- Summary Stats Cards -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--primary);">
-          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Alumnos</span>
-          <h2 style="font-size: 2rem; color: var(--text-main); margin-top: 0.25rem;" id="statTotalStudents">0</h2>
-        </div>
-        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid #0d9488;">
-          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">📖 Entregas Reading</span>
-          <h2 style="font-size: 2rem; color: #0d9488; margin-top: 0.25rem;" id="statReadingSubmissions">0</h2>
-        </div>
-        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid #7c3aed;">
-          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">🎧 Entregas Listening</span>
-          <h2 style="font-size: 2rem; color: #7c3aed; margin-top: 0.25rem;" id="statListeningSubmissions">0</h2>
-        </div>
-        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid var(--warning);">
-          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Promedio Reading</span>
-          <h2 style="font-size: 1.6rem; color: var(--warning); margin-top: 0.25rem;" id="statReadingAvg">0 / 71</h2>
-        </div>
-        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); border-left: 6px solid #a78bfa;">
-          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Promedio Listening</span>
-          <h2 style="font-size: 1.6rem; color: #7c3aed; margin-top: 0.25rem;" id="statListeningAvg">0 / 25</h2>
-        </div>
+      <!-- Main Navigation Tabs -->
+      <div class="admin-tabs-nav">
+        <button class="admin-tab-btn active" data-tab="tab-students">
+          <span>👥</span> Alumnos & Calificaciones
+        </button>
+        <button class="admin-tab-btn" data-tab="tab-analytics">
+          <span>📊</span> Diagnóstico de Falencias
+        </button>
+        <button class="admin-tab-btn" data-tab="tab-curriculum">
+          <span>📅</span> Planeación Curricular 3T (10 Semanas)
+        </button>
+        <button class="admin-tab-btn" data-tab="tab-export">
+          <span>📥</span> Exportador .md para Proyecto AI
+        </button>
       </div>
 
-      <!-- Filters & Controls -->
-      <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-          <div>
-            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Filtrar por Grado:</label>
-            <select id="filterGrade" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
-              <option value="ALL">Todos los Grados</option>
-              <option value="5to">5to Grado</option>
-            </select>
+      <!-- ============================================================ -->
+      <!-- TAB 1: ALUMNOS & CALIFICACIONES -->
+      <!-- ============================================================ -->
+      <section id="tab-students" class="tab-pane active">
+        <!-- Summary Stats Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+          <div class="metric-kpi-card" style="border-left: 6px solid var(--primary);">
+            <span class="metric-kpi-title">Total Alumnos</span>
+            <div class="metric-kpi-value" id="statTotalStudents">0</div>
+            <div class="metric-kpi-sub">5to Grado Cohorte 2026</div>
           </div>
-
-          <div>
-            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Filtrar por Examen:</label>
-            <select id="filterExam" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
-              <option value="ALL">Todos los Exámenes</option>
-              <option value="1">Examen 1</option>
-              <option value="2">Examen 2</option>
-              <option value="3">Examen 3</option>
-            </select>
+          <div class="metric-kpi-card" style="border-left: 6px solid #0d9488;">
+            <span class="metric-kpi-title">📖 Entregas Reading</span>
+            <div class="metric-kpi-value" style="color: #0d9488;" id="statReadingSubmissions">0</div>
+            <div class="metric-kpi-sub" id="statReadingPctSub">0% completado</div>
           </div>
-
-          <div>
-            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Estado:</label>
-            <select id="filterStatus" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
-              <option value="ALL">Todos</option>
-              <option value="submitted_any">Al menos 1 entregado</option>
-              <option value="submitted_both">Ambos entregados</option>
-              <option value="pending">Pendientes</option>
-            </select>
+          <div class="metric-kpi-card" style="border-left: 6px solid #7c3aed;">
+            <span class="metric-kpi-title">🎧 Entregas Listening</span>
+            <div class="metric-kpi-value" style="color: #7c3aed;" id="statListeningSubmissions">0</div>
+            <div class="metric-kpi-sub" id="statListeningPctSub">0% completado</div>
+          </div>
+          <div class="metric-kpi-card" style="border-left: 6px solid var(--warning);">
+            <span class="metric-kpi-title">Promedio Reading</span>
+            <div class="metric-kpi-value" style="color: var(--warning); font-size: 1.8rem;" id="statReadingAvg">0 / 71</div>
+            <div class="metric-kpi-sub" id="statReadingAvgPct">0% de efectividad</div>
+          </div>
+          <div class="metric-kpi-card" style="border-left: 6px solid #a78bfa;">
+            <span class="metric-kpi-title">Promedio Listening</span>
+            <div class="metric-kpi-value" style="color: #7c3aed; font-size: 1.8rem;" id="statListeningAvg">0 / 25</div>
+            <div class="metric-kpi-sub" id="statListeningAvgPct">0% de efectividad</div>
           </div>
         </div>
 
-        <input type="text" id="searchStudent" class="form-control" placeholder="🔍 Buscar por nombre..." style="max-width: 280px; padding: 0.5rem 1rem;">
-      </div>
+        <!-- Filters & Controls -->
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.25rem 1.5rem; box-shadow: var(--box-shadow); margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Filtrar por Grado:</label>
+              <select id="filterGrade" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
+                <option value="ALL">Todos los Grados</option>
+                <option value="5to">5to Grado</option>
+              </select>
+            </div>
 
-      <!-- Student Submissions Table -->
-      <div class="admin-table-wrapper" style="overflow-x: auto;">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Alumno</th>
-              <th>Grado</th>
-              <th>Examen</th>
-              <th style="min-width: 220px;">📖 Reading & Writing (71 pts)</th>
-              <th style="min-width: 220px;">🎧 Listening (25 pts)</th>
-              <th style="min-width: 180px;">Gestión</th>
-            </tr>
-          </thead>
-          <tbody id="studentsTableBody">
-            <tr>
-              <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
-                Cargando datos del servidor...
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Filtrar por Examen:</label>
+              <select id="filterExam" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
+                <option value="ALL">Todos los Exámenes</option>
+                <option value="1">Examen 1</option>
+                <option value="2">Examen 2</option>
+                <option value="3">Examen 3</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Estado:</label>
+              <select id="filterStatus" class="form-select" style="padding: 0.5rem 1rem; min-width: 140px;">
+                <option value="ALL">Todos</option>
+                <option value="submitted_any">Al menos 1 entregado</option>
+                <option value="submitted_both">Ambos entregados</option>
+                <option value="pending">Pendientes</option>
+              </select>
+            </div>
+          </div>
+
+          <input type="text" id="searchStudent" class="form-control" placeholder="🔍 Buscar por nombre..." style="max-width: 280px; padding: 0.5rem 1rem;">
+        </div>
+
+        <!-- Student Submissions Table -->
+        <div class="admin-table-wrapper" style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Alumno</th>
+                <th>Grado</th>
+                <th>Examen</th>
+                <th style="min-width: 220px;">📖 Reading & Writing (71 pts)</th>
+                <th style="min-width: 220px;">🎧 Listening (25 pts)</th>
+                <th style="min-width: 180px;">Gestión</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                  Cargando datos del servidor...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- TAB 2: DIAGNÓSTICO DE FALENCIAS -->
+      <!-- ============================================================ -->
+      <section id="tab-analytics" class="tab-pane">
+        
+        <!-- Diagnostic Summary Banner -->
+        <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; border-radius: var(--border-radius); padding: 2rem; margin-bottom: 2rem; box-shadow: 0 15px 30px rgba(0,0,0,0.15);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <div>
+              <span style="background: rgba(13, 148, 136, 0.3); border: 1px solid #0d9488; color: #5eead4; font-size: 0.82rem; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px;">
+                Diagnóstico Oficial Cambridge A2 Flyers
+              </span>
+              <h2 style="font-size: 1.9rem; margin-top: 0.6rem; color: white;">Radiografía de Competencias y Falencias</h2>
+              <p style="color: #94a3b8; font-size: 0.95rem; max-width: 650px; margin-top: 0.25rem;">
+                Análisis cruzado de 12 habilidades evaluadas en Reading & Writing y Listening para fundamentar el plan remedial del 3er Trimestre.
+              </p>
+            </div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <div style="background: rgba(255,255,255,0.07); backdrop-filter: blur(10px); padding: 1rem 1.5rem; border-radius: var(--border-radius-sm); border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Efectividad Global R&W</span>
+                <div style="font-size: 2rem; font-weight: 800; color: #5eead4;" id="diagGlobalRwPct">0%</div>
+              </div>
+              <div style="background: rgba(255,255,255,0.07); backdrop-filter: blur(10px); padding: 1rem 1.5rem; border-radius: var(--border-radius-sm); border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Efectividad Global Listening</span>
+                <div style="font-size: 2rem; font-weight: 800; color: #c4b5fd;" id="diagGlobalLsPct">0%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part by Part Performance Heatmap / Progress Bars -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+          
+          <!-- Reading & Writing Breakdown Card -->
+          <div style="background: white; border-radius: var(--border-radius); padding: 1.75rem; box-shadow: var(--box-shadow); border: 1px solid #e2e8f0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <h3 style="font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+                <span>📖</span> Desempeño Reading & Writing (7 Partes)
+              </h3>
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Escala de Acierto %</span>
+            </div>
+            <div id="readingPartsAnalyticsList" style="display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Listening Breakdown Card -->
+          <div style="background: white; border-radius: var(--border-radius); padding: 1.75rem; box-shadow: var(--box-shadow); border: 1px solid #e2e8f0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <h3 style="font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+                <span>🎧</span> Desempeño Listening (5 Partes)
+              </h3>
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Escala de Acierto %</span>
+            </div>
+            <div id="listeningPartsAnalyticsList" style="display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Critical Weaknesses & Failed Questions Section -->
+        <div style="margin-bottom: 2.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem;">
+            <div>
+              <span style="font-size: 0.82rem; font-weight: 800; color: #ef4444; text-transform: uppercase; letter-spacing: 1px;">Puntos de Fricción Críticos</span>
+              <h2 style="font-size: 1.5rem; color: var(--text-main); margin-top: 0.2rem;">Top 12 Preguntas y Conceptos con Mayor Índice de Error</h2>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Ordenado por porcentaje de error de los estudiantes</span>
+          </div>
+
+          <div class="flaw-grid" id="topFlawsGrid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Taxonomy of Error Root Causes -->
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.75rem; box-shadow: var(--box-shadow); border: 1px solid #e2e8f0; margin-bottom: 2.5rem;">
+          <h3 style="font-size: 1.25rem; color: var(--text-main); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>🔬</span> Taxonomía Pedagógica de Falencias y Estrategia Remedial
+          </h3>
+          <div id="taxonomyList" style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Student Tiering & Risk Categorization -->
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.75rem; box-shadow: var(--box-shadow); border: 1px solid #e2e8f0;">
+          <h3 style="font-size: 1.25rem; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>👥</span> Segmentación de Estudiantes según Nivel de Apoyo Requerido
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            Agrupación diagnóstica para asignación de módulos interactivos de remediación y extensión en el 3er Trimestre.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;" id="studentTiersContainer">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- TAB 3: PLANEACIÓN CURRICULAR 3T (10 SEMANAS) -->
+      <!-- ============================================================ -->
+      <section id="tab-curriculum" class="tab-pane">
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.75rem; box-shadow: var(--box-shadow); border: 1px solid #e2e8f0; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span style="font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Estructura Curricular</span>
+            <h2 style="font-size: 1.6rem; color: var(--text-main); margin-top: 0.2rem;">Plan de Intervención de 10 Semanas (3er Trimestre)</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem;">
+              Cada semana atiende una falencia específica detectada en los exámenes de diagnóstico Cambridge A2 Flyers.
+            </p>
+          </div>
+          <button class="btn-glow" id="downloadMdFromCurriculumBtn">
+            <span>📥</span> Descargar Planeación Completa (.md)
+          </button>
+        </div>
+
+        <div class="curriculum-list" id="curriculumAccordion">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- TAB 4: EXPORTADOR .MD PARA PROYECTO AI -->
+      <!-- ============================================================ -->
+      <section id="tab-export" class="tab-pane">
+        <div style="background: white; border-radius: var(--border-radius); padding: 1.75rem; box-shadow: var(--box-shadow); border: 1px solid #e2e8f0; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span style="font-size: 0.82rem; font-weight: 800; color: #6366f1; text-transform: uppercase; letter-spacing: 1px;">Especificación Técnica para IA</span>
+            <h2 style="font-size: 1.6rem; color: var(--text-main); margin-top: 0.2rem;">Generador de Prompt & Documento .md para Antigravity</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem;">
+              Copia este contenido o descarga el archivo <code>.md</code> para pasárselo a la IA en el próximo proyecto y construir el aplicativo web interactivo.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn-secondary" id="copyMarkdownBtn" style="border-color: #6366f1; color: #6366f1; font-weight: 700;">
+              <span>📋</span> Copiar al Portapapeles
+            </button>
+            <button class="btn-glow" id="downloadMarkdownBtn">
+              <span>📥</span> Descargar Archivo .md
+            </button>
+          </div>
+        </div>
+
+        <div class="md-preview-wrapper">
+          <div class="md-preview-header">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="color: #6ee7b7; font-size: 1.2rem;">📄</span>
+              <span style="font-weight: 700; font-size: 0.95rem;">PLANEACION_3ER_TRIMESTRE_CAMBRIDGE_FLYERS_A2.md</span>
+            </div>
+            <span style="font-size: 0.8rem; color: #94a3b8;" id="mdCharCount">Generando documento...</span>
+          </div>
+          <pre class="md-preview-content" id="markdownPreviewContent">Cargando especificación Markdown...</pre>
+        </div>
+      </section>
+
     </main>
   </div>
 

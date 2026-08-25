@@ -710,4 +710,57 @@ router.post('/submit/listening', async (req, res) => {
   }
 });
 
+// ────────────────────────────────────────────────────────
+// GET /api/admin/pedagogical-analysis
+// ────────────────────────────────────────────────────────
+const pedagogicalService = require('../services/pedagogicalAnalysis');
+
+router.get('/admin/pedagogical-analysis', async (req, res) => {
+  try {
+    const analysis = await pedagogicalService.getFullPedagogicalAnalysis();
+    res.json({
+      success: true,
+      analysis
+    });
+  } catch (err) {
+    console.error('Error generando análisis pedagógico:', err.message);
+    res.status(500).json({ success: false, message: 'Error al procesar el análisis pedagógico.' });
+  }
+});
+
+// ────────────────────────────────────────────────────────
+// GET /api/admin/planning-markdown
+// ────────────────────────────────────────────────────────
+router.get('/admin/planning-markdown', async (req, res) => {
+  try {
+    const analysis = await pedagogicalService.getFullPedagogicalAnalysis();
+    const markdown = pedagogicalService.generatePlanningMarkdown(analysis);
+    res.json({
+      success: true,
+      markdown
+    });
+  } catch (err) {
+    console.error('Error generando markdown de planeación:', err.message);
+    res.status(500).json({ success: false, message: 'Error al generar la planeación en Markdown.' });
+  }
+});
+
+// ────────────────────────────────────────────────────────
+// GET /api/admin/download-planning-md
+// ────────────────────────────────────────────────────────
+router.get('/admin/download-planning-md', async (req, res) => {
+  try {
+    const analysis = await pedagogicalService.getFullPedagogicalAnalysis();
+    const markdown = pedagogicalService.generatePlanningMarkdown(analysis);
+    const filename = 'PLANEACION_3ER_TRIMESTRE_CAMBRIDGE_FLYERS_A2.md';
+
+    res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.send(markdown);
+  } catch (err) {
+    console.error('Error descargando planeación markdown:', err.message);
+    res.status(500).send('Error interno generando el archivo de planeación.');
+  }
+});
+
 module.exports = router;
